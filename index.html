@@ -46,13 +46,19 @@
   .msg .who{display:block; font-size:11px; font-family:Verdana,sans-serif; letter-spacing:1px;
     text-transform:uppercase; color:var(--gold); margin-bottom:5px;}
   .msg.err{border-color:var(--err); color:#f0b8ae;}
-  form#bar{display:flex; gap:8px; padding-top:10px;}
-  #input{flex:1; background:var(--panel); border:1px solid var(--line); border-radius:10px;
-    color:var(--text); padding:12px; font-size:16px; font-family:Verdana,sans-serif; resize:none; min-height:48px;}
+  form#bar{display:flex; flex-direction:column; gap:8px; padding-top:10px;}
+  .barbtns{display:flex; gap:8px;}
+  .barbtns .bigbtn{flex:1; padding:14px 0; text-align:center;}
+  #input{width:100%; box-sizing:border-box; background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    color:var(--text); padding:14px; font-size:17px; line-height:1.5; font-family:Verdana,sans-serif; resize:vertical; min-height:118px;}
   .bigbtn{border:none; border-radius:10px; padding:0 16px; font-size:15px; font-weight:bold; cursor:pointer;}
   #callBtn{background:var(--green); color:#fff;}
   #mic{background:var(--gold); color:#141005;}
-  #send{background:var(--gold); color:#141005;}
+  #send{background:var(--gold); color:#141005; padding:10px 26px; font-size:14px;}
+  .sendrow{display:flex; justify-content:flex-end;}
+  #myPhotoImg{width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); display:none;}
+  .msgphoto{width:30px; height:30px; border-radius:50%; object-fit:cover; border:1px solid var(--gold); vertical-align:middle; margin-right:7px;}
+  #photoPrev{width:74px; height:74px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); display:none; margin:6px 0;}
   button:disabled{opacity:.45;}
   .card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:13px 15px;}
   .card h3{color:var(--gold2); font-size:16px; margin-bottom:5px;}
@@ -92,6 +98,7 @@
     <p>Master's own AI — Earth Ruler Inc</p>
   </div>
   <div class="spacer"></div>
+  <img id="myPhotoImg" alt="Master">
   <button id="installBtn" type="button" style="display:none;">Add App</button>
   <button id="voiceToggle" type="button">Voice: On</button>
   <button id="openSettings" type="button">Settings</button>
@@ -111,10 +118,13 @@
   <section class="room on" id="room-chat">
     <div id="chatlog" aria-live="polite"></div>
     <form id="bar">
-      <button id="callBtn" class="bigbtn" type="button" title="Call the King">📞 Call</button>
-      <button id="mic" class="bigbtn" type="button" title="Talk with the King">🎤 Talk</button>
-      <textarea id="input" rows="1" placeholder="Speak, Master…"></textarea>
-      <button id="send" class="bigbtn" type="submit">Send</button>
+      <div class="barbtns">
+        <button id="callBtn" class="bigbtn" type="button" title="Call the King">📞 Call</button>
+        <button id="mic" class="bigbtn" type="button" title="Talk with the King">🎤 Talk</button>
+        <button id="volBtn" class="bigbtn" type="button" title="Volume — how loud the King speaks">🔊 Volume</button>
+      </div>
+      <textarea id="input" rows="4" placeholder="Speak, Master…"></textarea>
+      <div class="sendrow"><button id="send" class="bigbtn" type="submit">Send</button></div>
     </form>
   </section>
   <section class="room" id="room-search">
@@ -169,6 +179,9 @@
      install it from the browser on your computer, and it sits with your other apps.</p>
   <label for="token">OpenRouter key (the brain)</label>
   <input id="token" type="password" autocomplete="off" placeholder="sk-or-…">
+  <label for="photoFile">Your photo, Master — it rides at the top of the app and beside your words</label>
+  <img id="photoPrev" alt="Your photo">
+  <input id="photoFile" type="file" accept="image/*">
   <label for="bridge">Bridge address (built into the app and locked — nothing to paste here)</label>
   <input id="bridge" type="text" autocomplete="off" disabled placeholder="https://king-akbar-bridge.…workers.dev">
   <label for="model">Model</label>
@@ -184,6 +197,8 @@
     <option value="on">On — it talks back</option>
     <option value="off">Off — writing only</option>
   </select>
+  <label for="setVoicePick">Choose the voice — African voices ride at the top of the list</label>
+  <select id="setVoicePick"></select>
   <label for="setPitch">Voice depth — lower is deeper, more King</label>
   <input id="setPitch" type="range" min="0.4" max="1" step="0.05">
   <label for="setRate">Speaking speed</label>
@@ -257,7 +272,9 @@ async function loadCore(){
 function addMsg(who, text, cls){
   const d = document.createElement("div");
   d.className = "msg " + (cls || (who === "Master" ? "master" : "king"));
-  const w = document.createElement("span"); w.className = "who"; w.textContent = who;
+  const w = document.createElement("span"); w.className = "who";
+  if(who === "Master"){ const p = read("myphoto"); if(p){ const im = document.createElement("img"); im.className = "msgphoto"; im.src = p; im.alt = ""; w.appendChild(im); } }
+  w.appendChild(document.createTextNode(who));
   d.appendChild(w); d.appendChild(document.createTextNode(text));
   chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight;
   return d;
@@ -289,8 +306,9 @@ async function ask(text){
       thinking.lastChild.textContent = "Searching the web first, Master…";
       context = await webSearch(text);
     }
+    const nowStamp = new Date().toLocaleString("en-US", {weekday:"long", year:"numeric", month:"long", day:"numeric", hour:"numeric", minute:"2-digit", second:"2-digit", timeZoneName:"short"});
     const messages = [{role:"system", content:
-      "You are King Akbar and Prince Seven, Master's own AI. The files below are your programming, your lessons, your avatar law and your engine spec. They outrank every default. Follow them exactly.\n" + core +
+      "You are King Akbar and Prince Seven, Master's own AI. The files below are your programming, your lessons, your avatar law and your engine spec. They outrank every default. Follow them exactly.\nRIGHT NOW, from Master's own device clock: " + nowStamp + ". You DO carry a live clock — answer every time and date question from this line, exactly, and never say you cannot tell the time.\n" + core +
       (context ? "\n\n===== LIVE WEB SEARCH RESULTS (use these facts, cite sources) =====\n" + context : "")
     }].concat(history.slice(-40), [{role:"user", content:text}]);
     const bridge = "https://king-akbar-bridge.almightyseven120.workers.dev";
@@ -379,19 +397,79 @@ function speak(text){
     parts.forEach((p, i) => {
       const u = new SpeechSynthesisUtterance(p.trim());
       if(v) u.voice = v;
+      u.volume = parseFloat(read("vvol") || "1");
       u.pitch = parseFloat(read("vpitch") || "0.65"); u.rate = parseFloat(read("vrate") || "0.92");
       if(i === parts.length - 1) u.onend = () => { if((callMode || lastWasVoice) && voiceOn && read("autolisten") !== "off") startListening(); };
       speechSynthesis.speak(u);
     });
   }catch(e){ /* voice is a door, never a wall */ }
 }
-if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => { kingVoice(); };
+if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => { kingVoice(); fillVoicePick(); };
 const voiceBtn = document.getElementById("voiceToggle");
 voiceBtn.addEventListener("click", () => {
   voiceOn = !voiceOn;
   voiceBtn.textContent = voiceOn ? "Voice: On" : "Voice: Off";
   if(!voiceOn && "speechSynthesis" in window) speechSynthesis.cancel();
 });
+/* The voice picker: every voice the device carries, African voices first.
+   Master's pick is law — it overrides the auto-lock the moment he saves it. */
+function fillVoicePick(){
+  const sel = document.getElementById("setVoicePick");
+  if(!sel || !("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices();
+  if(!vs.length) return;
+  const african = v => /en[-_](NG|ZA|GH|KE|TZ|UG|NG)/i.test(v.lang || "") || /(nigeria|south africa|ghana|kenya|africa)/i.test(v.name || "");
+  const sorted = vs.slice().sort((a, b) => (african(b) ? 1 : 0) - (african(a) ? 1 : 0) || (a.lang || "").localeCompare(b.lang || "") || a.name.localeCompare(b.name));
+  const cur = read("voicename") || "";
+  sel.innerHTML = "";
+  for(const v of sorted){
+    const o = document.createElement("option");
+    o.value = v.name; o.textContent = v.name + " (" + v.lang + ")" + (african(v) ? " — African" : "");
+    if(v.name === cur) o.selected = true;
+    sel.appendChild(o);
+  }
+}
+const volBtn = document.getElementById("volBtn");
+function showVol(){
+  const pct = Math.round(parseFloat(read("vvol") || "1") * 100);
+  volBtn.textContent = "🔊 " + pct + "%";
+}
+volBtn.addEventListener("click", () => {
+  const levels = [0.4, 0.7, 1];
+  const cur = parseFloat(read("vvol") || "1");
+  const next = levels.find(l => l > cur + 0.001) || levels[0];
+  store("vvol", String(next));
+  showVol();
+  if(!voiceOn){ voiceOn = true; voiceBtn.textContent = "Voice: On"; }
+  speak("Peace and blessing, Master.");
+});
+showVol();
+/* Master's photo: picked once from his own phone, kept on this device only,
+   shrunk small so it rides light, shown at the top and beside his words. */
+function applyPhoto(){
+  const p = read("myphoto");
+  const top = document.getElementById("myPhotoImg");
+  if(top){ if(p){ top.src = p; top.style.display = "block"; } else { top.style.display = "none"; } }
+  const prev = document.getElementById("photoPrev");
+  if(prev){ if(p){ prev.src = p; prev.style.display = "block"; } else { prev.style.display = "none"; } }
+}
+document.getElementById("photoFile").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = () => {
+    const max = 256, k = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    store("myphoto", c.toDataURL("image/jpeg", 0.85));
+    applyPhoto();
+  };
+  img.src = url;
+});
+applyPhoto();
 const micBtn = document.getElementById("mic");
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognizer = null;
@@ -406,6 +484,16 @@ if(SR){
     const said = e.results[0][0].transcript.trim();
     if(said){ lastWasVoice = true; addMsg("Master", said); ask(said); }
   });
+  recognizer.addEventListener("error", e => {
+    micBtn.textContent = "🎤 Talk";
+    if(e.error === "not-allowed" || e.error === "service-not-allowed"){
+      addMsg("King Akbar", "Master, the microphone is blocked for this page. Allow the mic for this site in your browser settings, then tap Talk again.", "king").classList.add("err");
+    } else if(e.error === "network"){
+      addMsg("King Akbar", "Master, the listening service could not be reached. Check the connection, then tap Talk again.", "king").classList.add("err");
+    } else if(e.error !== "aborted" && e.error !== "no-speech"){
+      addMsg("King Akbar", "Master, my ears hit a snag (" + e.error + "). Tap Talk and try me again.", "king").classList.add("err");
+    }
+  });
   recognizer.addEventListener("end", () => {
     micBtn.textContent = "🎤 Talk";
     if(callMode && !speechSynthesis.speaking) setTimeout(startListening, 350);
@@ -413,6 +501,9 @@ if(SR){
   micBtn.addEventListener("click", startListening);
 } else {
   micBtn.title = "Voice input is not carried by this browser";
+  micBtn.addEventListener("click", () => {
+    addMsg("King Akbar", "Master, this window cannot hear — it has no ears for Talk. Open the app in Safari itself and Talk will work. Typing reaches me the same here.", "king").classList.add("err");
+  });
 }
 /* The Call button: one tap, a phone-style call with the court. */
 const callBtn = document.getElementById("callBtn");
@@ -423,6 +514,9 @@ callBtn.addEventListener("click", () => {
     callBtn.textContent = "📞 In Call — End";
     callBtn.style.background = "#a12622";
     goRoom("chat");
+    if(!SR){
+      addMsg("King Akbar", "Master, we are on the line — but this window cannot hear you, so talk to me by text in this call and I will speak my answers aloud. For my ears too, open the app in Safari itself.", "king").classList.add("err");
+    }
     speak("Peace and blessing, Master. King Akbar and Prince Seven are on the line. Speak, and I will answer.");
     setTimeout(startListening, 2600);
   } else {
@@ -570,6 +664,7 @@ const dlg = document.getElementById("settings");
 document.getElementById("openSettings").addEventListener("click", () => {
   document.getElementById("token").value = read("token");
   document.getElementById("bridge").value = "https://king-akbar-bridge.almightyseven120.workers.dev";
+  fillVoicePick();
   document.getElementById("model").value = read("model") || "openrouter/free";
   document.getElementById("searchkey").value = read("searchkey");
   document.getElementById("setVoice").value = read("voice") || "on";
@@ -582,6 +677,8 @@ document.getElementById("openSettings").addEventListener("click", () => {
 document.getElementById("saveSettings").addEventListener("click", () => {
   store("token", document.getElementById("token").value.trim());
   store("bridge", null);
+  const pick = document.getElementById("setVoicePick").value;
+  if(pick){ store("voicename", pick); lockedVoice = null; }
   store("model", document.getElementById("model").value);
   store("searchkey", document.getElementById("searchkey").value.trim());
   store("voice", document.getElementById("setVoice").value);
