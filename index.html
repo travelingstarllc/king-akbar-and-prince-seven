@@ -312,9 +312,15 @@ async function ask(text){
       thinking.lastChild.textContent = "The engine answered with an error (" + r.status + "). " + t.slice(0, 220);
       return;
     }
-    const j = await r.json();
-    let reply = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
-    if(!reply) reply = "…";
+    const raw = await r.text();
+    let j = null;
+    try{ j = JSON.parse(raw); }catch(e){ /* not JSON — show the engine's own words below */ }
+    let reply = (j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
+    if(!reply){
+      thinking.classList.add("err");
+      thinking.lastChild.textContent = "The engine answered, but in a shape I cannot read yet, Master. Its own words: " + raw.slice(0, 220);
+      return;
+    }
     /* The answer arrives whole through the bridge, then reveals word by word. */
     const parts = reply.split(" ");
     let shown = "";
@@ -349,11 +355,20 @@ inputEl.addEventListener("keydown", e => {
 });
 
 /* ---------- Voice: the King's voice, both ways ---------- */
+let lockedVoice = null;
 function kingVoice(){
+  /* ONE voice, locked the first time the device's voices are ready, and
+     never picked again — the King's voice does not switch mid-conversation. */
+  if(lockedVoice) return lockedVoice;
   const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+  if(!vs.length) return null;
+  const saved = read("voicename");
+  if(saved){ const s = vs.find(v => v.name === saved); if(s){ lockedVoice = s; return s; } }
   const male = [/daniel/i, /david/i, /alex/i, /fred/i, /arthur/i, /george/i, /brian/i, /christopher/i, /eric/i, /guy/i, /male/i];
-  for(const p of male){ const hit = vs.find(v => p.test(v.name)); if(hit) return hit; }
-  return vs.find(v => /en[-_]US/i.test(v.lang)) || vs[0] || null;
+  for(const p of male){ const hit = vs.find(v => p.test(v.name)); if(hit){ lockedVoice = hit; store("voicename", hit.name); return hit; } }
+  const fb = vs.find(v => /en[-_]US/i.test(v.lang)) || vs[0] || null;
+  if(fb){ lockedVoice = fb; store("voicename", fb.name); }
+  return fb;
 }
 function speak(text){
   if(!voiceOn || !("speechSynthesis" in window)) return;
@@ -371,7 +386,7 @@ function speak(text){
     });
   }catch(e){ /* voice is a door, never a wall */ }
 }
-if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
+if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => { kingVoice(); };
 const voiceBtn = document.getElementById("voiceToggle");
 voiceBtn.addEventListener("click", () => {
   voiceOn = !voiceOn;
