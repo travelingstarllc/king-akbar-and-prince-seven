@@ -167,16 +167,15 @@
      written into the repository. Master is in control; the AI is second in control.
      This same app installs on your phone and on Windows — Add to Home Screen, or
      install it from the browser on your computer, and it sits with your other apps.</p>
-  <label for="token">GitHub Models token (the brain)</label>
-  <input id="token" type="password" autocomplete="off" placeholder="github_pat_… or ghp_…">
+  <label for="token">OpenRouter key (the brain)</label>
+  <input id="token" type="password" autocomplete="off" placeholder="sk-or-…">
   <label for="bridge">Bridge address (already built into the app — change only if a new bridge is built)</label>
   <input id="bridge" type="text" autocomplete="off" placeholder="https://king-akbar-bridge.…workers.dev">
   <label for="model">Model</label>
   <select id="model">
-    <option value="openai/gpt-4o">GPT-4o</option>
-    <option value="openai/gpt-4o-mini">GPT-4o mini</option>
-    <option value="meta/Llama-4-Maverick-17B-128E-Instruct-FP8">Llama 4 Maverick</option>
-    <option value="deepseek/DeepSeek-R1">DeepSeek R1</option>
+    <option value="openrouter/free">Free router (recommended)</option>
+    <option value="nvidia/nemotron-3-ultra-550b-a55b:free">Nemotron 3 Ultra (free — biggest room)</option>
+    <option value="google/gemma-4-31b-it:free">Gemma 4 31B (free)</option>
   </select>
   <label for="searchkey">Web search key (optional — Tavily)</label>
   <input id="searchkey" type="password" autocomplete="off" placeholder="tvly-…">
@@ -279,7 +278,7 @@ async function webSearch(q){
 async function ask(text){
   const token = read("token");
   if(!token){
-    addMsg("King Akbar", "Peace and blessing, Master. My brain is not connected yet — open Settings and paste your GitHub Models token, the one from your own GitHub account, and I will answer with full power. Your key stays on this device only.", "king err");
+    addMsg("King Akbar", "Peace and blessing, Master. My brain is not connected yet — open Settings and paste your OpenRouter key, the one from your own OpenRouter account, and I will answer with full power. Your key stays on this device only.", "king err");
     return;
   }
   sendBtn.disabled = true;
@@ -299,10 +298,10 @@ async function ask(text){
     const timer = setTimeout(() => ctl.abort(), 120000);
     let r;
     try{
-      r = await fetch(bridge || "https://models.github.ai/inference/chat/completions", {
+      r = await fetch(bridge || "https://openrouter.ai/api/v1/chat/completions", {
         method:"POST",
         headers:{"Content-Type":"application/json", "Authorization":"Bearer " + token},
-        body: JSON.stringify({model: read("model") || "openai/gpt-4o", messages: messages, stream: false}),
+        body: JSON.stringify({model: read("model") || "openrouter/free", messages: messages, stream: false}),
         signal: ctl.signal
       });
     } finally { clearTimeout(timer); }
@@ -571,7 +570,7 @@ const dlg = document.getElementById("settings");
 document.getElementById("openSettings").addEventListener("click", () => {
   document.getElementById("token").value = read("token");
   document.getElementById("bridge").value = read("bridge");
-  document.getElementById("model").value = read("model") || "openai/gpt-4o";
+  document.getElementById("model").value = read("model") || "openrouter/free";
   document.getElementById("searchkey").value = read("searchkey");
   document.getElementById("setVoice").value = read("voice") || "on";
   document.getElementById("setPitch").value = read("vpitch") || "0.65";
@@ -612,10 +611,10 @@ document.getElementById("testBridge").addEventListener("click", async () => {
   const bridge = (document.getElementById("bridge").value.trim() || "https://king-akbar-bridge.almightyseven120.workers.dev").replace(/\/+$/, "");
   out.textContent = "Testing…";
   try{
-    const r = await fetch(bridge || "https://models.github.ai/inference/chat/completions", {
+    const r = await fetch(bridge || "https://openrouter.ai/api/v1/chat/completions", {
       method:"POST",
       headers:{"Content-Type":"application/json", "Authorization":"Bearer " + token},
-      body: JSON.stringify({model:"openai/gpt-4o", stream:false, messages:[
+      body: JSON.stringify({model:"openrouter/free", stream:false, messages:[
         {role:"system", content:"You are King Akbar. Answer in one short sentence."},
         {role:"user", content:"Peace"}
       ]})
