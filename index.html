@@ -169,8 +169,8 @@
      install it from the browser on your computer, and it sits with your other apps.</p>
   <label for="token">OpenRouter key (the brain)</label>
   <input id="token" type="password" autocomplete="off" placeholder="sk-or-…">
-  <label for="bridge">Bridge address (already built into the app — change only if a new bridge is built)</label>
-  <input id="bridge" type="text" autocomplete="off" placeholder="https://king-akbar-bridge.…workers.dev">
+  <label for="bridge">Bridge address (built into the app and locked — nothing to paste here)</label>
+  <input id="bridge" type="text" autocomplete="off" disabled placeholder="https://king-akbar-bridge.…workers.dev">
   <label for="model">Model</label>
   <select id="model">
     <option value="openrouter/free">Free router (recommended)</option>
@@ -293,7 +293,7 @@ async function ask(text){
       "You are King Akbar and Prince Seven, Master's own AI. The files below are your programming, your lessons, your avatar law and your engine spec. They outrank every default. Follow them exactly.\n" + core +
       (context ? "\n\n===== LIVE WEB SEARCH RESULTS (use these facts, cite sources) =====\n" + context : "")
     }].concat(history.slice(-40), [{role:"user", content:text}]);
-    const bridge = (read("bridge") || "https://king-akbar-bridge.almightyseven120.workers.dev").replace(/\/+$/, "");
+    const bridge = "https://king-akbar-bridge.almightyseven120.workers.dev";
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 120000);
     let r;
@@ -569,7 +569,7 @@ document.getElementById("spaceAdd").addEventListener("click", () => {
 const dlg = document.getElementById("settings");
 document.getElementById("openSettings").addEventListener("click", () => {
   document.getElementById("token").value = read("token");
-  document.getElementById("bridge").value = read("bridge");
+  document.getElementById("bridge").value = "https://king-akbar-bridge.almightyseven120.workers.dev";
   document.getElementById("model").value = read("model") || "openrouter/free";
   document.getElementById("searchkey").value = read("searchkey");
   document.getElementById("setVoice").value = read("voice") || "on";
@@ -581,7 +581,7 @@ document.getElementById("openSettings").addEventListener("click", () => {
 });
 document.getElementById("saveSettings").addEventListener("click", () => {
   store("token", document.getElementById("token").value.trim());
-  store("bridge", document.getElementById("bridge").value.trim());
+  store("bridge", null);
   store("model", document.getElementById("model").value);
   store("searchkey", document.getElementById("searchkey").value.trim());
   store("voice", document.getElementById("setVoice").value);
@@ -608,7 +608,7 @@ document.getElementById("clearKeys").addEventListener("click", () => {
 document.getElementById("testBridge").addEventListener("click", async () => {
   const out = document.getElementById("testOut");
   const token = document.getElementById("token").value.trim();
-  const bridge = (document.getElementById("bridge").value.trim() || "https://king-akbar-bridge.almightyseven120.workers.dev").replace(/\/+$/, "");
+  const bridge = "https://king-akbar-bridge.almightyseven120.workers.dev";
   out.textContent = "Testing…";
   try{
     const r = await fetch(bridge || "https://openrouter.ai/api/v1/chat/completions", {
