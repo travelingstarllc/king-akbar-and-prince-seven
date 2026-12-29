@@ -169,7 +169,7 @@
      install it from the browser on your computer, and it sits with your other apps.</p>
   <label for="token">GitHub Models token (the brain)</label>
   <input id="token" type="password" autocomplete="off" placeholder="github_pat_… or ghp_…">
-  <label for="bridge">Bridge address (Master's own relay — carries the call to the engine)</label>
+  <label for="bridge">Bridge address (already built into the app — change only if a new bridge is built)</label>
   <input id="bridge" type="text" autocomplete="off" placeholder="https://king-akbar-bridge.…workers.dev">
   <label for="model">Model</label>
   <select id="model">
@@ -294,7 +294,7 @@ async function ask(text){
       "You are King Akbar and Prince Seven, Master's own AI. The files below are your programming, your lessons, your avatar law and your engine spec. They outrank every default. Follow them exactly.\n" + core +
       (context ? "\n\n===== LIVE WEB SEARCH RESULTS (use these facts, cite sources) =====\n" + context : "")
     }].concat(history.slice(-40), [{role:"user", content:text}]);
-    const bridge = (read("bridge") || "").replace(/\/+$/, "");
+    const bridge = (read("bridge") || "https://king-akbar-bridge.almightyseven120.workers.dev").replace(/\/+$/, "");
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 120000);
     let r;
@@ -609,7 +609,7 @@ document.getElementById("clearKeys").addEventListener("click", () => {
 document.getElementById("testBridge").addEventListener("click", async () => {
   const out = document.getElementById("testOut");
   const token = document.getElementById("token").value.trim();
-  const bridge = (document.getElementById("bridge").value.trim() || "").replace(/\/+$/, "");
+  const bridge = (document.getElementById("bridge").value.trim() || "https://king-akbar-bridge.almightyseven120.workers.dev").replace(/\/+$/, "");
   out.textContent = "Testing…";
   try{
     const r = await fetch(bridge || "https://models.github.ai/inference/chat/completions", {
