@@ -178,7 +178,11 @@
      This same app installs on your phone and on Windows — Add to Home Screen, or
      install it from the browser on your computer, and it sits with your other apps.</p>
   <label for="token">OpenRouter key (the brain)</label>
-  <input id="token" type="password" autocomplete="off" placeholder="sk-or-…">
+  <input id="token" type="password" autocomplete="off" readonly placeholder="sk-or-…">
+  <div id="keyPrint" style="color:var(--muted); font-size:13px; margin:2px 0 8px;"></div>
+  <p style="color:var(--muted); font-size:13px;">One door, Master: always open the crown icon on your
+     home screen. On iPhone the home-screen app and the browser copy keep separate
+     Settings — a key saved in one does not show in the other.</p>
   <label for="photoFile">Your photo, Master — it rides at the top of the app and beside your words</label>
   <img id="photoPrev" alt="Your photo">
   <input id="photoFile" type="file" accept="image/*">
@@ -673,8 +677,23 @@ document.getElementById("spaceAdd").addEventListener("click", () => {
 
 /* ---------- Settings + Install + Service worker ---------- */
 const dlg = document.getElementById("settings");
+/* Show Master exactly which key is saved in THIS copy — first letters and
+   last four — so a swapped key can never hide behind the dots again. */
+function keyPrint(){
+  const el = document.getElementById("keyPrint");
+  if(!el) return;
+  const k = read("token");
+  el.textContent = k ? ("The key saved in this copy starts " + k.slice(0, 9) + "… and ends …" + k.slice(-4) + ". If that is not your key, paste yours and press Save.")
+                     : "No key is saved in this copy yet — paste yours and press Save.";
+}
+/* The field stays read-only until Master touches it, so the phone's own
+   password autofill can never drop an old password into it. */
+const tokenEl = document.getElementById("token");
+tokenEl.addEventListener("pointerdown", () => tokenEl.removeAttribute("readonly"));
+tokenEl.addEventListener("focus", () => tokenEl.removeAttribute("readonly"));
 document.getElementById("openSettings").addEventListener("click", () => {
   document.getElementById("token").value = read("token");
+  keyPrint();
   document.getElementById("bridge").value = "https://king-akbar-bridge.almightyseven120.workers.dev";
   fillVoicePick();
   document.getElementById("model").value = read("model") || "openrouter/free";
@@ -688,6 +707,7 @@ document.getElementById("openSettings").addEventListener("click", () => {
 });
 document.getElementById("saveSettings").addEventListener("click", () => {
   store("token", document.getElementById("token").value.trim());
+  keyPrint();
   store("bridge", null);
   const pick = document.getElementById("setVoicePick").value;
   if(pick){ store("voicename", pick); lockedVoice = null; }
