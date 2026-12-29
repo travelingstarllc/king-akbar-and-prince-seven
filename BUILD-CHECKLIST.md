@@ -139,10 +139,10 @@ Master, on the app: "It don't has the connectors. Why you ain't giving no connec
       King's avatar on Master's Muse call screen. The crown picture
       (icon-512.png) stands large at the top of the Chat room, alive:
       a slow breathing float while he is quiet, a pulsing gold ring
-      while he speaks, settling when he stops. Master's own photo
-      (the myphoto setting) stands beside it, smaller and round, when
-      he has set one — nothing extra shows when he has not. The
-      picture itself never changes — presentation only (AVATAR.md).
+      while he speaks, settling when he stops. (Master's own photo
+      first stood beside it, smaller and round — SUPERSEDED by his
+      ~4:51 AM order below: the photo now goes inside the crown spot.)
+      The picture itself never changes — presentation only (AVATAR.md).
 - [x] **Barge-in: BUILT (index.html, pending deploy).** Master's order
       (~4:26 AM): "He just talk and he don't stop talking once he
       starts... I don't want to hear him just talking and I have to
@@ -154,6 +154,83 @@ Master, on the app: "It don't has the connectors. Why you ain't giving no connec
       the next input to answer. Honest limit: some phones will not
       run the microphone while speech is playing — on those, the
       Mute button remains Master's manual cut-off.
+- [x] **His photo INSIDE the crown spot: BUILT (index.html, pending
+      deploy).** Master's order (Dec 29, ~4:51 AM): he set his photo
+      in Settings and it stood small beside the crown — "Why I got the
+      picture beside it? I want the picture inside — where the crown
+      at." Now: when his photo (myphoto) is set, HIS photo fills the
+      big gold-ringed front circle as the main front avatar; when no
+      photo is set, the crown picture (icon-512.png) stands there as
+      before. The small beside-it picture on the front stage is gone.
+      His photo beside his name on his chat messages is unchanged, and
+      the header photo is unchanged. Presentation only — neither
+      picture itself is altered (AVATAR.md).
+- [x] **Talking motion on the front avatar: BUILT (index.html,
+      pending deploy).** Master's order (same call): "as when I talk
+      it'll talk" — and his word on the old build: "the crown just
+      glow." The pulsing ring alone was not enough. Now, while
+      speechSynthesis is speaking, the front picture itself carries a
+      gentle rhythmic talking bob — a whole-picture nod/scale
+      (kingtalk), driven by the same speaking state as the ring, so it
+      starts and settles on the exact same lifecycle: utterance end,
+      mute, voice-off, and call end all stop it. While the ears are
+      open in a Call, the picture carries a soft listening shimmer
+      (kingshimmer), which yields to the talking bob whenever the King
+      is speaking. HONEST LIMIT: this is NOT lip-sync — no mouth is
+      drawn, moved, or matched to words on either picture; the motion
+      is the whole picture bobbing as it talks. A true moving-face
+      video avatar (a face that visibly speaks) is a later service
+      build, not this round.
+- [x] **His words VISIBLE, large: BUILT (index.html, pending
+      deploy).** Master's order (Dec 29, ~4:53 AM): "Make sure that
+      I can see his words when he's texting and talking because I
+      can't see it." WHAT WAS WRONG: replies sat in the chat at
+      ordinary 16px regular type, and while the King spoke an answer
+      in Talk/Call there was no large on-screen text under the stage
+      to read along with — miss the words by ear and there was
+      nothing big to see. WHAT CHANGED: (a) a live caption area now
+      stands under the front stage — the current answer in large
+      21px bold high-contrast type, filling word by word as the
+      answer comes in, set whole the moment he speaks, and left
+      standing readable while and after he talks; (b) every reply
+      also lands in the chat log bigger — 18px, the King's replies
+      bold — including every Talk/Call answer, which appears as
+      visible text at the same time it is spoken. Never voice-only.
+- [x] **Typing box NARROWED: BUILT (index.html, pending deploy).**
+      Master's correction (Dec 29, ~4:54 AM), overruling his own
+      earlier wide-box order: "What I type... don't need to be that
+      big wide. That's too wide. You need to make it smaller." /
+      "Not that wide." The message input is now comfortably narrower
+      than the full screen (min(560px, 88%)) and centered, and the
+      Send row matches its width so Send still sits smaller under
+      the box's right corner. This supersedes the earlier wide-box
+      instruction for WIDTH only. Master added seconds later
+      (Dec 29, ~4:54 AM): "Too wide. And too long." — so the box is
+      also SHORTER now: 2 rows, min-height 64px (was 4 rows /
+      118px). Full visibility and Send-smaller-under-the-box stand.
+- [x] **Controls SMALLER, words get the screen: BUILT (index.html +
+      sw.js kaps-v8, pending deploy).** Master's complaint (Dec 29,
+      ~4:55 AM), on the live app on his phone: everything enlarged —
+      the Call button, the Talk button, the "100%" volume button and
+      the Mute button all LARGE — and the words area squeezed so thin
+      "like it's closed" that he could not see what the app says, not
+      even an error word. His order: "Make it a little small, not real
+      small, but small enough to where I can see the words being said
+      inside the text... when he's speaking I can see what he's saying
+      in his comments, coming out and I can see." WHAT CHANGED:
+      (a) the Call/Talk/Volume/Mute row is compact — padding 14px →
+      9px, font 15px → 13.5px, gaps 8px → 6px — still easy to tap,
+      every label untouched; (b) the front stage/avatar shrank from
+      118px to 84px so it stops eating the height; (c) the live
+      caption panel now holds room for several lines — min-height
+      128px, capped at 40dvh with its own scroll, so a long answer
+      scrolls inside the panel instead of crushing the chat; (d) the
+      chat room no longer scrolls as a whole page (overflow hidden)
+      and the chat log flexes to fill the height that is left
+      (min-height 0), so the words stand in a full area, never a thin
+      strip. All kaps-v7 work stands: photo in the crown spot, talking
+      motion, listening shimmer, big caption text, narrowed+shortened
+      typing box, mute, barge-in, voice picker, volume, key lock.
 - [ ] **Account connectors — one at a time, each under Master's own
       sign-in/key, each proven before the next:** Gmail, YouTube,
       Facebook, Instagram, TikTok. None can be wired from King's side:
