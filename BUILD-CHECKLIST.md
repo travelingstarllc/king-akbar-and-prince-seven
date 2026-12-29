@@ -164,7 +164,10 @@ Master, on the app: "It don't has the connectors. Why you ain't giving no connec
       before. The small beside-it picture on the front stage is gone.
       His photo beside his name on his chat messages is unchanged, and
       the header photo is unchanged. Presentation only — neither
-      picture itself is altered (AVATAR.md).
+      picture itself is altered (AVATAR.md). SUPERSEDED for the stage
+      in kaps-v9 (see the ANIMATED AVATAR entry below): by Master's
+      direct order the stage now holds the drawn animated avatar; his
+      photo still stands at the top of the app and beside his words.
 - [x] **Talking motion on the front avatar: BUILT (index.html,
       pending deploy).** Master's order (same call): "as when I talk
       it'll talk" — and his word on the old build: "the crown just
@@ -180,7 +183,10 @@ Master, on the app: "It don't has the connectors. Why you ain't giving no connec
       drawn, moved, or matched to words on either picture; the motion
       is the whole picture bobbing as it talks. A true moving-face
       video avatar (a face that visibly speaks) is a later service
-      build, not this round.
+      build, not this round. SUPERSEDED in kaps-v9 (see the ANIMATED
+      AVATAR entry below): on Master's phone the bob read "jumping
+      and blinking," the still picture's mouth never moved, and
+      Master ordered the animated avatar in its place.
 - [x] **His words VISIBLE, large: BUILT (index.html, pending
       deploy).** Master's order (Dec 29, ~4:53 AM): "Make sure that
       I can see his words when he's texting and talking because I
@@ -231,6 +237,41 @@ Master, on the app: "It don't has the connectors. Why you ain't giving no connec
       strip. All kaps-v7 work stands: photo in the crown spot, talking
       motion, listening shimmer, big caption text, narrowed+shortened
       typing box, mute, barge-in, voice picker, volume, key lock.
+- [x] **ANIMATED AVATAR with a MOVING MOUTH: BUILT (index.html +
+      sw.js kaps-v9, pending deploy).** Master's orders (Dec 29,
+      ~5:08 AM EST), word for word: "I need for you to log my avatar
+      to very move his mouth" — then sharpened: "Just make it an
+      animated avatar" — and the spec: "His face features — eyes and
+      everything — and movement." His phone test of the kaps-v7/v8
+      still picture: the photo stood in the crown spot, but "it's
+      just jumping and blinking... his mouth is not moving nothing."
+      WHAT CHANGED: the front stage no longer holds a still picture.
+      A king drawn in the page (inline SVG) stands in the gold ring:
+      a gold crown carrying the sun, the crescent on top, and stars
+      (NEVER a cross), a full silver-grey beard, African royal
+      cloth, and a complete face — eyes with a calm occasional slow
+      blink, brows, nose — and a MOUTH that opens and closes in a
+      natural, varied rhythm while the King speaks, riding the
+      speak() lifecycle exactly: it moves only while speechSynthesis
+      is speaking and settles on utterance end, mute, voice-off, and
+      call end. Idle, he sways gentle and slow — nothing jerky,
+      nothing jumpy; while the ears are open in a Call he tilts,
+      attentive, mouth closed, in a soft steady glow. The old
+      whole-picture bob and the brightness shimmer are gone.
+      Master's photo no longer fills the stage (his Dec 29 ~4:51 AM
+      crown-spot order is superseded for the stage by this one);
+      applyPhoto() no longer swaps the stage picture, and the photo
+      still stands at the top of the app and beside his name on his
+      messages, exactly as before. THE LAW STANDS: this drawn avatar
+      is the app's front face ONLY, by Master's direct order — King
+      Akbar's production image law (AVATAR.md: face and body never
+      change, not animated, not cartoon) is untouched for skits and
+      productions. And the honest note stands with it: a true video
+      talking-head — a real face visibly speaking, HeyGen-style —
+      remains the later service build; Master already holds a HeyGen
+      account with an avatar named "Master" ready, and a live
+      streaming avatar wired through the bridge is that build. The
+      drawn avatar does not pretend to be that.
 - [ ] **Account connectors — one at a time, each under Master's own
       sign-in/key, each proven before the next:** Gmail, YouTube,
       Facebook, Instagram, TikTok. None can be wired from King's side:

@@ -71,29 +71,41 @@
   #myPhotoImg{width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); display:none;}
   .msgphoto{width:30px; height:30px; border-radius:50%; object-fit:cover; border:1px solid var(--gold); vertical-align:middle; margin-right:7px;}
   #photoPrev{width:74px; height:74px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); display:none; margin:6px 0;}
-  /* The front stage: ONE picture stands at the top of the chat, inside
-     the gold ring — Master's own photo when he has set one, the King's
-     crown picture when he has not (Master's order, Dec 29 ~4:51 AM:
-     "I want the picture inside — where the crown at"). Alive: a slow
-     breathing float while quiet; while the King speaks, a pulsing gold
-     ring AND a gentle talking bob of the whole picture, like a head
-     nodding as it talks; while the ears are open in a Call, a soft
-     listening shimmer. Presentation only — the pictures themselves
-     never change. The bob moves the whole picture; no mouth is drawn
-     or moved (no fake lip-sync). A true moving-face video avatar is
-     a later service build. */
+  /* The front stage: the ANIMATED AVATAR stands at the top of the chat
+     inside the gold ring — a king drawn in the page (inline SVG):
+     gold crown with the sun, the crescent and the stars (NEVER a
+     cross), full silver-grey beard, African royal cloth, and a
+     complete face — eyes that blink slow and calm, brows, nose — and
+     a MOUTH that opens and closes in a natural, varied rhythm while
+     the King speaks (Master's orders, Dec 29 ~5:08 AM: "I need for
+     you to log my avatar to very move his mouth" / "Just make it an
+     animated avatar" / "His face features — eyes and everything —
+     and movement"). Idle, he sways gentle and slow; while the ears
+     are open in a Call he tilts, attentive, mouth closed, in a soft
+     steady glow. Nothing jerky, nothing jumpy: the earlier
+     still-picture bob and brightness shimmer read "jumping and
+     blinking" on Master's phone and are gone. This drawn avatar is
+     the app's front face ONLY, by Master's direct order — King
+     Akbar's production image law (AVATAR.md: face and body never
+     change, not animated, not cartoon) stands untouched for skits
+     and productions. A true video talking-head is a later service
+     build. */
   #room-chat{overflow:hidden; min-height:0; gap:8px; padding:10px 14px;}
   #stage{display:flex; align-items:flex-end; justify-content:center; gap:14px; padding:4px 0 2px;}
-  #avatarWrap{width:84px; height:84px; border-radius:50%; border:2px solid var(--gold);
-    box-shadow:0 0 10px 2px rgba(212,175,55,.35); animation:kingfloat 5s ease-in-out infinite;}
+  #avatarWrap{width:84px; height:84px; border-radius:50%; border:2px solid var(--gold); overflow:hidden;
+    box-shadow:0 0 10px 2px rgba(212,175,55,.35); animation:kingfloat 5s ease-in-out infinite;
+    transition:box-shadow .8s ease;}
   #avatarWrap.speaking{animation:kingfloat 5s ease-in-out infinite, kingpulse 1.1s ease-in-out infinite;}
-  #kingAvatar{width:100%; height:100%; border-radius:50%; object-fit:cover; display:block;}
-  #avatarWrap.speaking #kingAvatar{animation:kingtalk .55s ease-in-out infinite;}
-  #avatarWrap.listening:not(.speaking) #kingAvatar{animation:kingshimmer 1.6s ease-in-out infinite;}
+  #avatarWrap.listening:not(.speaking){box-shadow:0 0 18px 5px rgba(212,175,55,.55);}
+  #kingSvg{width:100%; height:100%; display:block;}
+  #tiltG{transform-box:fill-box; transform-origin:50% 60%; transition:transform .8s ease;}
+  #avatarWrap.listening:not(.speaking) #tiltG{transform:rotate(-2.6deg);}
+  #headG{transform-box:fill-box; transform-origin:50% 88%; animation:kingsway 7s ease-in-out infinite;}
+  .lid{transform-box:fill-box; transform-origin:50% 0%; transform:scaleY(0); animation:kingblink 5.8s ease-in-out infinite;}
   @keyframes kingfloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-4px) scale(1.02);}}
   @keyframes kingpulse{0%,100%{box-shadow:0 0 10px 2px rgba(212,175,55,.45);}50%{box-shadow:0 0 28px 9px rgba(212,175,55,.9);}}
-  @keyframes kingtalk{0%,100%{transform:translateY(0) scale(1);}35%{transform:translateY(-2.5px) scale(1.04);}70%{transform:translateY(1px) scale(1.015);}}
-  @keyframes kingshimmer{0%,100%{filter:brightness(1);}50%{filter:brightness(1.18);}}
+  @keyframes kingsway{0%,100%{transform:rotate(-1.1deg) translateY(0);}50%{transform:rotate(1.1deg) translateY(-.6px);}}
+  @keyframes kingblink{0%,90%,100%{transform:scaleY(0);}94%{transform:scaleY(1);}98%{transform:scaleY(0);}}
   /* The live caption: the King's words, LARGE, under the front stage
      (Master's order, Dec 29 ~4:53 AM: "Make sure that I can see his
      words when he's texting and talking because I can't see it"). The
@@ -161,7 +173,83 @@
 <main>
   <section class="room on" id="room-chat">
     <div id="stage" aria-hidden="true">
-      <div id="avatarWrap"><img id="kingAvatar" src="icon-512.png" alt="King Akbar"></div>
+      <div id="avatarWrap"><svg id="kingSvg" viewBox="0 0 120 120" role="img" aria-label="King Akbar, animated avatar">
+        <defs>
+          <radialGradient id="bgGrad" cx="50%" cy="34%" r="80%">
+            <stop offset="0%" stop-color="#33245e"/><stop offset="100%" stop-color="#17102c"/>
+          </radialGradient>
+          <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8a5a30"/><stop offset="100%" stop-color="#6b4223"/>
+          </linearGradient>
+          <linearGradient id="beardGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e9edf1"/><stop offset="55%" stop-color="#aeb7be"/><stop offset="100%" stop-color="#cfd6dc"/>
+          </linearGradient>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f7dc7a"/><stop offset="55%" stop-color="#d4af37"/><stop offset="100%" stop-color="#a87f14"/>
+          </linearGradient>
+          <clipPath id="stageClip"><circle cx="60" cy="60" r="60"/></clipPath>
+          <mask id="beardMask">
+            <path d="M38,47 C46,62 74,62 82,47 C85,72 78,97 60,100 C42,97 35,72 38,47 Z" fill="#fff"/>
+            <ellipse cx="60" cy="75" rx="10" ry="8" fill="#000"/>
+          </mask>
+        </defs>
+        <g clip-path="url(#stageClip)">
+          <circle cx="60" cy="60" r="60" fill="url(#bgGrad)"/>
+          <circle cx="19" cy="24" r="1" fill="#ffe98a" opacity=".85"/>
+          <circle cx="100" cy="18" r="1.2" fill="#ffe98a" opacity=".7"/>
+          <circle cx="105" cy="42" r=".9" fill="#ffe98a" opacity=".6"/>
+          <circle cx="13" cy="50" r=".9" fill="#ffe98a" opacity=".6"/>
+          <!-- African royal cloth -->
+          <path d="M6,120 C9,99 27,90 60,90 C93,90 111,99 114,120 Z" fill="#4b237a"/>
+          <path d="M33,120 L47,94 L58,94 L51,120 Z" fill="#c99700"/>
+          <path d="M87,120 L73,94 L62,94 L69,120 Z" fill="#1e7a46"/>
+          <path d="M51,120 L60,99 L69,120 Z" fill="#b03a2e"/>
+          <path d="M27,120 L40,98 L47,98 L39,120 Z" fill="#1e7a46" opacity=".85"/>
+          <path d="M93,120 L80,98 L73,98 L81,120 Z" fill="#c99700" opacity=".85"/>
+          <circle cx="45" cy="97" r="1.4" fill="#f7dc7a"/><circle cx="53" cy="95" r="1.4" fill="#f7dc7a"/><circle cx="60" cy="94.6" r="1.4" fill="#f7dc7a"/><circle cx="67" cy="95" r="1.4" fill="#f7dc7a"/><circle cx="75" cy="97" r="1.4" fill="#f7dc7a"/>
+          <rect x="54" y="82" width="12" height="13" rx="4" fill="#6b4223"/>
+          <g id="tiltG"><g id="headG">
+            <ellipse cx="38.5" cy="57" rx="3.4" ry="5" fill="#7a4b28"/>
+            <ellipse cx="81.5" cy="57" rx="3.4" ry="5" fill="#7a4b28"/>
+            <ellipse cx="60" cy="55" rx="21" ry="23" fill="url(#skinGrad)"/>
+            <ellipse cx="60" cy="76" rx="11" ry="9.5" fill="url(#skinGrad)"/>
+            <g mask="url(#beardMask)">
+              <path d="M38,47 C46,62 74,62 82,47 C85,72 78,97 60,100 C42,97 35,72 38,47 Z" fill="url(#beardGrad)"/>
+              <path d="M44,60 C46,76 50,88 56,95" stroke="#8f99a1" stroke-width="1.1" fill="none" opacity=".55"/>
+              <path d="M76,60 C74,76 70,88 64,95" stroke="#8f99a1" stroke-width="1.1" fill="none" opacity=".55"/>
+              <path d="M60,66 C60,78 60,88 60,96" stroke="#8f99a1" stroke-width="1" fill="none" opacity=".4"/>
+            </g>
+            <ellipse cx="60" cy="67.5" rx="9.5" ry="3.4" fill="url(#beardGrad)"/>
+            <path d="M45,43.5 Q51.5,40.8 57,43" stroke="#d7dce1" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <path d="M63,43 Q68.5,40.8 75,43.5" stroke="#d7dce1" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <ellipse cx="51.5" cy="50" rx="4.8" ry="2.9" fill="#f5efe4"/>
+            <ellipse cx="68.5" cy="50" rx="4.8" ry="2.9" fill="#f5efe4"/>
+            <circle cx="51.5" cy="50" r="1.8" fill="#2a1608"/>
+            <circle cx="68.5" cy="50" r="1.8" fill="#2a1608"/>
+            <circle cx="50.9" cy="49.3" r=".55" fill="#fff"/>
+            <circle cx="67.9" cy="49.3" r=".55" fill="#fff"/>
+            <ellipse class="lid" cx="51.5" cy="50" rx="4.9" ry="3" fill="#7c4e2a"/>
+            <ellipse class="lid" cx="68.5" cy="50" rx="4.9" ry="3" fill="#7c4e2a"/>
+            <path d="M60,55 L57.6,63.5 Q60,65.8 62.4,63.5" stroke="#5d3a1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <circle cx="57.2" cy="64.8" r=".9" fill="#4a2c14"/>
+            <circle cx="62.8" cy="64.8" r=".9" fill="#4a2c14"/>
+            <path id="mouthClosed" d="M53,75.5 Q60,77.6 67,75.5" stroke="#402a18" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <ellipse id="mouthOpen" cx="60" cy="76.5" rx="5.2" ry="0" fill="#571f16"/>
+            <ellipse id="mouthTongue" cx="60" cy="76.5" rx="3" ry="0" fill="#8a4438"/>
+            <!-- The crown: the sun, the crescent on top, and stars — never a cross -->
+            <path d="M40,23 L45,11 L52,20 L60,8 L68,20 L75,11 L80,23 Z" fill="url(#goldGrad)" stroke="#8a6d1f" stroke-width=".8" stroke-linejoin="round"/>
+            <path d="M37,33 L83,33 L80,23 L40,23 Z" fill="url(#goldGrad)" stroke="#8a6d1f" stroke-width=".8" stroke-linejoin="round"/>
+            <path d="M60,10.4 L60,11.6 M55.4,11 L56.3,12 M64.6,11 L63.7,12 M53.9,15.5 L55.2,15.5 M66.1,15.5 L64.8,15.5" stroke="#e9b949" stroke-width="1.1" stroke-linecap="round"/>
+            <circle cx="60" cy="15.5" r="3.4" fill="#ffdf6b" stroke="#b8860b" stroke-width=".7"/>
+            <path transform="translate(60,4.2) rotate(-65) scale(.3) translate(-12,-12)" d="M21,12.79 A9,9 0 1,1 11.21,3 A7,7 0 0,0 21,12.79 Z" fill="#f7dc7a" stroke="#b8860b" stroke-width="1.6"/>
+            <path d="M44,13.5 L45.1,16.2 L47.8,17.3 L45.1,18.4 L44,21.1 L42.9,18.4 L40.2,17.3 L42.9,16.2 Z" fill="#ffe98a"/>
+            <path d="M76,13.5 L77.1,16.2 L79.8,17.3 L77.1,18.4 L76,21.1 L74.9,18.4 L72.2,17.3 L74.9,16.2 Z" fill="#ffe98a"/>
+            <circle cx="47" cy="28" r="1.6" fill="#e74c3c"/>
+            <circle cx="60" cy="28" r="1.6" fill="#3498db"/>
+            <circle cx="73" cy="28" r="1.6" fill="#2ecc71"/>
+          </g></g>
+        </g>
+      </svg></div>
     </div>
     <div id="caption" aria-live="polite"></div>
     <div id="chatlog" aria-live="polite"></div>
@@ -232,7 +320,7 @@
   <p style="color:var(--muted); font-size:13px;">One door, Master: always open the crown icon on your
      home screen. On iPhone the home-screen app and the browser copy keep separate
      Settings — a key saved in one does not show in the other.</p>
-  <label for="photoFile">Your photo, Master — it stands inside the crown spot on the front screen, at the top of the app, and beside your words</label>
+  <label for="photoFile">Your photo, Master — it stands at the top of the app and beside your words</label>
   <img id="photoPrev" alt="Your photo">
   <input id="photoFile" type="file" accept="image/*">
   <label for="bridge">Bridge address (built into the app and locked — nothing to paste here)</label>
@@ -442,19 +530,46 @@ function kingVoice(){
   if(fb){ lockedVoice = fb; store("voicename", fb.name); }
   return fb;
 }
-/* The front stage: while the King speaks, the picture on the front
-   carries the speaking state — a pulsing gold ring on the wrap and a
-   gentle talking bob of the whole picture (Master's order, Dec 29
-   ~4:51 AM: "as when I talk it'll talk" — the crown alone glowing was
-   not enough). Both settle the moment his voice stops, is cut, or is
-   muted — the bob rides the same class and the same lifecycle as the
-   ring. While the ears are open in a Call, the picture carries the
-   listening state — a soft shimmer. speakStart marks when the
-   current utterance began, for the barge-in guard below. */
+/* The front stage: the ANIMATED AVATAR (drawn in the page, inline
+   SVG) carries the speaking state — a pulsing gold ring on the wrap,
+   and the avatar's MOUTH opening and closing in a natural, varied
+   rhythm while the King speaks (Master's orders, Dec 29 ~5:08 AM:
+   "I need for you to log my avatar to very move his mouth" / "Just
+   make it an animated avatar" / "His face features — eyes and
+   everything — and movement"). The mouth rides this same lifecycle:
+   it starts when speech starts and settles the moment his voice
+   stops, is cut, or is muted. While the ears are open in a Call, the
+   avatar carries the listening state — mouth closed, a slight
+   attentive tilt. speakStart marks when the current utterance began,
+   for the barge-in guard below. */
 let speakStart = 0;
 function setStageSpeaking(on){
   const w = document.getElementById("avatarWrap");
   if(w) w.classList.toggle("speaking", !!on);
+  if(on) mouthStart(); else mouthStop();
+}
+/* The mouth engine: while the King speaks, the avatar's mouth opens
+   and closes at varied short intervals and varied openness — a
+   talking rhythm, never a metronome. When speech stops, the mouth
+   closes and the closed-mouth line returns. */
+let mouthTimer = null;
+function mouthStep(){
+  const o = document.getElementById("mouthOpen");
+  if(!o){ mouthTimer = null; return; }
+  const t = document.getElementById("mouthTongue");
+  const c = document.getElementById("mouthClosed");
+  const target = Math.random() < 0.22 ? 0.4 + Math.random() * 0.8 : 1.6 + Math.random() * 3.6;
+  o.setAttribute("ry", target.toFixed(2));
+  if(t){ t.setAttribute("ry", (target * 0.45).toFixed(2)); t.setAttribute("cy", (76.5 + target * 0.38).toFixed(2)); }
+  if(c) c.style.opacity = target > 1.1 ? "0" : "1";
+  mouthTimer = setTimeout(mouthStep, 80 + Math.random() * 150);
+}
+function mouthStart(){ if(mouthTimer) return; mouthStep(); }
+function mouthStop(){
+  if(mouthTimer){ clearTimeout(mouthTimer); mouthTimer = null; }
+  const o = document.getElementById("mouthOpen"); if(o) o.setAttribute("ry", "0");
+  const t = document.getElementById("mouthTongue"); if(t) t.setAttribute("ry", "0");
+  const c = document.getElementById("mouthClosed"); if(c) c.style.opacity = "1";
 }
 function setStageListening(on){
   const w = document.getElementById("avatarWrap");
@@ -571,17 +686,15 @@ muteBtn.addEventListener("click", () => {
 });
 showMute();
 /* Master's photo: picked once from his own phone, kept on this device only,
-   shrunk small so it rides light. Master's order (Dec 29, ~4:51 AM): the
-   photo goes INSIDE the crown spot — when he has set one, his photo fills
-   the big gold-ringed front circle as the main front avatar; when he has
-   not, the King's crown picture (icon-512.png) stands there. The photo
-   also rides at the top of the app and beside his words in the chat. */
+   shrunk small so it rides light. It stands at the top of the app and
+   beside his words in the chat. (It filled the front stage under his
+   Dec 29 ~4:51 AM crown-spot order, until Dec 29 ~5:08 AM, when Master
+   ordered the animated avatar on the stage instead — the stage is the
+   avatar's now, and this function no longer touches it.) */
 function applyPhoto(){
   const p = read("myphoto");
   const top = document.getElementById("myPhotoImg");
   if(top){ if(p){ top.src = p; top.style.display = "block"; } else { top.style.display = "none"; } }
-  const av = document.getElementById("kingAvatar");
-  if(av){ av.src = p || "icon-512.png"; av.alt = p ? "Master" : "King Akbar"; }
   const prev = document.getElementById("photoPrev");
   if(prev){ if(p){ prev.src = p; prev.style.display = "block"; } else { prev.style.display = "none"; } }
 }
