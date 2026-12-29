@@ -204,6 +204,10 @@
     <button id="clearChat" type="button">Clear the chat</button>
     <button id="saveSettings" class="primary" type="button">Save</button>
   </div>
+  <div class="row">
+    <button id="testBridge" type="button">Test the bridge</button>
+  </div>
+  <p class="hint" id="testOut" style="white-space:pre-wrap;word-break:break-word"></p>
 </dialog>
 
 <script>
@@ -586,6 +590,26 @@ if(read("textsize") === "large") document.body.style.fontSize = "19px";
 document.getElementById("clearKeys").addEventListener("click", () => {
   store("token", null); store("searchkey", null); store("bridge", null);
   document.getElementById("token").value = ""; document.getElementById("searchkey").value = ""; document.getElementById("bridge").value = "";
+});
+document.getElementById("testBridge").addEventListener("click", async () => {
+  const out = document.getElementById("testOut");
+  const token = document.getElementById("token").value.trim();
+  const bridge = (document.getElementById("bridge").value.trim() || "").replace(/\/+$/, "");
+  out.textContent = "Testing…";
+  try{
+    const r = await fetch(bridge || "https://models.github.ai/inference/chat/completions", {
+      method:"POST",
+      headers:{"Content-Type":"application/json", "Authorization":"Bearer " + token},
+      body: JSON.stringify({model:"openai/gpt-4o", stream:false, messages:[
+        {role:"system", content:"You are King Akbar. Answer in one short sentence."},
+        {role:"user", content:"Peace"}
+      ]})
+    });
+    const t = await r.text();
+    out.textContent = "Status: " + r.status + "\nType: " + (r.headers.get("Content-Type") || "?") + "\nBody (" + t.length + " chars):\n" + t.slice(0, 400);
+  }catch(e){
+    out.textContent = "Fetch failed: " + (e && e.name ? e.name : "Error") + " — " + (e && e.message ? e.message : String(e));
+  }
 });
 let installEvent = null;
 window.addEventListener("beforeinstallprompt", e => {
