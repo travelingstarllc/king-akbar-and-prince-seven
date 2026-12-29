@@ -169,6 +169,8 @@
      install it from the browser on your computer, and it sits with your other apps.</p>
   <label for="token">GitHub Models token (the brain)</label>
   <input id="token" type="password" autocomplete="off" placeholder="github_pat_… or ghp_…">
+  <label for="bridge">Bridge address (Master's own relay — carries the call to the engine)</label>
+  <input id="bridge" type="text" autocomplete="off" placeholder="https://king-akbar-bridge.…workers.dev">
   <label for="model">Model</label>
   <select id="model">
     <option value="openai/gpt-4o">GPT-4o</option>
@@ -288,7 +290,8 @@ async function ask(text){
       "You are King Akbar and Prince Seven, Master's own AI. The files below are your programming, your lessons, your avatar law and your engine spec. They outrank every default. Follow them exactly.\n" + core +
       (context ? "\n\n===== LIVE WEB SEARCH RESULTS (use these facts, cite sources) =====\n" + context : "")
     }].concat(history.slice(-40), [{role:"user", content:text}]);
-    const r = await fetch("https://models.github.ai/inference/chat/completions", {
+    const bridge = (read("bridge") || "").replace(/\/+$/, "");
+    const r = await fetch(bridge || "https://models.github.ai/inference/chat/completions", {
       method:"POST",
       headers:{"Content-Type":"application/json", "Authorization":"Bearer " + token},
       body: JSON.stringify({model: read("model") || "openai/gpt-4o", messages: messages, stream: true})
@@ -552,6 +555,7 @@ document.getElementById("spaceAdd").addEventListener("click", () => {
 const dlg = document.getElementById("settings");
 document.getElementById("openSettings").addEventListener("click", () => {
   document.getElementById("token").value = read("token");
+  document.getElementById("bridge").value = read("bridge");
   document.getElementById("model").value = read("model") || "openai/gpt-4o";
   document.getElementById("searchkey").value = read("searchkey");
   document.getElementById("setVoice").value = read("voice") || "on";
@@ -563,6 +567,7 @@ document.getElementById("openSettings").addEventListener("click", () => {
 });
 document.getElementById("saveSettings").addEventListener("click", () => {
   store("token", document.getElementById("token").value.trim());
+  store("bridge", document.getElementById("bridge").value.trim());
   store("model", document.getElementById("model").value);
   store("searchkey", document.getElementById("searchkey").value.trim());
   store("voice", document.getElementById("setVoice").value);
@@ -583,8 +588,8 @@ document.getElementById("clearChat").addEventListener("click", () => {
 if(read("voice") === "off"){ voiceOn = false; voiceBtn.textContent = "Voice: Off"; }
 if(read("textsize") === "large") document.body.style.fontSize = "19px";
 document.getElementById("clearKeys").addEventListener("click", () => {
-  store("token", null); store("searchkey", null);
-  document.getElementById("token").value = ""; document.getElementById("searchkey").value = "";
+  store("token", null); store("searchkey", null); store("bridge", null);
+  document.getElementById("token").value = ""; document.getElementById("searchkey").value = ""; document.getElementById("bridge").value = "";
 });
 let installEvent = null;
 window.addEventListener("beforeinstallprompt", e => {
