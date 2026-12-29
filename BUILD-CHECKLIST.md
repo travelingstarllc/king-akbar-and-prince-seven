@@ -527,6 +527,88 @@ Master, on the app: "It don't has the connectors. Why you ain't giving no connec
     faces, and a soft blurred contact shadow cast by the crown
     onto the hairline beneath the band, so it reads as a worn
     object, not a pasted sticker.
+- [x] **kaps-v11.3 — THE ROYAL ROBE ON THE STAGE, AND THE VOICE
+      MADE CLEAR: BUILT LOCALLY (index.html + sw.js kaps-v11.3),
+      pending ship.** Two of Master's orders in one build. (1)
+      Dec 29, 2026, ~1:10 PM EST: the app avatar needs the ROYAL
+      ROBE, the same treatment as the crown — approved with his
+      "Yes." With his photo set, the stage was only his crowned
+      picture in a ring; there was no robe, and the drawn fallback
+      king's robe (purple with kente stripes) had never been
+      matched to King's cloth. (2) Dec 29, 2026, ~1:11 PM EST:
+      the app's voice "still sound like a little tiny little
+      voice. And cracky. He need to be clear. Make his voice
+      clear." Fixed, nothing else changed:
+  - **THE ROBE, MATCHED TO KING'S CLOTH:** studied from Master's
+    three call screenshots (Dec 29, 11:23–11:25 AM). King's cloth
+    is deep BLACK royal cloth carrying rich GOLD embroidery: a
+    wide embroidered chest panel/placket with filigree
+    scrollwork, parallel gold braid lines, a gold-embroidered
+    neckline, and the gold ER laurel emblem on the chest. The
+    photo stage is now a BUST PORTRAIT — a new robe overlay
+    (#stageRobe) across the shoulders at the bottom of the
+    stage, drawn to that design: black cloth with shaded folds
+    and an upper-left sheen, an embroidered center panel with a
+    gold vine, leaf scrolls and studs between double gold braid
+    borders, double gold braid following the neckline, small
+    gold sprigs on the shoulders, and the ER laurel emblem on
+    the wearer's left chest. No flat fills anywhere; a soft
+    shadow falls where the cloth meets the portrait (a blurred
+    shade under the neckline inside the artwork, and the
+    element's own drop-shadow tracing the cloth's edge), so it
+    reads worn, not pasted.
+  - **GEOMETRY — SHOULDERS ONLY, FACE CLEAR:** the robe rides
+    the bottom 34% of the stage. Its highest points, the
+    shoulder line at the sides, reach only ~69% down the stage;
+    the neckline dips to ~81% at center. It overlaps the
+    photo's shoulders and chest only — the kaps-v11.2 law
+    stands untouched (crown exactly as built; eyes, nose and
+    mouth 100% clear). The stage is one element, so the bust
+    portrait composes the same on the main screen and in the
+    call screen's square and wide sizes. At the SMALL ROUND
+    call size (104px) the robe drops out cleanly by size class
+    — crown + face only, because at that size the robe would
+    be illegible.
+  - **THE FALLBACK KING RE-DRESSED:** the drawn king's robe is
+    redrawn to the same matched cloth — black shaded cloth,
+    the same embroidered panel, braid, filigree and ER laurel
+    emblem — so both faces of the app wear the same royal
+    cloth. The purple-and-kente-stripes robe is retired.
+  - **THE VOICE MADE CLEAR — WHAT WAS TUNED:** (a) BEST VOICE
+    AUTO-PICK: when Master has not saved his own pick, the
+    auto-pick now takes the highest-quality voice on the
+    device — a voice whose name carries the phone's own
+    "Enhanced" or "Premium" quality label beats a standard
+    voice, and a "Compact" voice is used only when nothing
+    better exists — inside the African-locale preference the
+    picker already uses, then the King's male names, then US
+    English. Master's own saved pick still wins over all auto
+    logic — his choice is law: a pick he saves in Settings is
+    now marked as his own, and the auto-pick never overrules
+    it (a name an earlier auto-lock merely stored does not
+    count as his pick, so this upgrade reaches his phone).
+    (b) FULLER SOUND: the utterance pitch is now 0.95 (the
+    thin, tiny read came from the old small-voice setting);
+    the speaking rate stays the clear 0.92; the utterance
+    volume follows the app's Volume setting, full by default.
+    (c) NO CRACKLE FROM LONG SPEECH: replies are spoken in
+    sentence-sized utterances queued in order, and any single
+    sentence longer than ~180 characters is cut again at a
+    clause mark or a word gap — phone speech crackles and
+    drops on very long utterances; short pieces stay clear.
+    Mute and barge-in still cut the WHOLE queue at once
+    (speechSynthesis.cancel() clears every queued piece), and
+    the speaking state stays on from the first piece until
+    the last piece truly ends.
+  - **THE HONEST LIMIT, IN PLAIN WORDS:** the phone's built-in
+    voices are now tuned to their best — best voice picked,
+    fuller pitch, clear rate, speech cut into clean pieces.
+    That is the ceiling of the voices built into the phone.
+    The true pinned professional voice — one exact voice,
+    guaranteed the same every time — comes through the bridge
+    voice step already on this list (server-side speech
+    through the bridge with one pinned voice), not from the
+    phone's built-in set.
 - [ ] **HIS OWN EMAIL ADDRESS — FIRST on the connectors list
       (Master's order, Dec 29, 2026, ~11:14 AM EST).** The app King
       Akbar must have his OWN email address, set up like King Akbar's

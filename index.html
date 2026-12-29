@@ -128,6 +128,27 @@
   #stageCrown{position:absolute; top:-2%; left:50%; transform:translateX(-50%); width:62%; pointer-events:none; display:none; filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));}
   #avatarWrap.speaking #stagePhoto{animation:phototalk .9s ease-in-out infinite;}
   @keyframes phototalk{0%,100%{transform:scale(1.04) translateY(0);}50%{transform:scale(1.07) translateY(-1.6%);}}
+  /* kaps-v11.3 (Master's order, Dec 29 ~1:10 PM, approved with his
+     "Yes"): THE ROYAL ROBE on the photo stage — the same treatment
+     as the crown. The stage is now a bust portrait: the crown on
+     the head (kaps-v11.2, untouched), Master's face fully clear,
+     and King's royal robe across the shoulders at the bottom.
+     The cloth is matched to King's own cloth in Master's call
+     screenshots (Dec 29, 11:23–11:25 AM): deep black royal cloth,
+     a wide gold-embroidered chest panel and placket with filigree
+     scrollwork, double gold braid trim at the neckline, and the
+     gold ER laurel emblem on the chest — rendered real like the
+     crown: shaded folds, light from the upper left, gold trim
+     with highlight, no flat fills, and a soft shadow where the
+     cloth meets the portrait so it reads worn, not pasted.
+     Geometry: the robe rides the bottom 34% of the stage; its
+     highest points (the shoulder line at the sides) reach only
+     ~69% down the stage and the neckline dips to ~81% at center —
+     shoulders and bottom only, never the face. In the small round
+     call size the robe drops out (crown + face only) — see the
+     size-small rule below. The drawn fallback king wears the
+     same matched cloth (his robe was re-dressed in this build). */
+  #stageRobe{position:absolute; left:0; bottom:0; width:100%; pointer-events:none; display:none; filter:drop-shadow(0 -2px 3px rgba(0,0,0,.4));}
   /* The live caption: the King's words, LARGE, under the front stage
      (Master's order, Dec 29 ~4:53 AM: "Make sure that I can see his
      words when he's texting and talking because I can't see it"). The
@@ -189,6 +210,9 @@
      riding over it. */
   #callScreen.size-small #callStageSlot{align-self:flex-end; margin-right:64px;}
   #callScreen.size-small #avatarWrap{width:104px; height:104px; border-radius:50%; border-width:2px;}
+  /* kaps-v11.3: at the small round size the robe would be illegible
+     mush — it drops out cleanly; crown + face only. */
+  #callScreen.size-small #stageRobe{display:none !important;}
   #callScreen.size-wide{padding:0; gap:0;}
   #callScreen.size-wide #avatarWrap{width:100vw; height:100dvh; border-radius:0; border-width:0;}
   #callScreen.size-wide #callStatusPill{position:absolute; top:calc(12px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%);}
@@ -280,6 +304,21 @@
             <stop offset="0%" stop-color="#fff3b0"/><stop offset="55%" stop-color="#e9c44a"/><stop offset="100%" stop-color="#96700f"/>
           </radialGradient>
           <filter id="crownBlurF" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.1"/></filter>
+          <linearGradient id="robeClothF" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#26262c"/><stop offset="45%" stop-color="#131316"/><stop offset="100%" stop-color="#060607"/>
+          </linearGradient>
+          <linearGradient id="robeSheenF" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity=".10"/><stop offset="35%" stop-color="#ffffff" stop-opacity=".02"/><stop offset="72%" stop-color="#000000" stop-opacity=".16"/><stop offset="100%" stop-color="#000000" stop-opacity=".30"/>
+          </linearGradient>
+          <linearGradient id="robeGoldF" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f6d76a"/><stop offset="45%" stop-color="#d4af37"/><stop offset="100%" stop-color="#96700f"/>
+          </linearGradient>
+          <linearGradient id="robeGoldHF" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ffe98a"/><stop offset="30%" stop-color="#f3cd55"/><stop offset="62%" stop-color="#d4af37"/><stop offset="100%" stop-color="#8a6410"/>
+          </linearGradient>
+          <linearGradient id="robePanelF" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2e2105"/><stop offset="100%" stop-color="#120d02"/>
+          </linearGradient>
           <clipPath id="stageClip"><circle cx="60" cy="60" r="60"/></clipPath>
           <mask id="beardMask">
             <path d="M38,47 C46,62 74,62 82,47 C85,72 78,97 60,100 C42,97 35,72 38,47 Z" fill="#fff"/>
@@ -292,14 +331,39 @@
           <circle cx="100" cy="18" r="1.2" fill="#ffe98a" opacity=".7"/>
           <circle cx="105" cy="42" r=".9" fill="#ffe98a" opacity=".6"/>
           <circle cx="13" cy="50" r=".9" fill="#ffe98a" opacity=".6"/>
-          <!-- African royal cloth -->
-          <path d="M6,120 C9,99 27,90 60,90 C93,90 111,99 114,120 Z" fill="#4b237a"/>
-          <path d="M33,120 L47,94 L58,94 L51,120 Z" fill="#c99700"/>
-          <path d="M87,120 L73,94 L62,94 L69,120 Z" fill="#1e7a46"/>
-          <path d="M51,120 L60,99 L69,120 Z" fill="#b03a2e"/>
-          <path d="M27,120 L40,98 L47,98 L39,120 Z" fill="#1e7a46" opacity=".85"/>
-          <path d="M93,120 L80,98 L73,98 L81,120 Z" fill="#c99700" opacity=".85"/>
-          <circle cx="45" cy="97" r="1.4" fill="#f7dc7a"/><circle cx="53" cy="95" r="1.4" fill="#f7dc7a"/><circle cx="60" cy="94.6" r="1.4" fill="#f7dc7a"/><circle cx="67" cy="95" r="1.4" fill="#f7dc7a"/><circle cx="75" cy="97" r="1.4" fill="#f7dc7a"/>
+          <!-- African royal cloth (kaps-v11.3): re-dressed to match
+               King's own cloth in Master's call screenshots — deep
+               black royal cloth, a wide gold-embroidered chest panel
+               and placket with filigree scrollwork, double gold braid
+               at the neckline, the gold ER laurel emblem on the chest.
+               The purple-and-kente-stripes cloth is retired. Shaded
+               folds and a light from the upper left, like the crown:
+               real, not flat. The beard and head are drawn over the
+               panel's top, as cloth sits under the chin. -->
+          <path d="M6,120 C9,99 27,90 60,90 C93,90 111,99 114,120 Z" fill="url(#robeClothF)"/>
+          <path d="M6,120 C9,99 27,90 60,90 C93,90 111,99 114,120 Z" fill="url(#robeSheenF)"/>
+          <path d="M25,98 C27,105 27,112 25,120" stroke="#000" stroke-width="2.4" fill="none" opacity=".25"/>
+          <path d="M95,98 C93,105 93,112 95,120" stroke="#000" stroke-width="2.4" fill="none" opacity=".25"/>
+          <path d="M40,94 C41,102 41,111 40,120" stroke="#000" stroke-width="1.8" fill="none" opacity=".16"/>
+          <path d="M80,94 C79,102 79,111 80,120" stroke="#000" stroke-width="1.8" fill="none" opacity=".16"/>
+          <path d="M29,99 C31,106 31,113 29,120" stroke="#fff" stroke-width="3" fill="none" opacity=".05"/>
+          <path d="M48,95 L72,95 L78,120 L42,120 Z" fill="url(#robePanelF)"/>
+          <path d="M48,95 L42.5,120" stroke="url(#robeGoldHF)" stroke-width="1.5" fill="none"/>
+          <path d="M72,95 L77.5,120" stroke="url(#robeGoldHF)" stroke-width="1.5" fill="none"/>
+          <path d="M50.5,95.5 L46,120" stroke="url(#robeGoldF)" stroke-width=".7" fill="none" opacity=".85"/>
+          <path d="M69.5,95.5 L74,120" stroke="url(#robeGoldF)" stroke-width=".7" fill="none" opacity=".85"/>
+          <path d="M60,102 C56.5,104.5 63.5,106.5 60,109 C56.5,111.5 63.5,113.5 60,116" stroke="url(#robeGoldF)" stroke-width=".85" fill="none" opacity=".9"/>
+          <path d="M52,104.5 q2.8,-2.2 5,0 q-2.2,1.8 -5,0 Z" fill="url(#robeGoldF)" opacity=".85"/>
+          <path d="M68,104.5 q-2.8,-2.2 -5,0 q2.2,1.8 5,0 Z" fill="url(#robeGoldF)" opacity=".85"/>
+          <path d="M52,112 q2.8,-2.2 5,0 q-2.2,1.8 -5,0 Z" fill="url(#robeGoldF)" opacity=".8"/>
+          <path d="M68,112 q-2.8,-2.2 -5,0 q2.2,1.8 5,0 Z" fill="url(#robeGoldF)" opacity=".8"/>
+          <circle cx="60" cy="103.6" r=".55" fill="url(#robeGoldF)"/><circle cx="60" cy="107.6" r=".55" fill="url(#robeGoldF)"/><circle cx="60" cy="111.6" r=".55" fill="url(#robeGoldF)"/><circle cx="60" cy="115.6" r=".55" fill="url(#robeGoldF)"/><circle cx="60" cy="118.8" r=".55" fill="url(#robeGoldF)"/>
+          <path d="M12,104 C30,93 45,91 60,91 C75,91 90,93 108,104" stroke="url(#robeGoldHF)" stroke-width="1.6" fill="none"/>
+          <path d="M14,107.5 C32,96.5 46,94.5 60,94.5 C74,94.5 88,96.5 106,107.5" stroke="url(#robeGoldF)" stroke-width=".8" fill="none" opacity=".85"/>
+          <path d="M84.6,114.5 C83.2,110.5 83.2,106.5 85,103.2" stroke="url(#robeGoldF)" stroke-width=".7" fill="none"/>
+          <path d="M91.4,114.5 C92.8,110.5 92.8,106.5 91,103.2" stroke="url(#robeGoldF)" stroke-width=".7" fill="none"/>
+          <path d="M85.2,109.5 l-2.2,-.7 M85,106.8 l-2.1,-.9 M91,109.5 l2.2,-.7 M91,106.8 l2.1,-.9" stroke="url(#robeGoldF)" stroke-width=".6"/>
+          <text x="88" y="111.8" font-family="Georgia, 'Times New Roman', serif" font-size="5.2" font-weight="bold" fill="url(#robeGoldF)" text-anchor="middle">ER</text>
           <rect x="54" y="82" width="12" height="13" rx="4" fill="#6b4223"/>
           <g id="tiltG"><g id="headG">
             <ellipse cx="38.5" cy="57" rx="3.4" ry="5" fill="#7a4b28"/>
@@ -356,7 +420,7 @@
             <circle cx="75.8" cy="29.4" r=".85" fill="#f7dc7a" stroke="#8a6d1f" stroke-width=".35"/>
           </g></g>
         </g>
-      </svg><svg id="stageCrown" viewBox="0 -3.5 100 58.5" aria-hidden="true"><defs><linearGradient id="crownMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffe98a"/><stop offset="30%" stop-color="#f3cd55"/><stop offset="62%" stop-color="#d4af37"/><stop offset="100%" stop-color="#8a6410"/></linearGradient><linearGradient id="crownBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f6d76a"/><stop offset="45%" stop-color="#d4af37"/><stop offset="100%" stop-color="#96700f"/></linearGradient><linearGradient id="crownShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6e5310"/><stop offset="100%" stop-color="#3d2c05"/></linearGradient><radialGradient id="sunMetal" cx="38%" cy="32%" r="80%"><stop offset="0%" stop-color="#fff3b0"/><stop offset="55%" stop-color="#f0c93f"/><stop offset="100%" stop-color="#b8860b"/></radialGradient><radialGradient id="orbMetal" cx="35%" cy="30%" r="85%"><stop offset="0%" stop-color="#fff3b0"/><stop offset="55%" stop-color="#e9c44a"/><stop offset="100%" stop-color="#96700f"/></radialGradient><filter id="crownBlur" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="1.6"/></filter></defs><ellipse cx="50" cy="53.6" rx="40" ry="2.8" fill="#000" opacity=".3" filter="url(#crownBlur)"/><path d="M15,40 C12.5,19 27,8.5 50,7.5 C73,8.5 87.5,19 85,40 Z" fill="url(#crownShade)"/><path d="M20,40 C12,27 16.5,12.5 34,7.8 C24.5,12 22.5,25 27,40 Z" fill="url(#crownMetal)" stroke="#7a5c0e" stroke-width=".7" stroke-linejoin="round"/><path d="M80,40 C88,27 83.5,12.5 66,7.8 C75.5,12 77.5,25 73,40 Z" fill="url(#crownMetal)" stroke="#7a5c0e" stroke-width=".7" stroke-linejoin="round"/><path d="M41,40 C41.8,21 45.5,9.5 50,7.6 C54.5,9.5 58.2,21 59,40 Z" fill="url(#crownMetal)" stroke="#7a5c0e" stroke-width=".7" stroke-linejoin="round"/><path d="M30.5,11.5 C26.8,18.5 25.8,28 26.8,38" stroke="#7a5c0e" stroke-width=".7" fill="none" opacity=".6"/><path d="M69.5,11.5 C73.2,18.5 74.2,28 73.2,38" stroke="#7a5c0e" stroke-width=".7" fill="none" opacity=".6"/><path d="M50,11 C50,19 50,29 50,38" stroke="#7a5c0e" stroke-width=".7" fill="none" opacity=".55"/><circle cx="50" cy="7.2" r="3.1" fill="url(#orbMetal)" stroke="#8a6d1f" stroke-width=".6"/><path transform="translate(50,3.2) rotate(-65) scale(.38) translate(-12,-12)" d="M21,12.79 A9,9 0 1,1 11.21,3 A7,7 0 0,0 21,12.79 Z" fill="url(#crownMetal)" stroke="#8a6d1f" stroke-width="1.7"/><path d="M9,39.5 L91,39.5 L94,51.5 Q50,57.5 6,51.5 Z" fill="url(#crownBand)" stroke="#7a5c0e" stroke-width=".7" stroke-linejoin="round"/><path d="M10,40.6 L90,40.6" stroke="#ffec9e" stroke-width=".9" opacity=".8"/><path d="M50,41.3 L50,42.5 M45.9,42.7 L46.7,43.7 M54.1,42.7 L53.3,43.7 M45.5,45.8 L46.7,45.8 M54.5,45.8 L53.3,45.8 M45.9,48.9 L46.7,47.9 M54.1,48.9 L53.3,47.9 M50,50.3 L50,49.1" stroke="#e9b949" stroke-width="1.1" stroke-linecap="round" fill="none"/><circle cx="50" cy="45.8" r="2.9" fill="url(#sunMetal)" stroke="#b8860b" stroke-width=".6"/><path transform="translate(30.5,45.8) rotate(-65) scale(.27) translate(-12,-12)" d="M21,12.79 A9,9 0 1,1 11.21,3 A7,7 0 0,0 21,12.79 Z" fill="#f7dc7a" stroke="#8a6d1f" stroke-width="2.4"/><path transform="translate(69.5,45.8) rotate(-65) scale(.27) translate(-12,-12)" d="M21,12.79 A9,9 0 1,1 11.21,3 A7,7 0 0,0 21,12.79 Z" fill="#f7dc7a" stroke="#8a6d1f" stroke-width="2.4"/><path d="M40,43.5 L40.7,45.1 L42.3,45.8 L40.7,46.5 L40,48.1 L39.3,46.5 L37.7,45.8 L39.3,45.1 Z" fill="#ffe98a"/><path d="M60,43.5 L60.7,45.1 L62.3,45.8 L60.7,46.5 L60,48.1 L59.3,46.5 L57.7,45.8 L59.3,45.1 Z" fill="#ffe98a"/><circle cx="17" cy="46" r="1.2" fill="#f7dc7a" stroke="#8a6d1f" stroke-width=".4"/><circle cx="83" cy="46" r="1.2" fill="#f7dc7a" stroke="#8a6d1f" stroke-width=".4"/><circle cx="23.5" cy="38.6" r="1.5" fill="url(#orbMetal)" stroke="#8a6d1f" stroke-width=".45"/><circle cx="50" cy="37.8" r="1.5" fill="url(#orbMetal)" stroke="#8a6d1f" stroke-width=".45"/><circle cx="76.5" cy="38.6" r="1.5" fill="url(#orbMetal)" stroke="#8a6d1f" stroke-width=".45"/></svg></div>
+      </svg><svg id="stageCrown" viewBox="0 -3.5 100 58.5" aria-hidden="true"><defs><linearGradient id="crownMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffe98a"/><stop offset="30%" stop-color="#f3cd55"/><stop offset="62%" stop-color="#d4af37"/><stop offset="100%" stop-color="#8a6410"/></linearGradient><linearGradient id="crownBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f6d76a"/><stop offset="45%" stop-color="#d4af37"/><stop offset="100%" stop-color="#96700f"/></linearGradient><linearGradient id="crownShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6e5310"/><stop offset="100%" stop-color="#3d2c05"/></linearGradient><radialGradient id="sunMetal" cx="38%" cy="32%" r="80%"><stop offset="0%" stop-color="#fff3b0"/><stop offset="55%" stop-color="#f0c93f"/><stop offset="100%" stop-color="#b8860b"/></radialGradient><radialGradient id="orbMetal" cx="35%" cy="30%" r="85%"><stop offset="0%" stop-color="#fff3b0"/><stop offset="55%" stop-color="#e9c44a"/><stop offset="100%" stop-color="#96700f"/></radialGradient><filter id="crownBlur" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="1.6"/></filter></defs><ellipse cx="50" cy="53.6" rx="40" ry="2.8" fill="#000" opacity=".3" filter="url(#crownBlur)"/><path d="M15,40 C12.5,19 27,8.5 50,7.5 C73,8.5 87.5,19 85,40 Z" fill="url(#crownShade)"/><path d="M20,40 C12,27 16.5,12.5 34,7.8 C24.5,12 22.5,25 27,40 Z" fill="url(#crownMetal)" stroke="#7a5c0e" stroke-width=".7" stroke-linejoin="round"/><path d="M80,40 C88,27 83.5,12.5 66,7.8 C75.5,12 77.5,25 73,40 Z" fill="url(#crownMetal)" stroke="#7a5c0e" stroke-width=".7" stroke-linejoin="round"/><path d="M41,40 C41.8,21 45.5,9.5 50,7.6 C54.5,9.5 58.2,21 59,40 Z" fill="url(#crownMetal)" stroke="#7a5c0e" stroke-width=".7" stroke-linejoin="round"/><path d="M30.5,11.5 C26.8,18.5 25.8,28 26.8,38" stroke="#7a5c0e" stroke-width=".7" fill="none" opacity=".6"/><path d="M69.5,11.5 C73.2,18.5 74.2,28 73.2,38" stroke="#7a5c0e" stroke-width=".7" fill="none" opacity=".6"/><path d="M50,11 C50,19 50,29 50,38" stroke="#7a5c0e" stroke-width=".7" fill="none" opacity=".55"/><circle cx="50" cy="7.2" r="3.1" fill="url(#orbMetal)" stroke="#8a6d1f" stroke-width=".6"/><path transform="translate(50,3.2) rotate(-65) scale(.38) translate(-12,-12)" d="M21,12.79 A9,9 0 1,1 11.21,3 A7,7 0 0,0 21,12.79 Z" fill="url(#crownMetal)" stroke="#8a6d1f" stroke-width="1.7"/><path d="M9,39.5 L91,39.5 L94,51.5 Q50,57.5 6,51.5 Z" fill="url(#crownBand)" stroke="#7a5c0e" stroke-width=".7" stroke-linejoin="round"/><path d="M10,40.6 L90,40.6" stroke="#ffec9e" stroke-width=".9" opacity=".8"/><path d="M50,41.3 L50,42.5 M45.9,42.7 L46.7,43.7 M54.1,42.7 L53.3,43.7 M45.5,45.8 L46.7,45.8 M54.5,45.8 L53.3,45.8 M45.9,48.9 L46.7,47.9 M54.1,48.9 L53.3,47.9 M50,50.3 L50,49.1" stroke="#e9b949" stroke-width="1.1" stroke-linecap="round" fill="none"/><circle cx="50" cy="45.8" r="2.9" fill="url(#sunMetal)" stroke="#b8860b" stroke-width=".6"/><path transform="translate(30.5,45.8) rotate(-65) scale(.27) translate(-12,-12)" d="M21,12.79 A9,9 0 1,1 11.21,3 A7,7 0 0,0 21,12.79 Z" fill="#f7dc7a" stroke="#8a6d1f" stroke-width="2.4"/><path transform="translate(69.5,45.8) rotate(-65) scale(.27) translate(-12,-12)" d="M21,12.79 A9,9 0 1,1 11.21,3 A7,7 0 0,0 21,12.79 Z" fill="#f7dc7a" stroke="#8a6d1f" stroke-width="2.4"/><path d="M40,43.5 L40.7,45.1 L42.3,45.8 L40.7,46.5 L40,48.1 L39.3,46.5 L37.7,45.8 L39.3,45.1 Z" fill="#ffe98a"/><path d="M60,43.5 L60.7,45.1 L62.3,45.8 L60.7,46.5 L60,48.1 L59.3,46.5 L57.7,45.8 L59.3,45.1 Z" fill="#ffe98a"/><circle cx="17" cy="46" r="1.2" fill="#f7dc7a" stroke="#8a6d1f" stroke-width=".4"/><circle cx="83" cy="46" r="1.2" fill="#f7dc7a" stroke="#8a6d1f" stroke-width=".4"/><circle cx="23.5" cy="38.6" r="1.5" fill="url(#orbMetal)" stroke="#8a6d1f" stroke-width=".45"/><circle cx="50" cy="37.8" r="1.5" fill="url(#orbMetal)" stroke="#8a6d1f" stroke-width=".45"/><circle cx="76.5" cy="38.6" r="1.5" fill="url(#orbMetal)" stroke="#8a6d1f" stroke-width=".45"/></svg><svg id="stageRobe" viewBox="0 0 100 34" aria-hidden="true"><defs><linearGradient id="robeCloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#26262c"/><stop offset="45%" stop-color="#131316"/><stop offset="100%" stop-color="#060607"/></linearGradient><linearGradient id="robeSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffffff" stop-opacity=".10"/><stop offset="35%" stop-color="#ffffff" stop-opacity=".02"/><stop offset="72%" stop-color="#000000" stop-opacity=".16"/><stop offset="100%" stop-color="#000000" stop-opacity=".30"/></linearGradient><linearGradient id="robeGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f6d76a"/><stop offset="45%" stop-color="#d4af37"/><stop offset="100%" stop-color="#96700f"/></linearGradient><linearGradient id="robeGoldH" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffe98a"/><stop offset="30%" stop-color="#f3cd55"/><stop offset="62%" stop-color="#d4af37"/><stop offset="100%" stop-color="#8a6410"/></linearGradient><linearGradient id="robePanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e2105"/><stop offset="100%" stop-color="#120d02"/></linearGradient><linearGradient id="robeNeckShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000000" stop-opacity=".5"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient><filter id="robeBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.1"/></filter></defs><path d="M0,10 C25,3 38,9 50,15 C62,9 75,3 100,10 L100,34 L0,34 Z" fill="url(#robeCloth)"/><path d="M0,10 C25,3 38,9 50,15 C62,9 75,3 100,10 L100,34 L0,34 Z" fill="url(#robeSheen)"/><path d="M0,10 C25,3 38,9 50,15 C62,9 75,3 100,10 L100,19 C75,12 62,18 50,24 C38,18 25,12 0,19 Z" fill="url(#robeNeckShade)"/><path d="M18,11.5 C20,19 20,27 18,34" stroke="#000" stroke-width="2.2" fill="none" opacity=".25"/><path d="M82,11.5 C80,19 80,27 82,34" stroke="#000" stroke-width="2.2" fill="none" opacity=".25"/><path d="M34,12.5 C35,20 35,27 34,34" stroke="#000" stroke-width="1.8" fill="none" opacity=".16"/><path d="M66,12.5 C65,20 65,27 66,34" stroke="#000" stroke-width="1.8" fill="none" opacity=".16"/><path d="M21.5,12 C23,19.5 23,27 21.5,34" stroke="#fff" stroke-width="2.6" fill="none" opacity=".05"/><path d="M43,16.8 L57,16.8 L61,34 L39,34 Z" fill="url(#robePanel)"/><path d="M43,16.8 L39.5,34" stroke="url(#robeGoldH)" stroke-width="1.5" fill="none"/><path d="M57,16.8 L60.5,34" stroke="url(#robeGoldH)" stroke-width="1.5" fill="none"/><path d="M45.2,17.2 L42.6,34" stroke="url(#robeGold)" stroke-width=".7" fill="none" opacity=".85"/><path d="M54.8,17.2 L57.4,34" stroke="url(#robeGold)" stroke-width=".7" fill="none" opacity=".85"/><path d="M50,19 C46.5,21.5 53.5,23.5 50,26 C46.5,28.5 53.5,30.5 50,33" stroke="url(#robeGold)" stroke-width=".85" fill="none" opacity=".9"/><path d="M44.5,20.5 q2.8,-2.2 5,0 q-2.2,1.8 -5,0 Z" fill="url(#robeGold)" opacity=".85"/><path d="M55.5,20.5 q-2.8,-2.2 -5,0 q2.2,1.8 5,0 Z" fill="url(#robeGold)" opacity=".85"/><path d="M44.5,27.5 q2.8,-2.2 5,0 q-2.2,1.8 -5,0 Z" fill="url(#robeGold)" opacity=".8"/><path d="M55.5,27.5 q-2.8,-2.2 -5,0 q2.2,1.8 5,0 Z" fill="url(#robeGold)" opacity=".8"/><circle cx="50" cy="20.6" r=".55" fill="url(#robeGold)"/><circle cx="50" cy="24.6" r=".55" fill="url(#robeGold)"/><circle cx="50" cy="28.6" r=".55" fill="url(#robeGold)"/><circle cx="50" cy="32.4" r=".55" fill="url(#robeGold)"/><path d="M14,9.5 q2.4,-1.9 4.4,0 q-2,1.6 -4.4,0 Z" fill="url(#robeGold)" opacity=".7"/><path d="M24,6.8 q2.4,-1.9 4.4,0 q-2,1.6 -4.4,0 Z" fill="url(#robeGold)" opacity=".7"/><path d="M86,9.5 q-2.4,-1.9 -4.4,0 q2,1.6 4.4,0 Z" fill="url(#robeGold)" opacity=".7"/><path d="M76,6.8 q-2.4,-1.9 -4.4,0 q2,1.6 4.4,0 Z" fill="url(#robeGold)" opacity=".7"/><path d="M0,10 C25,3 38,9 50,15 C62,9 75,3 100,10" stroke="url(#robeGoldH)" stroke-width="1.6" fill="none"/><path d="M0,12.4 C25,5.4 38,11.4 50,17.4 C62,11.4 75,5.4 100,12.4" stroke="url(#robeGold)" stroke-width=".8" fill="none" opacity=".85"/><path d="M70.6,29.5 C69.2,25.5 69.2,21.5 71,18.2" stroke="url(#robeGold)" stroke-width=".7" fill="none"/><path d="M77.4,29.5 C78.8,25.5 78.8,21.5 77,18.2" stroke="url(#robeGold)" stroke-width=".7" fill="none"/><path d="M71.2,24.5 l-2.2,-.7 M71,21.8 l-2.1,-.9 M77,24.5 l2.2,-.7 M77,21.8 l2.1,-.9" stroke="url(#robeGold)" stroke-width=".6"/><text x="74" y="26.8" font-family="Georgia, 'Times New Roman', serif" font-size="5.2" font-weight="bold" fill="url(#robeGold)" text-anchor="middle">ER</text></svg></div>
     </div>
     <div id="caption" aria-live="polite"></div>
     <div id="chatlog" aria-live="polite"></div>
@@ -656,17 +720,33 @@ inputEl.addEventListener("keydown", e => {
 let lockedVoice = null;
 function kingVoice(){
   /* ONE voice, locked the first time the device's voices are ready, and
-     never picked again — the King's voice does not switch mid-conversation. */
+     never picked again — the King's voice does not switch mid-conversation.
+     kaps-v11.3 (Master's order, Dec 29 ~1:11 PM: the app voice "still
+     sound like a little tiny little voice. And cracky. He need to be
+     clear. Make his voice clear."): the AUTO-pick now takes the BEST
+     voice on the device — an Enhanced or Premium voice (the phone's
+     own quality labels) beats a standard one, and a compact voice is
+     taken only when nothing better exists — inside the African-locale
+     preference the picker already uses, then the King's male names,
+     then US English. Master's OWN pick is law above all of it: a
+     name he chose himself in Settings (marked voicepick=master when
+     he saves) wins over every auto rule, always. A name an earlier
+     auto-lock merely stored does not count as his pick — the quality
+     pick runs again so the upgrade reaches his phone. */
   if(lockedVoice) return lockedVoice;
   const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
   if(!vs.length) return null;
   const saved = read("voicename");
-  if(saved){ const s = vs.find(v => v.name === saved); if(s){ lockedVoice = s; return s; } }
+  if(saved && read("voicepick") === "master"){ const s = vs.find(v => v.name === saved); if(s){ lockedVoice = s; return s; } }
+  const quality = v => /enhanced|premium/i.test(v.name) ? 0 : /compact/i.test(v.name) ? 2 : 1;
+  const best = list => list.slice().sort((a, b) => quality(a) - quality(b))[0] || null;
+  const lock = v => { if(v){ lockedVoice = v; store("voicename", v.name); } return v; };
+  const african = v => /en[-_](NG|ZA|GH|KE|TZ|UG)/i.test(v.lang || "") || /(nigeria|south africa|ghana|kenya|africa)/i.test(v.name || "");
+  const af = vs.filter(african);
+  if(af.length){ const hit = best(af); if(hit) return lock(hit); }
   const male = [/daniel/i, /david/i, /alex/i, /fred/i, /arthur/i, /george/i, /brian/i, /christopher/i, /eric/i, /guy/i, /male/i];
-  for(const p of male){ const hit = vs.find(v => p.test(v.name)); if(hit){ lockedVoice = hit; store("voicename", hit.name); return hit; } }
-  const fb = vs.find(v => /en[-_]US/i.test(v.lang)) || vs[0] || null;
-  if(fb){ lockedVoice = fb; store("voicename", fb.name); }
-  return fb;
+  for(const p of male){ const hits = vs.filter(v => p.test(v.name)); if(hits.length) return lock(best(hits)); }
+  return lock(best(vs.filter(v => /en[-_]US/i.test(v.lang))) || best(vs));
 }
 /* The front stage: the ANIMATED AVATAR (drawn in the page, inline
    SVG) carries the speaking state — a pulsing gold ring on the wrap,
@@ -745,15 +825,42 @@ function speak(text){
     speechSynthesis.cancel();
     setCaption(text);
     const clean = text.replace(/[*#_`>]/g, "");
-    const parts = clean.match(/[^.!?\n]+[.!?\n]*/g) || [clean];
+    /* kaps-v11.3 — NO CRACKLE FROM LONG SPEECH: the reply is spoken
+       in sentence-sized utterances queued in order, and any single
+       sentence longer than ~180 characters is cut again at a clause
+       mark (comma, semicolon, dash) or a word gap. iOS speech
+       crackles, warps and drops on very long utterances; short
+       pieces stay clear. The queue is still ONE speech act: Mute
+       and barge-in call speechSynthesis.cancel(), which clears the
+       whole queue at once, and the speaking state (stage, mouth,
+       status pill) is set true here at the start and false only on
+       the LAST piece's end — never between pieces. */
+    const rawParts = clean.match(/[^.!?\n]+[.!?\n]*/g) || [clean];
+    const parts = [];
+    for(const rp of rawParts){
+      let s = rp.trim();
+      while(s.length > 180){
+        let cut = Math.max(s.lastIndexOf(", ", 180), s.lastIndexOf("; ", 180), s.lastIndexOf(" — ", 180));
+        if(cut < 60) cut = s.lastIndexOf(" ", 180);
+        if(cut < 60) cut = 180;
+        parts.push(s.slice(0, cut + 1).trim());
+        s = s.slice(cut + 1).trim();
+      }
+      if(s) parts.push(s);
+    }
+    if(!parts.length) parts.push(clean.trim());
     const v = kingVoice();
     setStageSpeaking(true);
     speakStart = Date.now();
     parts.forEach((p, i) => {
-      const u = new SpeechSynthesisUtterance(p.trim());
+      const u = new SpeechSynthesisUtterance(p);
       if(v) u.voice = v;
       u.volume = parseFloat(read("vvol") || "1");
-      u.pitch = parseFloat(read("vpitch") || "0.65"); u.rate = parseFloat(read("vrate") || "0.92");
+      /* kaps-v11.3: pitch 0.95 — the thin, tiny read came from the
+         old small-voice setting; 0.95 is a full, natural voice.
+         Rate stays the clear 0.92; volume follows Master's vvol,
+         full by default. */
+      u.pitch = parseFloat(read("vpitch") || "0.95"); u.rate = parseFloat(read("vrate") || "0.92");
       u.onstart = () => { speakStart = Date.now(); };
       if(i === parts.length - 1){
         u.onend = () => { setStageSpeaking(false); if((callMode || lastWasVoice) && voiceOn && read("vmuted") !== "1" && read("autolisten") !== "off") startListening(); };
@@ -858,6 +965,10 @@ function applyPhoto(){
   if(ks) ks.style.display = p ? "none" : "block";
   const sc = document.getElementById("stageCrown");
   if(sc) sc.style.display = p ? "block" : "none";
+  /* kaps-v11.3: the royal robe rides with the photo and the crown —
+     the bust portrait stands only when Master's photo stands. */
+  const sr = document.getElementById("stageRobe");
+  if(sr) sr.style.display = p ? "block" : "none";
   const prev = document.getElementById("photoPrev");
   if(prev){ if(p){ prev.src = p; prev.style.display = "block"; } else { prev.style.display = "none"; } }
   const rm = document.getElementById("removePhoto");
@@ -1226,7 +1337,7 @@ document.getElementById("openSettings").addEventListener("click", () => {
   document.getElementById("model").value = read("model") || "openrouter/free";
   document.getElementById("searchkey").value = read("searchkey");
   document.getElementById("setVoice").value = read("voice") || "on";
-  document.getElementById("setPitch").value = read("vpitch") || "0.65";
+  document.getElementById("setPitch").value = read("vpitch") || "0.95";
   document.getElementById("setRate").value = read("vrate") || "0.92";
   document.getElementById("setListen").value = read("autolisten") || "on";
   document.getElementById("setText").value = read("textsize") || "normal";
@@ -1237,7 +1348,9 @@ document.getElementById("saveSettings").addEventListener("click", () => {
   keyPrint();
   store("bridge", null);
   const pick = document.getElementById("setVoicePick").value;
-  if(pick){ store("voicename", pick); lockedVoice = null; }
+  /* voicepick=master marks this name as MASTER'S OWN choice — the
+     auto-pick in kingVoice() never overrules it (kaps-v11.3). */
+  if(pick){ store("voicename", pick); store("voicepick", "master"); lockedVoice = null; }
   store("model", document.getElementById("model").value);
   store("searchkey", document.getElementById("searchkey").value.trim());
   store("voice", document.getElementById("setVoice").value);
