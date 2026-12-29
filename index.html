@@ -178,8 +178,28 @@
   </select>
   <label for="searchkey">Web search key (optional — Tavily)</label>
   <input id="searchkey" type="password" autocomplete="off" placeholder="tvly-…">
+  <label for="setVoice">Spoken answers (the King's voice)</label>
+  <select id="setVoice">
+    <option value="on">On — it talks back</option>
+    <option value="off">Off — writing only</option>
+  </select>
+  <label for="setPitch">Voice depth — lower is deeper, more King</label>
+  <input id="setPitch" type="range" min="0.4" max="1" step="0.05">
+  <label for="setRate">Speaking speed</label>
+  <input id="setRate" type="range" min="0.7" max="1.2" step="0.05">
+  <label for="setListen">In a Call, it listens again on its own</label>
+  <select id="setListen">
+    <option value="on">On — the conversation flows</option>
+    <option value="off">Off — tap Talk each time</option>
+  </select>
+  <label for="setText">Text size</label>
+  <select id="setText">
+    <option value="normal">Normal</option>
+    <option value="large">Large</option>
+  </select>
   <div class="row">
     <button id="clearKeys" type="button">Remove keys</button>
+    <button id="clearChat" type="button">Clear the chat</button>
     <button id="saveSettings" class="primary" type="button">Save</button>
   </div>
 </dialog>
@@ -254,7 +274,6 @@ async function ask(text){
   const token = read("token");
   if(!token){
     addMsg("King Akbar", "Peace and blessing, Master. My brain is not connected yet — open Settings and paste your GitHub Models token, the one from your own GitHub account, and I will answer with full power. Your key stays on this device only.", "king err");
-    document.getElementById("settings").showModal();
     return;
   }
   sendBtn.disabled = true;
@@ -343,8 +362,8 @@ function speak(text){
     parts.forEach((p, i) => {
       const u = new SpeechSynthesisUtterance(p.trim());
       if(v) u.voice = v;
-      u.pitch = 0.65; u.rate = 0.92;
-      if(i === parts.length - 1) u.onend = () => { if((callMode || lastWasVoice) && voiceOn) startListening(); };
+      u.pitch = parseFloat(read("vpitch") || "0.65"); u.rate = parseFloat(read("vrate") || "0.92");
+      if(i === parts.length - 1) u.onend = () => { if((callMode || lastWasVoice) && voiceOn && read("autolisten") !== "off") startListening(); };
       speechSynthesis.speak(u);
     });
   }catch(e){ /* voice is a door, never a wall */ }
@@ -535,16 +554,34 @@ document.getElementById("openSettings").addEventListener("click", () => {
   document.getElementById("token").value = read("token");
   document.getElementById("model").value = read("model") || "openai/gpt-4o";
   document.getElementById("searchkey").value = read("searchkey");
+  document.getElementById("setVoice").value = read("voice") || "on";
+  document.getElementById("setPitch").value = read("vpitch") || "0.65";
+  document.getElementById("setRate").value = read("vrate") || "0.92";
+  document.getElementById("setListen").value = read("autolisten") || "on";
+  document.getElementById("setText").value = read("textsize") || "normal";
   dlg.showModal();
 });
 document.getElementById("saveSettings").addEventListener("click", () => {
   store("token", document.getElementById("token").value.trim());
   store("model", document.getElementById("model").value);
   store("searchkey", document.getElementById("searchkey").value.trim());
+  store("voice", document.getElementById("setVoice").value);
+  store("vpitch", document.getElementById("setPitch").value);
+  store("vrate", document.getElementById("setRate").value);
+  store("autolisten", document.getElementById("setListen").value);
+  store("textsize", document.getElementById("setText").value);
+  voiceOn = document.getElementById("setVoice").value !== "off";
+  voiceBtn.textContent = voiceOn ? "Voice: On" : "Voice: Off";
+  document.body.style.fontSize = document.getElementById("setText").value === "large" ? "19px" : "";
   dlg.close();
   goRoom("chat");
   addMsg("King Akbar", "Settings saved on this device, Master. Ask me anything.");
 });
+document.getElementById("clearChat").addEventListener("click", () => {
+  history = []; chatEl.innerHTML = ""; dlg.close(); goRoom("chat");
+});
+if(read("voice") === "off"){ voiceOn = false; voiceBtn.textContent = "Voice: Off"; }
+if(read("textsize") === "large") document.body.style.fontSize = "19px";
 document.getElementById("clearKeys").addEventListener("click", () => {
   store("token", null); store("searchkey", null);
   document.getElementById("token").value = ""; document.getElementById("searchkey").value = "";
