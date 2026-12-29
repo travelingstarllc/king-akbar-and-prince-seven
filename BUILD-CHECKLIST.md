@@ -57,6 +57,26 @@ written here and marked as it is proven.
       app, one tap away from anywhere (manifest + crown icons in the repo).
 - [x] Settings under Master's own hand — his keys, on his device only.
 
+## The full court — everything, in detail (Master's order, Dec 29)
+
+- [x] **Chat** — the conversation, with the Talk and Call buttons.
+- [x] **Search bar** — searches the house (lessons, memory, laws) first,
+      then the live web with his key.
+- [x] **Goals** — his real goals seeded, add and mark done by tap.
+- [x] **The King Akbar and Prince Seven Network** — his people listed, and
+      **Invites**: one tap makes an invitation and sends it by WhatsApp or
+      email, or copies the link to hand over anywhere.
+- [x] **Feed** — the daily paper: rundown, teaching, the board.
+- [x] **Ideas** — speak an idea, keep it, it stays.
+- [x] **Library** — his books with their Amazon doors, the house files, his
+      Traveling Star site.
+- [x] **Create a Space** — name a space and it stands in the court.
+- [x] **Settings** — his keys, his model, his search, under his hand only.
+- [x] **The Call button** — phone-style, continuous spoken conversation.
+- [x] **Mobile app** — installs on his phone beside WhatsApp and Gmail.
+- [x] **Windows app** — the same app installs on Windows from the browser,
+      and sits with his other programs.
+
 ## Still to prove, in Master's order
 
 - [ ] Master pastes his GitHub Models token in Settings → the brain answers

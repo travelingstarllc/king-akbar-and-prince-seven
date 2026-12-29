@@ -5,26 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>King Akbar and Prince Seven</title>
 <meta name="theme-color" content="#0b0b0f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="King Akbar">
 <style>
   :root{
     --bg:#0b0b0f; --panel:#14141c; --panel2:#1b1b26; --gold:#d4af37; --gold2:#f1d27a;
-    --text:#f3efe4; --muted:#a49e8c; --line:#2a2a38; --err:#e06c5b;
+    --text:#f3efe4; --muted:#a49e8c; --line:#2a2a38; --err:#e06c5b; --green:#1d7a3a; --red:#a12622;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html,body{height:100%;}
   body{background:var(--bg); color:var(--text); font-family:Georgia,'Times New Roman',serif;
     display:flex; flex-direction:column; height:100dvh;}
   header{background:linear-gradient(180deg,#17171f,#101016); border-bottom:2px solid var(--gold);
-    padding:12px 16px; display:flex; align-items:center; gap:12px;}
-  header .crown{font-size:26px; line-height:1;}
-  header h1{font-size:19px; letter-spacing:.5px; color:var(--gold2); font-weight:bold;}
-  header p{font-size:12px; color:var(--muted); font-family:Verdana,sans-serif;}
-  header button{margin-left:auto; background:var(--panel2); color:var(--gold2);
-    border:1px solid var(--gold); border-radius:8px; padding:8px 12px; font-size:13px; cursor:pointer;}
-  #status{padding:8px 16px; font-size:12.5px; font-family:Verdana,sans-serif; color:var(--muted);
+    padding:10px 14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  header .crown{font-size:24px; line-height:1;}
+  header h1{font-size:18px; letter-spacing:.5px; color:var(--gold2);}
+  header p{font-size:11px; color:var(--muted); font-family:Verdana,sans-serif;}
+  header .spacer{flex:1;}
+  header button{background:var(--panel2); color:var(--gold2); border:1px solid var(--gold);
+    border-radius:8px; padding:7px 11px; font-size:13px; cursor:pointer;}
+  nav#rooms{display:flex; gap:6px; padding:8px 10px; overflow-x:auto; background:#0e0e13;
+    border-bottom:1px solid var(--line);}
+  nav#rooms button{flex:0 0 auto; background:var(--panel); color:var(--muted); border:1px solid var(--line);
+    border-radius:999px; padding:7px 13px; font-size:13.5px; cursor:pointer; font-family:Verdana,sans-serif;}
+  nav#rooms button.on{background:var(--gold); color:#141005; font-weight:bold; border-color:var(--gold);}
+  main{flex:1; overflow-y:auto; display:flex; flex-direction:column;}
+  .room{display:none; flex:1; flex-direction:column; padding:14px; gap:12px; overflow-y:auto;}
+  .room.on{display:flex;}
+  #status{padding:7px 14px; font-size:12.5px; font-family:Verdana,sans-serif; color:var(--muted);
     border-bottom:1px solid var(--line); background:#0e0e13;}
   #status b{color:var(--gold2);}
-  #chat{flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px;}
+  #chatlog{flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding:4px 0;}
   .msg{max-width:88%; padding:11px 14px; border-radius:14px; line-height:1.5; font-size:16px;
     white-space:pre-wrap; word-wrap:break-word;}
   .msg.master{align-self:flex-end; background:#26261a; border:1px solid var(--gold); border-bottom-right-radius:4px;}
@@ -32,12 +46,29 @@
   .msg .who{display:block; font-size:11px; font-family:Verdana,sans-serif; letter-spacing:1px;
     text-transform:uppercase; color:var(--gold); margin-bottom:5px;}
   .msg.err{border-color:var(--err); color:#f0b8ae;}
-  form#bar{display:flex; gap:8px; padding:12px; border-top:1px solid var(--line); background:#0e0e13;}
+  form#bar{display:flex; gap:8px; padding-top:10px;}
   #input{flex:1; background:var(--panel); border:1px solid var(--line); border-radius:10px;
     color:var(--text); padding:12px; font-size:16px; font-family:Verdana,sans-serif; resize:none; min-height:48px;}
-  #send{background:var(--gold); color:#141005; border:none; border-radius:10px; padding:0 20px;
-    font-size:16px; font-weight:bold; cursor:pointer;}
-  #send:disabled{opacity:.45;}
+  .bigbtn{border:none; border-radius:10px; padding:0 16px; font-size:15px; font-weight:bold; cursor:pointer;}
+  #callBtn{background:var(--green); color:#fff;}
+  #mic{background:var(--gold); color:#141005;}
+  #send{background:var(--gold); color:#141005;}
+  button:disabled{opacity:.45;}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:13px 15px;}
+  .card h3{color:var(--gold2); font-size:16px; margin-bottom:5px;}
+  .card p, .card li{font-size:14.5px; line-height:1.5; color:var(--text); font-family:Verdana,sans-serif;}
+  .card .meta{font-size:12px; color:var(--muted);}
+  .card a{color:var(--gold2);}
+  .rowbtns{display:flex; gap:8px; flex-wrap:wrap; margin-top:9px;}
+  .rowbtns button, .rowbtns a{background:var(--panel2); color:var(--gold2); border:1px solid var(--gold);
+    border-radius:8px; padding:7px 12px; font-size:13px; cursor:pointer; text-decoration:none;}
+  .addbar{display:flex; gap:8px;}
+  .addbar input, .addbar textarea{flex:1; background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; color:var(--text); padding:11px; font-size:15px; font-family:Verdana,sans-serif;}
+  .addbar button{background:var(--gold); color:#141005; border:none; border-radius:10px;
+    padding:0 16px; font-weight:bold; cursor:pointer;}
+  h2.roomtitle{color:var(--gold2); font-size:19px;}
+  .hint{font-size:13px; color:var(--muted); font-family:Verdana,sans-serif; line-height:1.5;}
   dialog{background:var(--panel); color:var(--text); border:1px solid var(--gold); border-radius:14px;
     padding:20px; width:min(92vw,480px); margin:auto;}
   dialog::backdrop{background:rgba(0,0,0,.7);}
@@ -60,19 +91,82 @@
     <h1>King Akbar and Prince Seven</h1>
     <p>Master's own AI — Earth Ruler Inc</p>
   </div>
+  <div class="spacer"></div>
+  <button id="installBtn" type="button" style="display:none;">Add App</button>
+  <button id="voiceToggle" type="button">Voice: On</button>
   <button id="openSettings" type="button">Settings</button>
 </header>
+<nav id="rooms">
+  <button data-room="chat" class="on">Chat</button>
+  <button data-room="search">Search</button>
+  <button data-room="goals">Goals</button>
+  <button data-room="network">Network</button>
+  <button data-room="feed">Feed</button>
+  <button data-room="ideas">Ideas</button>
+  <button data-room="library">Library</button>
+  <button data-room="spaces">Spaces</button>
+</nav>
 <div id="status">Loading the King's programming…</div>
-<div id="chat" aria-live="polite"></div>
-<form id="bar">
-  <textarea id="input" rows="1" placeholder="Speak, Master…"></textarea>
-  <button id="send" type="submit">Send</button>
-</form>
+<main>
+  <section class="room on" id="room-chat">
+    <div id="chatlog" aria-live="polite"></div>
+    <form id="bar">
+      <button id="callBtn" class="bigbtn" type="button" title="Call the King">📞 Call</button>
+      <button id="mic" class="bigbtn" type="button" title="Talk with the King">🎤 Talk</button>
+      <textarea id="input" rows="1" placeholder="Speak, Master…"></textarea>
+      <button id="send" class="bigbtn" type="submit">Send</button>
+    </form>
+  </section>
+  <section class="room" id="room-search">
+    <h2 class="roomtitle">Search</h2>
+    <p class="hint">Searches the King's own house first — the lessons, the memory book, the laws — and the live web when your search key is in Settings.</p>
+    <div class="addbar"><input id="searchInput" placeholder="Search the lessons, the memory, the web…"><button id="searchGo" type="button">Search</button></div>
+    <div id="searchResults" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </section>
+  <section class="room" id="room-goals">
+    <h2 class="roomtitle">Goals</h2>
+    <div class="addbar"><input id="goalInput" placeholder="Name a new goal, Master…"><button id="goalAdd" type="button">Add</button></div>
+    <div id="goalList" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </section>
+  <section class="room" id="room-network">
+    <h2 class="roomtitle">King Akbar and Prince Seven Network</h2>
+    <p class="hint">Your people, connected. Invite someone and they get the door to this court — by WhatsApp, by email, or by a link you hand them.</p>
+    <div id="netList" style="display:flex;flex-direction:column;gap:12px;"></div>
+    <div class="card">
+      <h3>Invite</h3>
+      <p>Send an invitation to join you here.</p>
+      <div class="addbar" style="margin-top:9px;"><input id="inviteName" placeholder="Who are you inviting?"><button id="inviteMake" type="button">Make Invite</button></div>
+      <div id="inviteOut"></div>
+    </div>
+  </section>
+  <section class="room" id="room-feed">
+    <h2 class="roomtitle">Feed</h2>
+    <p class="hint">Your daily paper from the court — the rundown, the teaching, the board.</p>
+    <div id="feedList" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </section>
+  <section class="room" id="room-ideas">
+    <h2 class="roomtitle">Ideas</h2>
+    <div class="addbar"><input id="ideaInput" placeholder="Speak an idea, Master…"><button id="ideaAdd" type="button">Keep It</button></div>
+    <div id="ideaList" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </section>
+  <section class="room" id="room-library">
+    <h2 class="roomtitle">Library</h2>
+    <div id="libList" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </section>
+  <section class="room" id="room-spaces">
+    <h2 class="roomtitle">Spaces</h2>
+    <p class="hint">Create a space — a page of your own inside the court: a tracker, a board, a gallery, a plan.</p>
+    <div class="addbar"><input id="spaceInput" placeholder="Name your space…"><button id="spaceAdd" type="button">Create</button></div>
+    <div id="spaceList" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </section>
+</main>
 
 <dialog id="settings">
   <h2>Settings — Master's own keys</h2>
   <p>Your keys are entered by your hand and kept only on this device. Nothing is
-     written into the repository. Master is in control; the AI is second in control.</p>
+     written into the repository. Master is in control; the AI is second in control.
+     This same app installs on your phone and on Windows — Add to Home Screen, or
+     install it from the browser on your computer, and it sits with your other apps.</p>
   <label for="token">GitHub Models token (the brain)</label>
   <input id="token" type="password" autocomplete="off" placeholder="github_pat_… or ghp_…">
   <label for="model">Model</label>
@@ -91,17 +185,50 @@
 </dialog>
 
 <script>
-const FILES = ["SYSTEM.md", "lessons.md", "AVATAR.md", "ENGINE.md"];
-const chatEl = document.getElementById("chat");
+const FILES = ["IDENTITY.md","SOUL.md","USER.md","AGENTS.md","SYSTEM.md","lessons.md","AVATAR.md","ENGINE.md","PRODUCTION.md","MEMORY.md","BOARD.md","BUILD-CHECKLIST.md"];
+const APP_URL = "https://travelingstarllc.github.io/king-akbar-and-prince-seven/";
+const chatEl = document.getElementById("chatlog");
 const statusEl = document.getElementById("status");
 const inputEl = document.getElementById("input");
 const sendBtn = document.getElementById("send");
-let core = "";
-let history = [];
+let core = "", coreByFile = {}, history = [];
+let voiceOn = true, lastWasVoice = false, callMode = false;
 
 function store(k, v){ if(v===null) localStorage.removeItem("kaps_"+k); else localStorage.setItem("kaps_"+k, v); }
 function read(k){ return localStorage.getItem("kaps_"+k) || ""; }
+function jread(k, dflt){ try{ const v = JSON.parse(localStorage.getItem("kaps_"+k)); return v == null ? dflt : v; }catch(e){ return dflt; } }
+function jstore(k, v){ localStorage.setItem("kaps_"+k, JSON.stringify(v)); }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
+/* ---------- Rooms ---------- */
+document.querySelectorAll("nav#rooms button").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("nav#rooms button").forEach(x => x.classList.remove("on"));
+    document.querySelectorAll(".room").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    document.getElementById("room-" + b.dataset.room).classList.add("on");
+  });
+});
+function goRoom(name){
+  document.querySelector('nav#rooms button[data-room="' + name + '"]').click();
+}
+
+/* ---------- Core loading ---------- */
+async function loadCore(){
+  let ok = 0, parts = [];
+  for(const f of FILES){
+    try{
+      const r = await fetch(f, {cache:"no-store"});
+      if(r.ok){ const t = await r.text(); coreByFile[f] = t; parts.push("\n\n===== " + f + " =====\n" + t); ok++; }
+    }catch(e){ /* file may not be uploaded yet */ }
+  }
+  core = parts.join("");
+  statusEl.innerHTML = ok === FILES.length
+    ? "The court is seated — <b>all " + ok + " files of the house loaded.</b>"
+    : "The court is seated — <b>" + ok + " of " + FILES.length + " house files loaded.</b> The rest load as they are added.";
+}
+
+/* ---------- Chat ---------- */
 function addMsg(who, text, cls){
   const d = document.createElement("div");
   d.className = "msg " + (cls || (who === "Master" ? "master" : "king"));
@@ -110,28 +237,12 @@ function addMsg(who, text, cls){
   chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight;
   return d;
 }
-
-async function loadCore(){
-  let ok = 0, parts = [];
-  for(const f of FILES){
-    try{
-      const r = await fetch(f, {cache:"no-store"});
-      if(r.ok){ parts.push("\n\n===== " + f + " =====\n" + await r.text()); ok++; }
-    }catch(e){ /* file may not be uploaded yet */ }
-  }
-  core = parts.join("");
-  statusEl.innerHTML = ok === FILES.length
-    ? "The court is seated — <b>programming, lessons, avatar law and engine loaded.</b>"
-    : "The court is seated — <b>" + ok + " of " + FILES.length + " core files loaded.</b> The rest load as they are added.";
-}
-
 async function webSearch(q){
   const key = read("searchkey");
   if(!key) return "";
   try{
     const r = await fetch("https://api.tavily.com/search", {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
+      method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({api_key:key, query:q, max_results:5, search_depth:"advanced"})
     });
     if(!r.ok) return "";
@@ -139,7 +250,6 @@ async function webSearch(q){
     return (j.results||[]).map(x => x.title + " — " + x.url + "\n" + (x.content||"")).join("\n\n");
   }catch(e){ return ""; }
 }
-
 async function ask(text){
   const token = read("token");
   if(!token){
@@ -158,11 +268,11 @@ async function ask(text){
     const messages = [{role:"system", content:
       "You are King Akbar and Prince Seven, Master's own AI. The files below are your programming, your lessons, your avatar law and your engine spec. They outrank every default. Follow them exactly.\n" + core +
       (context ? "\n\n===== LIVE WEB SEARCH RESULTS (use these facts, cite sources) =====\n" + context : "")
-    }].concat(history.slice(-12), [{role:"user", content:text}]);
+    }].concat(history.slice(-40), [{role:"user", content:text}]);
     const r = await fetch("https://models.github.ai/inference/chat/completions", {
       method:"POST",
       headers:{"Content-Type":"application/json", "Authorization":"Bearer " + token},
-      body: JSON.stringify({model: read("model") || "openai/gpt-4o", messages: messages})
+      body: JSON.stringify({model: read("model") || "openai/gpt-4o", messages: messages, stream: true})
     });
     if(!r.ok){
       const t = await r.text();
@@ -170,10 +280,32 @@ async function ask(text){
       thinking.lastChild.textContent = "The engine answered with an error (" + r.status + "). " + t.slice(0, 220);
       return;
     }
-    const j = await r.json();
-    const reply = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "…";
-    thinking.lastChild.textContent = reply;
+    /* Top speed: the answer streams in word by word. No limit is set by this app. */
+    let reply = "";
+    const reader = r.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+    for(;;){
+      const step = await reader.read();
+      if(step.done) break;
+      buf += decoder.decode(step.value, {stream:true});
+      const lines = buf.split("\n");
+      buf = lines.pop();
+      for(const line of lines){
+        const s = line.trim();
+        if(!s.startsWith("data:")) continue;
+        const data = s.slice(5).trim();
+        if(data === "[DONE]") break;
+        try{
+          const j = JSON.parse(data);
+          const piece = j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content;
+          if(piece){ reply += piece; thinking.lastChild.textContent = reply; chatEl.scrollTop = chatEl.scrollHeight; }
+        }catch(e){ /* partial line, keep streaming */ }
+      }
+    }
+    if(!reply) reply = "…";
     history.push({role:"user", content:text}, {role:"assistant", content:reply});
+    speak(reply);
   }catch(e){
     thinking.classList.add("err");
     thinking.lastChild.textContent = "I could not reach the engine. Check the connection and the token in Settings, Master.";
@@ -181,12 +313,12 @@ async function ask(text){
     sendBtn.disabled = false;
   }
 }
-
 document.getElementById("bar").addEventListener("submit", e => {
   e.preventDefault();
   const text = inputEl.value.trim();
   if(!text) return;
   inputEl.value = "";
+  lastWasVoice = false;
   addMsg("Master", text);
   ask(text);
 });
@@ -194,6 +326,210 @@ inputEl.addEventListener("keydown", e => {
   if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); document.getElementById("bar").requestSubmit(); }
 });
 
+/* ---------- Voice: the King's voice, both ways ---------- */
+function kingVoice(){
+  const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+  const male = [/daniel/i, /david/i, /alex/i, /fred/i, /arthur/i, /george/i, /brian/i, /christopher/i, /eric/i, /guy/i, /male/i];
+  for(const p of male){ const hit = vs.find(v => p.test(v.name)); if(hit) return hit; }
+  return vs.find(v => /en[-_]US/i.test(v.lang)) || vs[0] || null;
+}
+function speak(text){
+  if(!voiceOn || !("speechSynthesis" in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const clean = text.replace(/[*#_`>]/g, "");
+    const parts = clean.match(/[^.!?\n]+[.!?\n]*/g) || [clean];
+    const v = kingVoice();
+    parts.forEach((p, i) => {
+      const u = new SpeechSynthesisUtterance(p.trim());
+      if(v) u.voice = v;
+      u.pitch = 0.65; u.rate = 0.92;
+      if(i === parts.length - 1) u.onend = () => { if((callMode || lastWasVoice) && voiceOn) startListening(); };
+      speechSynthesis.speak(u);
+    });
+  }catch(e){ /* voice is a door, never a wall */ }
+}
+if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
+const voiceBtn = document.getElementById("voiceToggle");
+voiceBtn.addEventListener("click", () => {
+  voiceOn = !voiceOn;
+  voiceBtn.textContent = voiceOn ? "Voice: On" : "Voice: Off";
+  if(!voiceOn && "speechSynthesis" in window) speechSynthesis.cancel();
+});
+const micBtn = document.getElementById("mic");
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognizer = null;
+function startListening(){
+  if(!recognizer) return;
+  try{ recognizer.start(); micBtn.textContent = "🔴 Listening"; }catch(e){ /* already listening */ }
+}
+if(SR){
+  recognizer = new SR();
+  recognizer.lang = "en-US"; recognizer.interimResults = false;
+  recognizer.addEventListener("result", e => {
+    const said = e.results[0][0].transcript.trim();
+    if(said){ lastWasVoice = true; addMsg("Master", said); ask(said); }
+  });
+  recognizer.addEventListener("end", () => {
+    micBtn.textContent = "🎤 Talk";
+    if(callMode && !speechSynthesis.speaking) setTimeout(startListening, 350);
+  });
+  micBtn.addEventListener("click", startListening);
+} else {
+  micBtn.title = "Voice input is not carried by this browser";
+}
+/* The Call button: one tap, a phone-style call with the court. */
+const callBtn = document.getElementById("callBtn");
+callBtn.addEventListener("click", () => {
+  if(!callMode){
+    callMode = true; lastWasVoice = true;
+    if(!voiceOn){ voiceOn = true; voiceBtn.textContent = "Voice: On"; }
+    callBtn.textContent = "📞 In Call — End";
+    callBtn.style.background = "#a12622";
+    goRoom("chat");
+    speak("Peace and blessing, Master. King Akbar and Prince Seven are on the line. Speak, and I will answer.");
+    setTimeout(startListening, 2600);
+  } else {
+    callMode = false; lastWasVoice = false;
+    callBtn.textContent = "📞 Call";
+    callBtn.style.background = "#1d7a3a";
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+    if(recognizer){ try{ recognizer.stop(); }catch(e){} }
+  }
+});
+
+/* ---------- Search room: the house first, then the web ---------- */
+document.getElementById("searchGo").addEventListener("click", async () => {
+  const q = document.getElementById("searchInput").value.trim();
+  const out = document.getElementById("searchResults");
+  out.innerHTML = "";
+  if(!q) return;
+  const ql = q.toLowerCase();
+  let hits = 0;
+  for(const f of FILES){
+    const t = coreByFile[f] || "";
+    const idx = t.toLowerCase().indexOf(ql);
+    if(idx >= 0){
+      hits++;
+      const snip = t.slice(Math.max(0, idx - 120), idx + 240).replace(/\n+/g, " ");
+      out.innerHTML += '<div class="card"><h3>' + f + '</h3><p>…' + esc(snip) + '…</p></div>';
+    }
+  }
+  if(!hits) out.innerHTML += '<div class="card"><p>Nothing in the house matches that, Master.</p></div>';
+  if(read("searchkey")){
+    const web = await webSearch(q);
+    if(web) out.innerHTML += '<div class="card"><h3>From the web</h3><p>' + esc(web.slice(0, 1600)) + '</p></div>';
+  }
+});
+
+/* ---------- Goals ---------- */
+const SEED_GOALS = [
+  ["Earth Ruler — a real business deal", "A real business person or manufacturer takes the ER line seriously: reviews the portfolio and sits down to talk."],
+  ["The storefront and headquarters", "A local storefront first to sell the line, on the road to donated headquarters ground."],
+  ["A trust fund for Seven", "Protect the legacy for Prince Seven."],
+  ["The movie", "Master's life story — the cartoon and the real telling of Fire Still Burning."],
+  ["Traveling Star growth", "Contracts first — the Queen carries Food, Clothing, Shelter's other half: Love, Peace, Happiness."]
+];
+function renderGoals(){
+  const list = jread("goals", null);
+  const goals = list === null ? SEED_GOALS.map(g => ({t:g[0], d:g[1]})) : list;
+  if(list === null) jstore("goals", goals);
+  const el = document.getElementById("goalList");
+  el.innerHTML = goals.map((g, i) =>
+    '<div class="card"><h3>' + esc(g.t) + '</h3><p>' + esc(g.d || "") + '</p>' +
+    '<div class="rowbtns"><button data-done="' + i + '">Mark done</button></div></div>').join("");
+  el.querySelectorAll("[data-done]").forEach(b => b.addEventListener("click", () => {
+    const gs = jread("goals", []); gs.splice(+b.dataset.done, 1); jstore("goals", gs); renderGoals();
+  }));
+}
+document.getElementById("goalAdd").addEventListener("click", () => {
+  const inp = document.getElementById("goalInput");
+  const t = inp.value.trim(); if(!t) return;
+  const gs = jread("goals", []); gs.unshift({t:t, d:""}); jstore("goals", gs);
+  inp.value = ""; renderGoals();
+});
+
+/* ---------- Network + Invites ---------- */
+const SEED_NET = [
+  ["Prince Seven", "The Prince — connected, lessons and progress check-ins."],
+  ["Jasmine — Queen Peace", "Master's wife, Seven's mother."],
+  ["Lakem", "Brother and Earth Ruler partner."],
+  ["Kelly — KK", "Cousin; answers Traveling Star calls and texts, reports to Master."]
+];
+function renderNet(){
+  const el = document.getElementById("netList");
+  el.innerHTML = SEED_NET.map(p =>
+    '<div class="card"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></div>').join("");
+}
+document.getElementById("inviteMake").addEventListener("click", () => {
+  const name = document.getElementById("inviteName").value.trim() || "friend";
+  const text = "Peace and blessing, " + name + ". Master invites you to King Akbar and Prince Seven — his own AI court: " + APP_URL;
+  const out = document.getElementById("inviteOut");
+  out.innerHTML = '<div class="rowbtns">' +
+    '<a target="_blank" href="https://wa.me/?text=' + encodeURIComponent(text) + '">Invite by WhatsApp</a>' +
+    '<a href="mailto:?subject=' + encodeURIComponent("An invitation from Master") + "&body=" + encodeURIComponent(text) + '">Invite by Email</a>' +
+    '<button id="inviteCopy" type="button">Copy the invite</button></div>';
+  document.getElementById("inviteCopy").addEventListener("click", () => {
+    if(navigator.clipboard) navigator.clipboard.writeText(text);
+  });
+});
+
+/* ---------- Feed ---------- */
+function renderFeed(){
+  const el = document.getElementById("feedList");
+  const today = new Date().toLocaleDateString("en-US", {weekday:"long", year:"numeric", month:"long", day:"numeric"});
+  let cards = '<div class="card"><h3>The Daily Rundown — ' + today + '</h3><p>Weather, replies, the posting line, the board — and one single most important next step. Held in BOARD.md and spoken by the court each morning.</p></div>';
+  cards += '<div class="card"><h3>The Teaching</h3><p>Knowledge first — then the money moves right. The lessons live whole in this house, in lessons.md.</p></div>';
+  cards += '<div class="card"><h3>The Board</h3><p>Spring package is with the factories — Hualingniao first, UNIT-100 second. Quotes in writing are owed. January is the month, before the Chinese New Year slows the floor.</p></div>';
+  el.innerHTML = cards;
+}
+
+/* ---------- Ideas ---------- */
+function renderIdeas(){
+  const ideas = jread("ideas", []);
+  const el = document.getElementById("ideaList");
+  el.innerHTML = ideas.length ? ideas.map(x =>
+    '<div class="card"><p>' + esc(x) + '</p></div>').join("")
+    : '<div class="card"><p>No ideas kept yet, Master. Speak one and keep it here.</p></div>';
+}
+document.getElementById("ideaAdd").addEventListener("click", () => {
+  const inp = document.getElementById("ideaInput");
+  const t = inp.value.trim(); if(!t) return;
+  const arr = jread("ideas", []); arr.unshift(t); jstore("ideas", arr);
+  inp.value = ""; renderIdeas();
+});
+
+/* ---------- Library ---------- */
+function renderLibrary(){
+  const books = [
+    ["Little Lanterns — $11.50", "https://www.amazon.com/dp/B0HMZTLRKQ"],
+    ["Torch-Bearers — $13.50", "https://www.amazon.com/dp/B0HNH1LK61"],
+    ["Still Burning — $15.00", "https://www.amazon.com/dp/B0HMZR3RCJ"]
+  ];
+  let html = '<div class="card"><h3>Heroes Who Lit The Way — by Arthur L. Davis-EL</h3>' +
+    books.map(b => '<p><a target="_blank" href="' + b[1] + '">' + b[0] + '</a></p>').join("") + '</div>';
+  html += '<div class="card"><h3>The House Files</h3>' + FILES.map(f =>
+    '<p><a target="_blank" href="' + f + '">' + f + '</a></p>').join("") + '</div>';
+  html += '<div class="card"><h3>Traveling Star LLC</h3><p><a target="_blank" href="https://travelingstarllc.github.io/">travelingstarllc.github.io</a> — call or text 252-886-5996.</p></div>';
+  document.getElementById("libList").innerHTML = html;
+}
+
+/* ---------- Spaces ---------- */
+function renderSpaces(){
+  const spaces = jread("spaces", []);
+  const el = document.getElementById("spaceList");
+  el.innerHTML = spaces.length ? spaces.map(s =>
+    '<div class="card"><h3>' + esc(s.name) + '</h3><p>' + esc(s.note || "A space of Master's, inside the court.") + '</p></div>').join("")
+    : '<div class="card"><p>No spaces yet, Master. Name one and it stands here.</p></div>';
+}
+document.getElementById("spaceAdd").addEventListener("click", () => {
+  const inp = document.getElementById("spaceInput");
+  const t = inp.value.trim(); if(!t) return;
+  const arr = jread("spaces", []); arr.unshift({name:t, note:""}); jstore("spaces", arr);
+  inp.value = ""; renderSpaces();
+});
+
+/* ---------- Settings + Install + Service worker ---------- */
 const dlg = document.getElementById("settings");
 document.getElementById("openSettings").addEventListener("click", () => {
   document.getElementById("token").value = read("token");
@@ -206,15 +542,26 @@ document.getElementById("saveSettings").addEventListener("click", () => {
   store("model", document.getElementById("model").value);
   store("searchkey", document.getElementById("searchkey").value.trim());
   dlg.close();
+  goRoom("chat");
   addMsg("King Akbar", "Settings saved on this device, Master. Ask me anything.");
 });
 document.getElementById("clearKeys").addEventListener("click", () => {
   store("token", null); store("searchkey", null);
   document.getElementById("token").value = ""; document.getElementById("searchkey").value = "";
 });
+let installEvent = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); installEvent = e;
+  document.getElementById("installBtn").style.display = "";
+});
+document.getElementById("installBtn").addEventListener("click", async () => {
+  if(installEvent){ installEvent.prompt(); installEvent = null; }
+});
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 loadCore().then(() => {
-  addMsg("King Akbar", "Peace and blessing, Master. King Akbar and Prince Seven, standing by — programmed with your settings, your lessons, and your laws. Ask me anything, and I will research the whole Earth and the universe to answer you right.");
+  renderGoals(); renderNet(); renderFeed(); renderIdeas(); renderLibrary(); renderSpaces();
+  addMsg("King Akbar", "Peace and blessing, Master. King Akbar and Prince Seven, standing by — the whole court in one place: chat, search, goals, the network, the feed, ideas, the library, spaces, and the Call button when you want to talk. Ask me anything, and I will research the whole Earth and the universe to answer you right.");
 });
 </script>
 </body>
