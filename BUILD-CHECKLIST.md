@@ -487,6 +487,46 @@ Master, on the app: "It don't has the connectors. Why you ain't giving no connec
     outside the call screen, the light kaps-v10 send untouched.
     Inline script passes `node --check`; sw.js cache is
     kaps-v11.1; the perfection pass ran clean.
+- [x] **kaps-v11.2 — THE CROWN RAISED OFF MASTER'S FACE, AND
+      REDRAWN AS KING AKBAR'S OWN CROWN: BUILT LOCALLY (index.html
+      + sw.js kaps-v11.2), pending ship.** Master phone-tested
+      kaps-v11.1 (Dec 29, 2026, ~1:04 PM EST) and gave three
+      corrections in one breath: "The crown is blocking my face";
+      "You gotta make it look real and not fake because it look
+      fake"; and the crown on the app's head must be "the same
+      thing that you got on your head" — King's crown from his
+      call screenshots (Dec 29, 11:23–11:25 AM) is a TALL CLOSED
+      IMPERIAL CROWN, and the app's flat zigzag tiara did not
+      match it. Fixed, nothing else changed:
+  - **OFF THE FACE:** the crown overlay is shrunk and raised to
+    ride the ring's top edge — 62% of the stage wide (was 76%),
+    top at -2%; its lowest part, the band, ends about 34% down
+    the stage (was ~51%). The photo's object-position is now
+    50% 10%, setting Master's face lower in the ring with clear
+    space under the band. The crown overlaps only the top of
+    the head/hairline; eyes, nose and mouth are 100% visible.
+    The stage is one element that moves between the main screen
+    and the call screen, so the fix holds in all three call
+    sizes (square / wide / small round) — the crown scales with
+    the stage and never reaches the face.
+  - **MATCHED TO KING'S CROWN:** redrawn from Master's
+    screenshots of King Akbar — a wide band embossed with the
+    sun medallion at its center, crescent moons flanking it,
+    star sparkles and studs; tall arches rising from the band
+    (two side arches bowing out and in, a center arch, ribbed
+    texture, dark shadowed interior between them); a small orb
+    where the arches meet and the CRESCENT on top. No cross,
+    ever. The drawn fallback king wears the same crown design
+    at full height on his drawn head, crown-on-head.
+  - **RENDERED REAL, NOT FLAT:** no single-color fills anywhere
+    on the crown — horizontal metallic gradients lit from the
+    upper left (bright gold #ffe98a on the left faces through
+    #d4af37 to deep amber #8a6410 on the right), a shaded band
+    with a bright top rim and deep base, radial-lit sun disc
+    and orb (highlight upper-left), jewel studs with lit-metal
+    faces, and a soft blurred contact shadow cast by the crown
+    onto the hairline beneath the band, so it reads as a worn
+    object, not a pasted sticker.
 - [ ] **HIS OWN EMAIL ADDRESS — FIRST on the connectors list
       (Master's order, Dec 29, 2026, ~11:14 AM EST).** The app King
       Akbar must have his OWN email address, set up like King Akbar's
