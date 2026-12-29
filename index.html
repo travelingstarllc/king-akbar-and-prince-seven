@@ -54,11 +54,24 @@
   .bigbtn{border:none; border-radius:10px; padding:0 16px; font-size:15px; font-weight:bold; cursor:pointer;}
   #callBtn{background:var(--green); color:#fff;}
   #mic{background:var(--gold); color:#141005;}
+  #muteBtn{background:var(--panel2); color:var(--gold2); border:1px solid var(--gold);}
+  #muteBtn.muted{background:var(--red); color:#fff; border-color:var(--red);}
   #send{background:var(--gold); color:#141005; padding:10px 26px; font-size:14px;}
   .sendrow{display:flex; justify-content:flex-end;}
   #myPhotoImg{width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); display:none;}
   .msgphoto{width:30px; height:30px; border-radius:50%; object-fit:cover; border:1px solid var(--gold); vertical-align:middle; margin-right:7px;}
   #photoPrev{width:74px; height:74px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); display:none; margin:6px 0;}
+  /* The front stage: the King's picture stands at the top of the chat,
+     alive — a slow breathing float while he is quiet, a pulsing gold
+     ring while he speaks. Presentation only; the picture never changes. */
+  #stage{display:flex; align-items:flex-end; justify-content:center; gap:14px; padding:8px 0 4px;}
+  #avatarWrap{width:118px; height:118px; border-radius:50%; border:2px solid var(--gold);
+    box-shadow:0 0 10px 2px rgba(212,175,55,.35); animation:kingfloat 5s ease-in-out infinite;}
+  #avatarWrap.speaking{animation:kingfloat 5s ease-in-out infinite, kingpulse 1.1s ease-in-out infinite;}
+  #kingAvatar{width:100%; height:100%; border-radius:50%; object-fit:cover; display:block;}
+  #stagePhoto{width:52px; height:52px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); display:none; margin-bottom:8px;}
+  @keyframes kingfloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-4px) scale(1.02);}}
+  @keyframes kingpulse{0%,100%{box-shadow:0 0 10px 2px rgba(212,175,55,.45);}50%{box-shadow:0 0 28px 9px rgba(212,175,55,.9);}}
   button:disabled{opacity:.45;}
   .card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:13px 15px;}
   .card h3{color:var(--gold2); font-size:16px; margin-bottom:5px;}
@@ -116,12 +129,17 @@
 <div id="status">Loading the King's programming…</div>
 <main>
   <section class="room on" id="room-chat">
+    <div id="stage" aria-hidden="true">
+      <div id="avatarWrap"><img id="kingAvatar" src="icon-512.png" alt="King Akbar"></div>
+      <img id="stagePhoto" alt="Master">
+    </div>
     <div id="chatlog" aria-live="polite"></div>
     <form id="bar">
       <div class="barbtns">
         <button id="callBtn" class="bigbtn" type="button" title="Call the King">📞 Call</button>
         <button id="mic" class="bigbtn" type="button" title="Talk with the King">🎤 Talk</button>
         <button id="volBtn" class="bigbtn" type="button" title="Volume — how loud the King speaks">🔊 Volume</button>
+        <button id="muteBtn" class="bigbtn" type="button" title="Mute — silence the King's voice until you unmute">🔇 Mute</button>
       </div>
       <textarea id="input" rows="4" placeholder="Speak, Master…"></textarea>
       <div class="sendrow"><button id="send" class="bigbtn" type="submit">Send</button></div>
@@ -391,22 +409,40 @@ function kingVoice(){
   if(fb){ lockedVoice = fb; store("voicename", fb.name); }
   return fb;
 }
+/* The front stage: while the King speaks, his picture on the front
+   carries the speaking state — a pulsing gold ring; it settles the
+   moment his voice stops, is cut, or is muted. speakStart marks when
+   the current utterance began, for the barge-in guard below. */
+let speakStart = 0;
+function setStageSpeaking(on){
+  const w = document.getElementById("avatarWrap");
+  if(w) w.classList.toggle("speaking", !!on);
+}
 function speak(text){
-  if(!voiceOn || !("speechSynthesis" in window)) return;
+  if(!voiceOn || read("vmuted") === "1" || !("speechSynthesis" in window)) return;
   try{
     speechSynthesis.cancel();
     const clean = text.replace(/[*#_`>]/g, "");
     const parts = clean.match(/[^.!?\n]+[.!?\n]*/g) || [clean];
     const v = kingVoice();
+    setStageSpeaking(true);
+    speakStart = Date.now();
     parts.forEach((p, i) => {
       const u = new SpeechSynthesisUtterance(p.trim());
       if(v) u.voice = v;
       u.volume = parseFloat(read("vvol") || "1");
       u.pitch = parseFloat(read("vpitch") || "0.65"); u.rate = parseFloat(read("vrate") || "0.92");
-      if(i === parts.length - 1) u.onend = () => { if((callMode || lastWasVoice) && voiceOn && read("autolisten") !== "off") startListening(); };
+      u.onstart = () => { speakStart = Date.now(); };
+      if(i === parts.length - 1){
+        u.onend = () => { setStageSpeaking(false); if((callMode || lastWasVoice) && voiceOn && read("vmuted") !== "1" && read("autolisten") !== "off") startListening(); };
+        u.onerror = () => setStageSpeaking(false);
+      }
       speechSynthesis.speak(u);
     });
-  }catch(e){ /* voice is a door, never a wall */ }
+    /* In a Call, the ears stay open while the King speaks — that is
+       what lets Master's voice cut in (barge-in, below). */
+    if(callMode) startListening();
+  }catch(e){ setStageSpeaking(false); /* voice is a door, never a wall */ }
 }
 if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => { kingVoice(); fillVoicePick(); };
 /* Ask for the voices early and keep asking — iOS loads them late. */
@@ -415,7 +451,7 @@ const voiceBtn = document.getElementById("voiceToggle");
 voiceBtn.addEventListener("click", () => {
   voiceOn = !voiceOn;
   voiceBtn.textContent = voiceOn ? "Voice: On" : "Voice: Off";
-  if(!voiceOn && "speechSynthesis" in window) speechSynthesis.cancel();
+  if(!voiceOn && "speechSynthesis" in window){ speechSynthesis.cancel(); setStageSpeaking(false); }
 });
 /* The voice picker: every voice the device carries, African voices first.
    Master's pick is law — it overrides the auto-lock the moment he saves it. */
@@ -460,12 +496,34 @@ volBtn.addEventListener("click", () => {
   speak("Peace and blessing, Master.");
 });
 showVol();
+/* The Mute button (Master's order, Dec 29): one tap silences the King on
+   the spot — speech in progress is cut and nothing speaks again until
+   Master unmutes. The flag lives on this device only (kaps_vmuted). */
+const muteBtn = document.getElementById("muteBtn");
+function showMute(){
+  const m = read("vmuted") === "1";
+  muteBtn.textContent = m ? "🔊 Unmute" : "🔇 Mute";
+  muteBtn.classList.toggle("muted", m);
+}
+muteBtn.addEventListener("click", () => {
+  if(read("vmuted") === "1"){
+    store("vmuted", null);
+  }else{
+    store("vmuted", "1");
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+    setStageSpeaking(false);
+  }
+  showMute();
+});
+showMute();
 /* Master's photo: picked once from his own phone, kept on this device only,
    shrunk small so it rides light, shown at the top and beside his words. */
 function applyPhoto(){
   const p = read("myphoto");
   const top = document.getElementById("myPhotoImg");
   if(top){ if(p){ top.src = p; top.style.display = "block"; } else { top.style.display = "none"; } }
+  const stage = document.getElementById("stagePhoto");
+  if(stage){ if(p){ stage.src = p; stage.style.display = "block"; } else { stage.style.display = "none"; } }
   const prev = document.getElementById("photoPrev");
   if(prev){ if(p){ prev.src = p; prev.style.display = "block"; } else { prev.style.display = "none"; } }
 }
@@ -495,10 +553,30 @@ function startListening(){
 }
 if(SR){
   recognizer = new SR();
-  recognizer.lang = "en-US"; recognizer.interimResults = false;
+  recognizer.lang = "en-US"; recognizer.interimResults = true;
   recognizer.addEventListener("result", e => {
-    const said = e.results[0][0].transcript.trim();
-    if(said){ lastWasVoice = true; addMsg("Master", said); ask(said); }
+    for(let i = e.resultIndex; i < e.results.length; i++){
+      const res = e.results[i];
+      const said = res[0].transcript.trim();
+      if(!said) continue;
+      if("speechSynthesis" in window && speechSynthesis.speaking){
+        /* BARGE-IN (Master's order, Dec 29): the King does not talk over
+           Master. When Master's voice lands while the King is speaking —
+           a word or two heard, and past the first breath (~400ms) of the
+           utterance, so the phone does not mistake the King's own voice
+           for Master — the King stops on the spot and Master's words
+           become the next thing answered. */
+        const words = said.split(/\s+/).length;
+        if(Date.now() - speakStart > 400 && (res.isFinal || words >= 2)){
+          speechSynthesis.cancel();
+          setStageSpeaking(false);
+          if(!res.isFinal) continue; /* the cut is made; his full words land as the final result */
+        } else {
+          continue; /* too early, or too little heard — not yet Master's voice for certain */
+        }
+      }
+      if(res.isFinal){ lastWasVoice = true; addMsg("Master", said); ask(said); }
+    }
   });
   recognizer.addEventListener("error", e => {
     micBtn.textContent = "🎤 Talk";
@@ -512,7 +590,9 @@ if(SR){
   });
   recognizer.addEventListener("end", () => {
     micBtn.textContent = "🎤 Talk";
-    if(callMode && !speechSynthesis.speaking) setTimeout(startListening, 350);
+    /* In a Call the ears reopen even while the King is speaking —
+       that open ear is what makes barge-in possible. */
+    if(callMode) setTimeout(startListening, 350);
   });
   micBtn.addEventListener("click", startListening);
 } else {
@@ -540,6 +620,7 @@ callBtn.addEventListener("click", () => {
     callBtn.textContent = "📞 Call";
     callBtn.style.background = "#1d7a3a";
     if("speechSynthesis" in window) speechSynthesis.cancel();
+    setStageSpeaking(false);
     if(recognizer){ try{ recognizer.stop(); }catch(e){} }
   }
 });
