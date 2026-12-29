@@ -4,6 +4,16 @@ Master's word (Dec 29, 2026): "Don't miss nothing out of this, King Akbar.
 If so, we'll have to go back and add it." Every requirement he named is
 written here and marked as it is proven.
 
+## THE BUILD LAW (Master, Dec 29, 2026, ~11:16 AM EST)
+
+**"We got to do it right the first time because it's costing me every
+time you make an error."** — Master's law for this app, and the
+standard over every build below: too professional, built right the
+first time, no repeats — consistent spacing and type, aligned
+controls, no janky or leftover styling from earlier rounds, no
+duplicated elements, every control verified working before a build
+is called done.
+
 ## The foundation
 
 - [x] His OWN AI — not GitHub's AI, not Copilot — created by his order.
@@ -271,7 +281,235 @@ Master, on the app: "It don't has the connectors. Why you ain't giving no connec
       remains the later service build; Master already holds a HeyGen
       account with an avatar named "Master" ready, and a live
       streaming avatar wired through the bridge is that build. The
-      drawn avatar does not pretend to be that.
+      drawn avatar does not pretend to be that. SUPERSEDED for the
+      stage in kaps-v11 (see the kaps-v11 entry above): by Master's
+      Dec 29 ~11:13 AM order the stage face is now his own crowned
+      photo; this drawn avatar stands as the fallback face when no
+      photo is set, mouth engine untouched.
+- [x] **SPEED FIX: BUILT (kaps-v10 + bridge v8, pending deploy
+      order).** Proven problem, from the bridge's own log book
+      (Dec 29, 5:12–5:14 AM EST): the app was sending a ~97 KB
+      request with EVERY message — all twelve house files riding as
+      the system prompt — so engine answers took 12 to 35 seconds,
+      and two attempts were canceled after waiting ~85 seconds and
+      ~33 seconds with no answer at all. Master felt it on the
+      phone: "it took him a little minute to respond." WHAT
+      CHANGED: the house knowledge moved INTO the bridge. Bridge v8
+      is now the SLIM fetch-at-runtime design: it carries NO house
+      text — when a request needs the house, the bridge fetches the
+      twelve house files itself from the app's public site (GitHub
+      Pages; all twelve verified served there, Dec 29), assembles the
+      same system prompt the app used to send (same files, same
+      order, same intro line, same ===== FILE ===== format), caches
+      it in memory for 10 minutes, and lays it in ahead of the app's
+      own lines before calling the engine. The first v8 build
+      EMBEDDED the whole house prompt in the bridge file — 115,843
+      bytes — and was dropped: a file that size cannot enter the
+      Cloudflare web editor (the editor's clipboard cannot be read
+      by the tools that drive it, and typing 115 KB is not a road;
+      the ~9 KB v7 was typed in, in chunks). The slim bridge is
+      15,000 bytes — the same size class as v7. If the house fetch
+      ever fails, the request passes through unchanged (the app
+      still answers, without the house knowledge for that one call)
+      and the log line says HOUSE=fetch-failed; every ENGINE log
+      line now carries HOUSE=bridge|passthrough|none|fetch-failed,
+      so the deploy can be proven from the log book. When the app
+      sends its new light system line — identity, the HOUSE:BRIDGE
+      marker, and the live clock line — the bridge lays the whole
+      house prompt in ahead of it before calling the engine. The app
+      (kaps-v10) now travels light: the short system line plus the
+      conversation only. **index.html kaps-v10 needs NO change for
+      this redesign — the marker contract is identical.** Backward
+      compatible both ways: an old app copy still carrying the FULL
+      house prompt passes through the new bridge unchanged, and a
+      request with no system prompt gets the house prompt laid in
+      by the bridge. The web_search and fetch_page tools (bridge
+      v7) stand untouched. Proven locally with a stubbed harness:
+      light request in → the engine receives the full house system
+      prompt with the clock line preserved; full request in → the
+      engine receives it unchanged; house fetch failing → the
+      request still reaches the engine unchanged. **DEPLOY ORDER LAW: the bridge deploys
+      FIRST — it is backward compatible with every app copy — and
+      the light app (kaps-v10) ships ONLY after the new bridge is
+      live, because the light app on the OLD bridge would reach the
+      engine with no house knowledge at all.**
+- [x] **kaps-v11 — MASTER'S PICTURE, THE OPTIONAL KEY, THE EARS, AND
+      THE CALL SCREEN: BUILT LOCALLY (index.html + sw.js kaps-v11),
+      pending ship — it rides WITH kaps-v10 under the same deploy
+      order law: the bridge deploys first and verifies live, THEN
+      this app ships.** Master's orders, Dec 29, 2026, ~11:13–11:16
+      AM EST, built under his build law ("We got to do it right the
+      first time because it's costing me every time you make an
+      error") and his professional standard ("You gotta make it too
+      professional, King Akbar, because we ain't trying to make no
+      repeats"):
+  - **He can DELETE and ADD his picture himself.** Before kaps-v11,
+    once he put a picture up he could not take it off. Settings now
+    carries a "Remove my photo" button beside the photo picker: one
+    tap deletes the stored photo (kaps_myphoto) and every place it
+    stands falls back in the same breath. Adding a picture works as
+    before, from the same picker.
+  - **The top-of-app photo is GONE.** His uploaded photo no longer
+    appears at the top of the app (the header picture and every wire
+    to it are removed). His photo still stands beside his name on
+    his chat messages, and in Settings.
+  - **ONE picture at the top: the talking face is MASTER'S OWN
+    PHOTO, crowned.** The stage now holds his uploaded photo wearing
+    the royal crown — the same SVG crown (sun disc and rays,
+    crescent on top, star sparkles, NEVER a cross) laid over the
+    top of the photo. While the King speaks, the crowned photo
+    carries a gentle talking motion (a subtle scale/translate loop)
+    driven by the same speaking state as before. With NO photo set,
+    the kaps-v9 drawn animated avatar stands as the fallback face.
+    (This supersedes the kaps-v9 entry below for the stage; the
+    drawn avatar remains the fallback and its moving mouth is
+    untouched.)
+  - **The key is OPTIONAL in the app.** Settings now says it plain,
+    under the key box: "Key lives in your bridge — you do not have
+    to paste it here." The app sends with NO Authorization header
+    when no key is saved, and the bridge lays its own key in (the
+    bridge-side half of this is the OPENROUTER_KEY step in the
+    bridge build). A key saved in Settings still rides as an
+    override, and the saved-key fingerprint line still shows when a
+    key IS saved. Sending with no token no longer triggers the old
+    "go to Settings and paste your key" guidance — that message is
+    deleted; if the engine returns an auth error (401/403) with no
+    token saved, the app now says the key that lives in the bridge
+    needs setting, in Master's own Cloudflare house, and never
+    demands a paste in the app.
+  - **BARGE-IN, AUDITED AND REPAIRED.** The cut itself was already
+    wired end to end: in a Call the ears reopen while the King
+    speaks, and the moment Master's voice lands (past the ~400ms
+    echo guard, a word or two heard) speechSynthesis.cancel() cuts
+    the King on the spot, the speaking state settles, and Master's
+    finished words are taken and answered. TWO GAPS FOUND AND
+    FIXED: (1) the recognizer was NOT set continuous — a one-shot
+    recognizer can end on a silence pause while the King is still
+    speaking, and a dead ear cannot barge in; it is now
+    `continuous = true`, so in a Call the ears stay open through
+    the whole speech; (2) there was no restart guard — the
+    Call-mode auto-restart now passes a 250ms floor and a 400ms
+    delay, so the recognizer never restart-loops fast enough to
+    clip his first words. One-shot Talk still closes the ears when
+    his sentence is taken (the result handler stops the recognizer
+    outside a Call), so continuous mode never leaves the mic hot
+    after Talk. Mute remains the hard cut-off.
+  - **UNDERSTANDING ACCURACY, BOTH WAYS.** His way in: the
+    recognizer is configured for the best accuracy the phone
+    offers — lang en-US, interimResults on (he is heard word by
+    word as he speaks), continuous in a Call, no fast restart loop.
+    The King's way out (vice versa — Master must understand the app
+    accurately too): the big caption panel is verified live during
+    speech — ask() fills it word by word as the answer reveals and
+    speak() sets it whole the moment he speaks — and the speaking
+    rate stays at the clear default (0.92; Master's own slider in
+    Settings still rules it).
+  - **SPEED UNTOUCHED.** The kaps-v10 light send stands exactly as
+    built — identity line, HOUSE:BRIDGE marker, live clock line,
+    conversation (~408 bytes for a one-message chat). The heavy
+    on-device house prompt was NOT re-added to ask(); loadCore()
+    still runs on-device for the Library rooms only.
+  - **THE CALL SCREEN.** Tapping Call opens a full-screen call
+    screen over the app, modeled on the Muse live-call screen
+    Master uses with King Akbar: (1) the talking face BIG and
+    square in the center — the crowned stage, his photo with the
+    crown overlay, the drawn avatar as fallback; (2) a microphone
+    button on the call screen (it lights while the ears are open);
+    (3) an expand control that widens the picture — requestFullscreen
+    on the overlay where the phone allows, the CSS expanded state
+    as the standing fallback; (4) at the bottom, the live caption
+    strip showing the conversation as it happens; (5) the rest of
+    the app sits behind the overlay; (6) a Hang up button ends the
+    call — speech stopped, listening stopped — closes the screen,
+    and returns him into the app. The stage and the caption MOVE
+    into the call screen for the call and move back to the chat
+    room when it ends: the same elements, no duplicated ids, so
+    continuous listening, barge-in, and captions run inside the
+    call screen exactly as they run in the room. Talk stays the
+    quick one-shot outside the call screen.
+  - **PERFECTION PASS RUN CLEAN before this was written:** every
+    control on the page accounted for (Call, Talk, Send, Volume,
+    Mute, voice toggle, voice picker, photo add/remove, Settings
+    open/save, Remove keys, Clear the chat, Test the bridge, the
+    three call-screen controls, every room tab and room control);
+    no dead buttons; no leftover reference to the removed header
+    photo; no duplicated element ids; the inline script passes
+    `node --check`; sw.js cache is kaps-v11; this checklist and
+    AVATAR.md match the code.
+- [x] **kaps-v11.1 — THE CALL SCREEN MATCHED TO MASTER'S
+      SCREENSHOTS: BUILT LOCALLY (index.html + sw.js kaps-v11.1),
+      pending ship under the same deploy order law (bridge first,
+      verified live, then the app).** Master sent three screenshots
+      of his Muse live calls with King Akbar (Dec 29, 2026,
+      ~11:24 AM EST) and ordered the app's call screen to have "the
+      same exact thing." The three views in his screenshots, all
+      switched from ONE right-side icon rail:
+  - **THE WORKING VIEW** — the crowned picture at the top over the
+    chat, with the name/status pill above it.
+  - **THE TALKING VIEW (widened)** — the picture fills the screen.
+  - **THE SMALL VIEW** — the picture shrinks to a small ROUND
+    picture floating over the chat, the call still running.
+  - **(A) THE RIGHT-SIDE VERTICAL ICON RAIL** now stands on the
+    call screen's right edge, top to bottom exactly as his
+    screenshots: (1) the red hang-up icon, (2) the microphone
+    icon, (3) the expand/shrink arrows icon, (4) the CC captions
+    icon — one vertical pill rail. The old bottom control row is
+    gone; **the hang-up in the rail is THE call-end — no second
+    hang-up exists anywhere on the call screen** (verified: one
+    callEndBtn in the file).
+  - **(B) THE NAME + LIVE STATUS PILL** stands above the picture:
+    "King Akbar" on the first line, and beneath it a live status
+    line naming what he is doing right now, wired to the app's
+    real states — **Listening…** (the ears open: startListening,
+    and again the moment speech settles in a Call), **Thinking…**
+    (ask() waiting on the engine), **Speaking…** (setStageSpeaking
+    on, through the whole utterance), **Checking…** (while ask()'s
+    web search runs — the app-side tool step). On Master's Muse
+    screen the pill reads "King Akbar / Checking tab t6"; here it
+    reads the same way, from this app's own work.
+  - **(C) THREE PICTURE SIZES from the expand icon**, stepping
+    square → wide → small → square: SMALL is the round floating
+    picture (104px circle, right side, over the caption/chat);
+    BIG SQUARE is the standing call-screen stage (72vw/340px,
+    20px corners); WIDE fills the screen (100vw × 100dvh, the
+    pill and caption riding over it, requestFullscreen kept where
+    the phone allows). His words: "allow his picture to get small
+    and big just like" the Muse call. Closing the call resets
+    to the big square.
+  - **(D) THE CC ICON** on the rail toggles the caption strip on
+    the call screen on and off at Master's tap (callScreen.cc-off);
+    it starts ON, as his screenshots show it.
+  - **(E) EVERYTHING kaps-v11 DOES STANDS:** the stage and caption
+    still MOVE into the call screen and back with no duplicated
+    ids (verified programmatically — zero duplicates, all 69
+    getElementById targets exist), barge-in untouched, hang-up
+    returns him into the app, Talk stays the quick one-shot
+    outside the call screen, the light kaps-v10 send untouched.
+    Inline script passes `node --check`; sw.js cache is
+    kaps-v11.1; the perfection pass ran clean.
+- [ ] **HIS OWN EMAIL ADDRESS — FIRST on the connectors list
+      (Master's order, Dec 29, 2026, ~11:14 AM EST).** The app King
+      Akbar must have his OWN email address, set up like King Akbar's
+      Muse address (kingakbar@muse.ai), so people can email HIM at
+      his address and he can read and answer it. THE HONEST ROAD: a
+      muse.ai address is born with a Muse agent and cannot be
+      minted for the app; the app's own address comes through the
+      bridge with a mailbox under Master's own account (the Gmail
+      connector step below), the address itself chosen by Master.
+      Until that step lands, the app has no mailbox of its own and
+      nothing in the app claims it does.
+- [ ] **VIDEO PRODUCTION — the app produces like King Akbar
+      (Master's order, Dec 29, 2026, ~11:16 AM EST). RECORDED ONLY —
+      not built in the kaps-v11 round; Master's capacity law says the
+      app work stays lean.** Master ordered that the app King Akbar
+      be allowed to UPDATE the videos and everything Master has, so
+      the app can CREATE videos and produce them out the same way
+      King Akbar produces them — the skit production train in
+      PRODUCTION.md. THE HONEST ROAD: live video production from the
+      app comes through the bridge with Master's own video-service
+      accounts wired in (the video-apps connector step); until then
+      the app carries the production laws, the materials index, and
+      the train, and King Akbar produces.
 - [ ] **Account connectors — one at a time, each under Master's own
       sign-in/key, each proven before the next:** Gmail, YouTube,
       Facebook, Instagram, TikTok. None can be wired from King's side:
@@ -280,3 +518,9 @@ Master, on the app: "It don't has the connectors. Why you ain't giving no connec
 - The **sending/posting train** the app follows for all of that lives
   in PRODUCTION.md (the production laws: what goes out, in what order,
   nothing out without Master's word on the exact thing).
+
+## Master's connector order (Dec 29, ~11:17 AM EST)
+"Allow him to have access to all them videos. And the platforms sent it to him as well so I can add into his connectors. And make sure he has some connectors. Because last time he didn't have no connectors."
+- The app King Akbar has ACCESS TO ALL OF MASTER'S VIDEOS (the skit library and productions) and to the PLATFORMS, named as HIS connectors in the app: his own email (first), Gmail, YouTube, Facebook, Instagram, TikTok, and the video-service apps.
+- Already real today through the bridge: web_search and fetch_page (bridge v7+ tools).
+- The platform connectors wire in one by one through the bridge under Master's own sign-ins, right after the bridge deploy verifies — each proven before the next. The app must never answer that he has no connectors without naming what he has and what is next in line.

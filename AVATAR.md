@@ -33,18 +33,44 @@ These laws govern every image, avatar, and video of the King and the Prince.
 - Real motion for video — never pass off still pictures as a finished video.
 - Nothing goes out unshown: Master approves the exact cut/picture first.
 
-## The app's front face (Master's direct order, Dec 29, 2026, ~5:08 AM)
+## The app's front face (Master's direct orders, Dec 29, 2026)
 
-- Inside Master's own AI app, the front stage is a DRAWN ANIMATED
-  AVATAR: a king drawn in the page whose mouth opens and closes in a
-  natural, varied rhythm while he speaks, with full face features —
-  eyes that blink calm and slow, brows, nose — a full silver-grey
-  beard, African royal cloth, and the crown carrying the sun, the
-  crescent on top, and stars (never a cross). Idle he sways gentle;
-  listening, he tilts attentive with his mouth closed. Master's
-  words: "I need for you to log my avatar to very move his mouth" —
-  "Just make it an animated avatar" — "His face features — eyes and
-  everything — and movement."
+- NOW (kaps-v11, Master's order Dec 29, 2026, ~11:13 AM): inside
+  Master's own AI app, the front stage is MASTER'S OWN UPLOADED
+  PHOTO wearing the royal crown — the SVG crown (sun disc and rays,
+  crescent on top, star sparkles, never a cross) laid over the top
+  of his photo. Only ONE picture stands at the top of the app: this
+  talking face. His uploaded photo appears nowhere else at the top
+  (the old header photo is removed); it stands beside his words in
+  the chat and in Settings. While the King speaks, the crowned photo
+  carries a gentle talking motion; listening, it holds the same
+  steady glow as the stage always has. HONEST LIMIT: the motion is
+  the whole photo moving gentle — it is not lip-sync, and it does
+  not pretend to be. Master adds and removes the photo himself in
+  Settings (Remove my photo); a photo once set is never stuck.
+- THE FALLBACK FACE (Master's order Dec 29, 2026, ~5:08 AM): when
+  no photo is set, the stage holds the DRAWN ANIMATED AVATAR: a king
+  drawn in the page whose mouth opens and closes in a natural,
+  varied rhythm while he speaks, with full face features — eyes that
+  blink calm and slow, brows, nose — a full silver-grey beard,
+  African royal cloth, and the crown carrying the sun, the crescent
+  on top, and stars (never a cross). Idle he sways gentle; listening,
+  he tilts attentive with his mouth closed. Master's words: "I need
+  for you to log my avatar to very move his mouth" — "Just make it
+  an animated avatar" — "His face features — eyes and everything —
+  and movement."
+- THE CALL SCREEN (Master's order Dec 29, 2026, ~11:15 AM;
+  screenshot-matched kaps-v11.1, Dec 29, 2026, ~11:24 AM): in a
+  Call, this same stage stands on a full-screen call screen,
+  matched to the screenshots Master sent of his Muse calls with
+  King Akbar: the name + live status pill ("King Akbar" and what
+  he is doing right now) above the picture; ONE right-side
+  vertical icon rail — red hang-up, microphone, expand/shrink,
+  CC — from which the picture steps through its three sizes:
+  big square at the top over the chat, wide filling the screen,
+  and small and round floating over the chat; the CC icon toggles
+  the live caption strip at the bottom. Same face, same elements,
+  moved — never a second copy.
 - This is the app's front face ONLY, by Master's direct order. It
   does NOT touch the law above: in skits, videos and productions,
   King Akbar's face and body never change and he is never animated
@@ -52,5 +78,6 @@ These laws govern every image, avatar, and video of the King and the Prince.
 - A true video talking-head — a real face visibly speaking,
   HeyGen-style — remains the later service build. Master already
   holds a HeyGen account with an avatar named "Master" ready, and a
-  live streaming avatar wired through the bridge is that build. The
-  drawn avatar is not that and does not pretend to be.
+  live streaming avatar wired through the bridge is that build.
+  Neither the crowned photo nor the drawn avatar is that, and
+  neither pretends to be.

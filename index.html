@@ -68,31 +68,30 @@
   #muteBtn.muted{background:var(--red); color:#fff; border-color:var(--red);}
   #send{background:var(--gold); color:#141005; padding:10px 26px; font-size:14px;}
   .sendrow{display:flex; justify-content:flex-end; width:min(560px,88%); margin:0 auto;}
-  #myPhotoImg{width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); display:none;}
   .msgphoto{width:30px; height:30px; border-radius:50%; object-fit:cover; border:1px solid var(--gold); vertical-align:middle; margin-right:7px;}
   #photoPrev{width:74px; height:74px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); display:none; margin:6px 0;}
-  /* The front stage: the ANIMATED AVATAR stands at the top of the chat
-     inside the gold ring — a king drawn in the page (inline SVG):
-     gold crown with the sun, the crescent and the stars (NEVER a
-     cross), full silver-grey beard, African royal cloth, and a
-     complete face — eyes that blink slow and calm, brows, nose — and
-     a MOUTH that opens and closes in a natural, varied rhythm while
-     the King speaks (Master's orders, Dec 29 ~5:08 AM: "I need for
-     you to log my avatar to very move his mouth" / "Just make it an
-     animated avatar" / "His face features — eyes and everything —
-     and movement"). Idle, he sways gentle and slow; while the ears
-     are open in a Call he tilts, attentive, mouth closed, in a soft
-     steady glow. Nothing jerky, nothing jumpy: the earlier
-     still-picture bob and brightness shimmer read "jumping and
-     blinking" on Master's phone and are gone. This drawn avatar is
-     the app's front face ONLY, by Master's direct order — King
-     Akbar's production image law (AVATAR.md: face and body never
-     change, not animated, not cartoon) stands untouched for skits
-     and productions. A true video talking-head is a later service
-     build. */
+  /* The front stage (kaps-v11, Master's orders, Dec 29 ~11:13 AM):
+     ONE picture stands at the top — the talking face. When Master
+     has set his photo, HIS OWN PHOTO is the stage face, wearing the
+     royal crown (the same SVG crown — sun disc and rays, crescent
+     on top, star sparkles, NEVER a cross) laid over the top of the
+     photo; while the King speaks, the crowned photo carries a
+     gentle talking motion. When no photo is set, the drawn animated
+     avatar (kaps-v9: a king drawn in the page, inline SVG, mouth
+     opening and closing in a natural, varied rhythm while the King
+     speaks, eyes that blink slow and calm, a sway idle, an attentive
+     tilt while listening) stands as the fallback face. Master's
+     uploaded photo no longer appears at the top of the app outside
+     this stage — the header photo is gone; his photo stands beside
+     his words in the chat and in Settings, and he can remove it in
+     Settings at any time. This stage is the app's front face ONLY,
+     by Master's direct order — King Akbar's production image law
+     (AVATAR.md: face and body never change, not animated, not
+     cartoon) stands untouched for skits and productions. A true
+     video talking-head is a later service build. */
   #room-chat{overflow:hidden; min-height:0; gap:8px; padding:10px 14px;}
   #stage{display:flex; align-items:flex-end; justify-content:center; gap:14px; padding:4px 0 2px;}
-  #avatarWrap{width:84px; height:84px; border-radius:50%; border:2px solid var(--gold); overflow:hidden;
+  #avatarWrap{position:relative; width:84px; height:84px; border-radius:50%; border:2px solid var(--gold); overflow:hidden;
     box-shadow:0 0 10px 2px rgba(212,175,55,.35); animation:kingfloat 5s ease-in-out infinite;
     transition:box-shadow .8s ease;}
   #avatarWrap.speaking{animation:kingfloat 5s ease-in-out infinite, kingpulse 1.1s ease-in-out infinite;}
@@ -106,6 +105,15 @@
   @keyframes kingpulse{0%,100%{box-shadow:0 0 10px 2px rgba(212,175,55,.45);}50%{box-shadow:0 0 28px 9px rgba(212,175,55,.9);}}
   @keyframes kingsway{0%,100%{transform:rotate(-1.1deg) translateY(0);}50%{transform:rotate(1.1deg) translateY(-.6px);}}
   @keyframes kingblink{0%,90%,100%{transform:scaleY(0);}94%{transform:scaleY(1);}98%{transform:scaleY(0);}}
+  /* kaps-v11: Master's own photo as the stage face, crowned. The
+     photo fills the gold ring; the crown SVG rides over its top.
+     While the King speaks, the crowned photo carries a gentle
+     talking motion (phototalk) driven by the same .speaking state
+     as the drawn avatar's mouth. */
+  #stagePhoto{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none;}
+  #stageCrown{position:absolute; top:-3%; left:50%; transform:translateX(-50%); width:76%; pointer-events:none; display:none; filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));}
+  #avatarWrap.speaking #stagePhoto{animation:phototalk .9s ease-in-out infinite;}
+  @keyframes phototalk{0%,100%{transform:scale(1.04) translateY(0);}50%{transform:scale(1.07) translateY(-1.6%);}}
   /* The live caption: the King's words, LARGE, under the front stage
      (Master's order, Dec 29 ~4:53 AM: "Make sure that I can see his
      words when he's texting and talking because I can't see it"). The
@@ -115,6 +123,62 @@
   #caption.on{display:block; background:var(--panel2); border:1px solid var(--gold); border-radius:12px;
     padding:13px 16px; font-size:21px; line-height:1.55; font-weight:600; color:var(--text);
     min-height:128px; max-height:40dvh; overflow-y:auto;}
+  /* The CALL SCREEN (Master's order, Dec 29 ~11:15 AM; screenshot-matched
+     kaps-v11.1, Dec 29 ~11:24 AM): modeled on the Muse live-call screen
+     Master uses with King Akbar, matched element for element to the
+     three screenshots Master sent of his calls with the King. Tapping
+     Call opens it full-screen over the app. From ONE right-side
+     vertical icon rail Master steps the picture through its THREE
+     sizes — small round floating over the chat, big square, and wide
+     filling the screen — and the name + live status pill above the
+     picture names what the King is doing right now. The stage and the
+     caption MOVE into this screen for the call and move back when it
+     ends — the same elements, never duplicated. Professional finish,
+     his standard (Dec 29 ~11:16 AM): one spacing rhythm, aligned
+     controls, nothing leftover. */
+  #callScreen{position:fixed; inset:0; z-index:60; background:#0b0b10; display:none;
+    flex-direction:column; align-items:center; gap:16px;
+    padding:20px 16px calc(16px + env(safe-area-inset-bottom));}
+  #callScreen.on{display:flex;}
+  #callScreen #stage{padding:0;}
+  #callScreen #avatarWrap{width:min(72vw,340px); height:min(72vw,340px); border-radius:20px; border-width:3px;}
+  #callScreen #caption{width:100%; max-width:640px; min-height:96px; max-height:28dvh;}
+  /* The name + live status pill above the picture: "King Akbar" on
+     the first line, beneath it what he is doing right now — the same
+     pill that stands over the King's head on Master's Muse calls. */
+  #callStatusPill{background:#e9e9ee; color:#141419; border-radius:14px; padding:6px 20px 7px;
+    text-align:center; line-height:1.3; box-shadow:0 1px 4px rgba(0,0,0,.35); z-index:5;}
+  #callName{font-weight:700; font-size:17px;}
+  #callStatus{color:#5a5a64; font-size:13.5px; font-family:Verdana,sans-serif;}
+  /* The right-side vertical icon rail — top to bottom exactly as his
+     screenshots: red hang-up, microphone, expand/shrink, CC. One
+     pill rail on the right edge; the hang-up here is THE call-end,
+     the only one on the call screen. */
+  #callRail{position:absolute; right:12px; top:50%; transform:translateY(-50%); z-index:6;
+    display:flex; flex-direction:column; align-items:center; gap:14px;
+    background:rgba(255,255,255,.10); border-radius:999px; padding:12px 8px;}
+  #callRail button{width:46px; height:46px; border-radius:50%; border:none; cursor:pointer;
+    background:transparent; color:#fff; font-size:22px; line-height:1;
+    display:flex; align-items:center; justify-content:center; padding:0;}
+  #callRail #callEndBtn{background:#e03128; font-size:20px;}
+  #callRail #callEndBtn span{display:inline-block; transform:rotate(135deg);}
+  #callRail #callMicBtn.live{background:#e03128;}
+  #callRail #callCcBtn{font-size:13px; font-weight:700; letter-spacing:.5px;
+    border:1.5px solid #fff; border-radius:9px; width:40px; height:34px;}
+  #callRail #callCcBtn.off{opacity:.4;}
+  /* Captions off from the CC icon: the caption strip leaves the call
+     screen until Master turns CC back on. */
+  #callScreen.cc-off #caption{display:none;}
+  /* SMALL: the picture shrinks to a small ROUND picture floating over
+     the chat — the call keeps running, the caption strip holds the
+     screen. WIDE: the picture fills the screen, pill and caption
+     riding over it. */
+  #callScreen.size-small #callStageSlot{align-self:flex-end; margin-right:64px;}
+  #callScreen.size-small #avatarWrap{width:104px; height:104px; border-radius:50%; border-width:2px;}
+  #callScreen.size-wide{padding:0; gap:0;}
+  #callScreen.size-wide #avatarWrap{width:100vw; height:100dvh; border-radius:0; border-width:0;}
+  #callScreen.size-wide #callStatusPill{position:absolute; top:calc(12px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%);}
+  #callScreen.size-wide #callCaptionSlot{position:absolute; bottom:calc(12px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); width:min(94vw,640px); z-index:5;}
   button:disabled{opacity:.45;}
   .card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:13px 15px;}
   .card h3{color:var(--gold2); font-size:16px; margin-bottom:5px;}
@@ -154,7 +218,6 @@
     <p>Master's own AI — Earth Ruler Inc</p>
   </div>
   <div class="spacer"></div>
-  <img id="myPhotoImg" alt="Master">
   <button id="installBtn" type="button" style="display:none;">Add App</button>
   <button id="voiceToggle" type="button">Voice: On</button>
   <button id="openSettings" type="button">Settings</button>
@@ -173,7 +236,7 @@
 <main>
   <section class="room on" id="room-chat">
     <div id="stage" aria-hidden="true">
-      <div id="avatarWrap"><svg id="kingSvg" viewBox="0 0 120 120" role="img" aria-label="King Akbar, animated avatar">
+      <div id="avatarWrap"><img id="stagePhoto" alt="Master, wearing the crown"><svg id="kingSvg" viewBox="0 0 120 120" role="img" aria-label="King Akbar, animated avatar">
         <defs>
           <radialGradient id="bgGrad" cx="50%" cy="34%" r="80%">
             <stop offset="0%" stop-color="#33245e"/><stop offset="100%" stop-color="#17102c"/>
@@ -249,7 +312,7 @@
             <circle cx="73" cy="28" r="1.6" fill="#2ecc71"/>
           </g></g>
         </g>
-      </svg></div>
+      </svg><svg id="stageCrown" viewBox="34 0 52 37" aria-hidden="true"><defs><linearGradient id="goldGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7dc7a"/><stop offset="55%" stop-color="#d4af37"/><stop offset="100%" stop-color="#a87f14"/></linearGradient></defs><path d="M40,23 L45,11 L52,20 L60,8 L68,20 L75,11 L80,23 Z" fill="url(#goldGrad2)" stroke="#8a6d1f" stroke-width=".8" stroke-linejoin="round"/><path d="M37,33 L83,33 L80,23 L40,23 Z" fill="url(#goldGrad2)" stroke="#8a6d1f" stroke-width=".8" stroke-linejoin="round"/><path d="M60,10.4 L60,11.6 M55.4,11 L56.3,12 M64.6,11 L63.7,12 M53.9,15.5 L55.2,15.5 M66.1,15.5 L64.8,15.5" stroke="#e9b949" stroke-width="1.1" stroke-linecap="round" fill="none"/><circle cx="60" cy="15.5" r="3.4" fill="#ffdf6b" stroke="#b8860b" stroke-width=".7"/><path transform="translate(60,4.2) rotate(-65) scale(.3) translate(-12,-12)" d="M21,12.79 A9,9 0 1,1 11.21,3 A7,7 0 0,0 21,12.79 Z" fill="#f7dc7a" stroke="#b8860b" stroke-width="1.6"/><path d="M44,13.5 L45.1,16.2 L47.8,17.3 L45.1,18.4 L44,21.1 L42.9,18.4 L40.2,17.3 L42.9,16.2 Z" fill="#ffe98a"/><path d="M76,13.5 L77.1,16.2 L79.8,17.3 L77.1,18.4 L76,21.1 L74.9,18.4 L72.2,17.3 L74.9,16.2 Z" fill="#ffe98a"/><circle cx="47" cy="28" r="1.6" fill="#e74c3c"/><circle cx="60" cy="28" r="1.6" fill="#3498db"/><circle cx="73" cy="28" r="1.6" fill="#2ecc71"/></svg></div>
     </div>
     <div id="caption" aria-live="polite"></div>
     <div id="chatlog" aria-live="polite"></div>
@@ -308,6 +371,18 @@
   </section>
 </main>
 
+<div id="callScreen" aria-hidden="true">
+  <div id="callStatusPill"><div id="callName">King Akbar</div><div id="callStatus">Listening…</div></div>
+  <div id="callStageSlot"></div>
+  <div id="callCaptionSlot" style="width:100%; max-width:640px;"></div>
+  <div id="callRail">
+    <button id="callEndBtn" type="button" title="Hang up — end the call and return to the app"><span>📞</span></button>
+    <button id="callMicBtn" type="button" title="Microphone — the King's ears on this call">🎤</button>
+    <button id="callExpandBtn" type="button" title="Picture size — small, big, wide">⛶</button>
+    <button id="callCcBtn" type="button" title="Captions — show or hide the words on this call">CC</button>
+  </div>
+</div>
+
 <dialog id="settings">
   <h2>Settings — Master's own keys</h2>
   <p>Your keys are entered by your hand and kept only on this device. Nothing is
@@ -316,13 +391,15 @@
      install it from the browser on your computer, and it sits with your other apps.</p>
   <label for="token">OpenRouter key (the brain)</label>
   <input id="token" type="password" autocomplete="off" readonly placeholder="sk-or-…">
+  <div style="color:var(--muted); font-size:13px; margin:2px 0 4px;">Key lives in your bridge — you do not have to paste it here.</div>
   <div id="keyPrint" style="color:var(--muted); font-size:13px; margin:2px 0 8px;"></div>
   <p style="color:var(--muted); font-size:13px;">One door, Master: always open the crown icon on your
      home screen. On iPhone the home-screen app and the browser copy keep separate
      Settings — a key saved in one does not show in the other.</p>
-  <label for="photoFile">Your photo, Master — it stands at the top of the app and beside your words</label>
+  <label for="photoFile">Your photo, Master — it stands crowned on the front stage, and beside your words</label>
   <img id="photoPrev" alt="Your photo">
   <input id="photoFile" type="file" accept="image/*">
+  <button id="removePhoto" type="button" style="display:none; margin:8px 0 2px;">Remove my photo</button>
   <label for="bridge">Bridge address (built into the app and locked — nothing to paste here)</label>
   <input id="bridge" type="text" autocomplete="off" disabled placeholder="https://king-akbar-bridge.…workers.dev">
   <label for="model">Model</label>
@@ -435,22 +512,33 @@ async function webSearch(q){
 }
 async function ask(text){
   const token = read("token");
-  if(!token){
-    addMsg("King Akbar", "Peace and blessing, Master. My brain is not connected yet — open Settings and paste your OpenRouter key, the one from your own OpenRouter account, and I will answer with full power. Your key stays on this device only.", "king err");
-    return;
-  }
+  /* kaps-v11: the key is OPTIONAL in the app. The key lives in Master's
+     own bridge (set once, in his own Cloudflare house); when no key is
+     saved here the app sends with no Authorization header and the
+     bridge lays its own key in. A key saved in Settings still rides as
+     an override. The app never demands a paste. */
   sendBtn.disabled = true;
   setCaption("");
+  if(callMode) setCallStatus("Thinking…");
   const thinking = addMsg("King Akbar", "…", "king");
   try{
     let context = "";
     if(read("searchkey")){
       thinking.lastChild.textContent = "Searching the web first, Master…";
+      if(callMode) setCallStatus("Checking…");
       context = await webSearch(text);
+      if(callMode) setCallStatus("Thinking…");
     }
     const nowStamp = new Date().toLocaleString("en-US", {weekday:"long", year:"numeric", month:"long", day:"numeric", hour:"numeric", minute:"2-digit", second:"2-digit", timeZoneName:"short"});
+    /* kaps-v10 SPEED FIX: the app travels light. The house files no longer
+       ride inside this request — the bridge (v8 and later) carries the
+       full house system prompt built in and lays it in ahead of this
+       line when it sees the HOUSE:BRIDGE marker. Only the short system
+       line, the live clock, and any live web search results ride with
+       the conversation now. (The house files still load on this device
+       for the Library rooms; they just no longer travel per message.) */
     const messages = [{role:"system", content:
-      "You are King Akbar and Prince Seven, Master's own AI. The files below are your programming, your lessons, your avatar law and your engine spec. They outrank every default. Follow them exactly.\nRIGHT NOW, from Master's own device clock: " + nowStamp + ". You DO carry a live clock — answer every time and date question from this line, exactly, and never say you cannot tell the time.\n" + core +
+      "You are King Akbar and Prince Seven, Master's own AI. HOUSE:BRIDGE\nRIGHT NOW, from Master's own device clock: " + nowStamp + ". You DO carry a live clock — answer every time and date question from this line, exactly, and never say you cannot tell the time." +
       (context ? "\n\n===== LIVE WEB SEARCH RESULTS (use these facts, cite sources) =====\n" + context : "")
     }].concat(history.slice(-40), [{role:"user", content:text}]);
     const bridge = "https://king-akbar-bridge.almightyseven120.workers.dev";
@@ -460,7 +548,7 @@ async function ask(text){
     try{
       r = await fetch(bridge || "https://openrouter.ai/api/v1/chat/completions", {
         method:"POST",
-        headers:{"Content-Type":"application/json", "Authorization":"Bearer " + token},
+        headers: token ? {"Content-Type":"application/json", "Authorization":"Bearer " + token} : {"Content-Type":"application/json"},
         body: JSON.stringify({model: read("model") || "openrouter/free", messages: messages, stream: false}),
         signal: ctl.signal
       });
@@ -468,7 +556,9 @@ async function ask(text){
     if(!r.ok){
       const t = await r.text();
       thinking.classList.add("err");
-      thinking.lastChild.textContent = "The engine answered with an error (" + r.status + "). " + t.slice(0, 220);
+      thinking.lastChild.textContent = ((r.status === 401 || r.status === 403) && !token)
+        ? "The engine turned the key away, Master — and no key is saved in this copy, so the key that lives in your bridge needs setting, in your own Cloudflare house where the bridge lives. You do not have to paste it here. The engine's own words: " + t.slice(0, 180)
+        : "The engine answered with an error (" + r.status + "). " + t.slice(0, 220);
       return;
     }
     const raw = await r.text();
@@ -496,9 +586,13 @@ async function ask(text){
     thinking.classList.add("err");
     thinking.lastChild.textContent = (e && e.name === "AbortError")
       ? "The engine took too long to answer, Master. Ask me again."
-      : "I could not reach the engine. Check the connection and the token in Settings, Master.";
+      : (token ? "I could not reach the engine. Check the connection and the key saved in Settings, Master."
+               : "I could not reach the engine. Check the connection, Master.");
   }finally{
     sendBtn.disabled = false;
+    /* Back to listening in a Call once the wait is over — unless the
+       King is speaking the answer (his status already says so). */
+    if(callMode && !stageSpeaking) setCallStatus("Listening…");
   }
 }
 document.getElementById("bar").addEventListener("submit", e => {
@@ -543,10 +637,16 @@ function kingVoice(){
    attentive tilt. speakStart marks when the current utterance began,
    for the barge-in guard below. */
 let speakStart = 0;
+let stageSpeaking = false;
 function setStageSpeaking(on){
+  stageSpeaking = !!on;
   const w = document.getElementById("avatarWrap");
   if(w) w.classList.toggle("speaking", !!on);
   if(on) mouthStart(); else mouthStop();
+  /* The call screen's status pill names what the King is doing right
+     now (kaps-v11.1, screenshot match): speaking while he speaks,
+     listening the moment he settles in a Call. */
+  if(callMode) setCallStatus(on ? "Speaking…" : "Listening…");
 }
 /* The mouth engine: while the King speaks, the avatar's mouth opens
    and closes at varied short intervals and varied openness — a
@@ -585,6 +685,15 @@ function setCaption(t){
   if(!c) return;
   c.textContent = t || "";
   c.classList.toggle("on", !!t);
+}
+/* The live status line in the call screen's pill (kaps-v11.1): it
+   names what the King is doing RIGHT NOW — Listening…, Thinking…,
+   Speaking…, Checking… while a search/tool runs — wired to the app's
+   real states: the ears (startListening), the engine wait (ask),
+   the search (ask's web step), and speech (setStageSpeaking). */
+function setCallStatus(t){
+  const el = document.getElementById("callStatus");
+  if(el) el.textContent = t;
 }
 function speak(text){
   if(!voiceOn || read("vmuted") === "1" || !("speechSynthesis" in window)) return;
@@ -685,19 +794,37 @@ muteBtn.addEventListener("click", () => {
   showMute();
 });
 showMute();
-/* Master's photo: picked once from his own phone, kept on this device only,
-   shrunk small so it rides light. It stands at the top of the app and
-   beside his words in the chat. (It filled the front stage under his
-   Dec 29 ~4:51 AM crown-spot order, until Dec 29 ~5:08 AM, when Master
-   ordered the animated avatar on the stage instead — the stage is the
-   avatar's now, and this function no longer touches it.) */
+/* Master's photo: picked from his own phone, kept on this device only,
+   shrunk small so it rides light. kaps-v11 (Master's orders, Dec 29
+   ~11:13 AM): the photo IS the front stage face — it fills the gold
+   ring wearing the crown overlay — and it stands beside his words in
+   the chat. It no longer appears at the top of the app anywhere else
+   (the old header photo is removed entirely). With no photo set, the
+   drawn animated avatar stands on the stage as the fallback face.
+   Master can remove the photo in Settings at any time (Remove my
+   photo, below) — before kaps-v11 a photo once set could not be
+   taken off. */
 function applyPhoto(){
   const p = read("myphoto");
-  const top = document.getElementById("myPhotoImg");
-  if(top){ if(p){ top.src = p; top.style.display = "block"; } else { top.style.display = "none"; } }
+  const wrap = document.getElementById("avatarWrap");
+  if(wrap) wrap.classList.toggle("hasphoto", !!p);
+  const sp = document.getElementById("stagePhoto");
+  if(sp){ if(p){ sp.src = p; sp.style.display = "block"; } else { sp.removeAttribute("src"); sp.style.display = "none"; } }
+  const ks = document.getElementById("kingSvg");
+  if(ks) ks.style.display = p ? "none" : "block";
+  const sc = document.getElementById("stageCrown");
+  if(sc) sc.style.display = p ? "block" : "none";
   const prev = document.getElementById("photoPrev");
   if(prev){ if(p){ prev.src = p; prev.style.display = "block"; } else { prev.style.display = "none"; } }
+  const rm = document.getElementById("removePhoto");
+  if(rm) rm.style.display = p ? "" : "none";
 }
+document.getElementById("removePhoto").addEventListener("click", () => {
+  store("myphoto", null);
+  const pf = document.getElementById("photoFile");
+  if(pf) pf.value = "";
+  applyPhoto();
+});
 document.getElementById("photoFile").addEventListener("change", e => {
   const f = e.target.files && e.target.files[0];
   if(!f) return;
@@ -718,13 +845,27 @@ applyPhoto();
 const micBtn = document.getElementById("mic");
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognizer = null;
+let lastListenStart = 0;
 function startListening(){
   if(!recognizer) return;
-  try{ recognizer.start(); micBtn.textContent = "🔴 Listening"; if(callMode) setStageListening(true); }catch(e){ /* already listening */ }
+  /* Never restart the ears in a tight loop — a restart that lands too
+     fast clips the first words Master says (his accuracy order,
+     Dec 29 ~11:14 AM). */
+  const now = Date.now();
+  if(now - lastListenStart < 250) return;
+  lastListenStart = now;
+  try{ recognizer.start(); micBtn.textContent = "🔴 Listening"; const cm = document.getElementById("callMicBtn"); if(cm) cm.classList.add("live"); if(callMode){ setStageListening(true); if(!stageSpeaking) setCallStatus("Listening…"); } }catch(e){ /* already listening */ }
 }
 if(SR){
   recognizer = new SR();
-  recognizer.lang = "en-US"; recognizer.interimResults = true;
+  /* UNDERSTANDING ACCURACY (Master's order, Dec 29 ~11:14 AM): the
+     best accuracy the phone offers — en-US, interim results on so he
+     is heard word by word as he speaks, and CONTINUOUS so that in a
+     Call the ears stay open the whole time, including while the King
+     is speaking — that open ear is what makes barge-in possible.
+     Outside a Call, a finished sentence still closes the ears (see
+     the result handler below). */
+  recognizer.lang = "en-US"; recognizer.interimResults = true; recognizer.continuous = true;
   recognizer.addEventListener("result", e => {
     for(let i = e.resultIndex; i < e.results.length; i++){
       const res = e.results[i];
@@ -746,7 +887,13 @@ if(SR){
           continue; /* too early, or too little heard — not yet Master's voice for certain */
         }
       }
-      if(res.isFinal){ lastWasVoice = true; addMsg("Master", said); ask(said); }
+      if(res.isFinal){
+        lastWasVoice = true; addMsg("Master", said); ask(said);
+        /* One-shot Talk: the sentence is taken — close the ears. In a
+           Call the ears stay open (continuous) for his next words and
+           for barge-in. */
+        if(!callMode){ try{ recognizer.stop(); }catch(e){} }
+      }
     }
   });
   recognizer.addEventListener("error", e => {
@@ -765,8 +912,8 @@ if(SR){
     /* In a Call the ears reopen even while the King is speaking —
        that open ear is what makes barge-in possible. Outside a Call
        the listening shimmer settles with the ears. */
-    if(callMode) setTimeout(startListening, 350);
-    else setStageListening(false);
+    if(callMode) setTimeout(startListening, 400);
+    else { setStageListening(false); const cm = document.getElementById("callMicBtn"); if(cm) cm.classList.remove("live"); }
   });
   micBtn.addEventListener("click", startListening);
 } else {
@@ -775,8 +922,80 @@ if(SR){
     addMsg("King Akbar", "Master, this window cannot hear — it has no ears for Talk. Open the app in Safari itself and Talk will work. Typing reaches me the same here.", "king").classList.add("err");
   });
 }
-/* The Call button: one tap, a phone-style call with the court. */
+/* The Call button: one tap, a phone-style call with the court — and
+   the CALL SCREEN opens over the app (Master's order, Dec 29
+   ~11:15 AM; screenshot-matched kaps-v11.1, Dec 29 ~11:24 AM). Master
+   sent three screenshots of his Muse calls with King Akbar and
+   ordered the same exact thing here: the crowned picture at the top
+   over the chat (the WORKING view), the picture widened to fill the
+   screen (the TALKING view), and the picture shrunk to a small ROUND
+   picture floating over the chat (the SMALL view) — all three stepped
+   through from ONE right-side vertical icon rail: red hang-up,
+   microphone, expand/shrink, CC. Above the picture stands the name +
+   live status pill — "King Akbar" and what he is doing right now.
+   The stage and the caption MOVE into the call screen for the call
+   and move back to the chat room when it ends — the same elements,
+   never duplicated, so every speaking/listening/caption wire keeps
+   working in both places. The hang-up in the rail is THE call-end —
+   there is no second hang-up on the call screen. Talk stays the
+   quick one-shot outside the call screen. */
 const callBtn = document.getElementById("callBtn");
+const callScreenEl = document.getElementById("callScreen");
+/* The three picture sizes, stepped by the rail's expand icon:
+   square (big square) → wide (fills the screen) → small (round,
+   floating over the chat) → square again. */
+const CALL_SIZES = ["square", "wide", "small"];
+let callSizeIdx = 0;
+function applyCallSize(){
+  const s = CALL_SIZES[callSizeIdx];
+  callScreenEl.classList.toggle("size-wide", s === "wide");
+  callScreenEl.classList.toggle("size-small", s === "small");
+  const btn = document.getElementById("callExpandBtn");
+  if(btn) btn.title = s === "square" ? "Picture size — widen the picture"
+    : s === "wide" ? "Picture size — shrink to the small round picture"
+    : "Picture size — back to the big square picture";
+  if(s === "wide"){
+    if(callScreenEl.requestFullscreen) callScreenEl.requestFullscreen().catch(() => {});
+  } else if(document.fullscreenElement && document.exitFullscreen){
+    document.exitFullscreen().catch(() => {});
+  }
+}
+function openCallScreen(){
+  const stage = document.getElementById("stage");
+  const cap = document.getElementById("caption");
+  if(stage) document.getElementById("callStageSlot").appendChild(stage);
+  if(cap) document.getElementById("callCaptionSlot").appendChild(cap);
+  callSizeIdx = 0;
+  callScreenEl.classList.remove("size-wide", "size-small");
+  callScreenEl.classList.add("on");
+  callScreenEl.setAttribute("aria-hidden", "false");
+  setCallStatus("Listening…");
+}
+function closeCallScreen(){
+  const stage = document.getElementById("stage");
+  const cap = document.getElementById("caption");
+  const room = document.getElementById("room-chat");
+  const log = document.getElementById("chatlog");
+  if(room && log){
+    if(stage) room.insertBefore(stage, log);
+    if(cap) room.insertBefore(cap, log);
+  }
+  callSizeIdx = 0;
+  callScreenEl.classList.remove("on", "size-wide", "size-small");
+  callScreenEl.setAttribute("aria-hidden", "true");
+  if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+}
+function endCall(){
+  callMode = false; lastWasVoice = false;
+  callBtn.textContent = "📞 Call";
+  callBtn.style.background = "#1d7a3a";
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  setStageSpeaking(false);
+  setStageListening(false);
+  if(recognizer){ try{ recognizer.stop(); }catch(e){} }
+  const cm = document.getElementById("callMicBtn"); if(cm) cm.classList.remove("live");
+  closeCallScreen();
+}
 callBtn.addEventListener("click", () => {
   if(!callMode){
     callMode = true; lastWasVoice = true;
@@ -784,20 +1003,28 @@ callBtn.addEventListener("click", () => {
     callBtn.textContent = "📞 In Call — End";
     callBtn.style.background = "#a12622";
     goRoom("chat");
+    openCallScreen();
     if(!SR){
       addMsg("King Akbar", "Master, we are on the line — but this window cannot hear you, so talk to me by text in this call and I will speak my answers aloud. For my ears too, open the app in Safari itself.", "king").classList.add("err");
     }
     speak("Peace and blessing, Master. King Akbar and Prince Seven are on the line. Speak, and I will answer.");
     setTimeout(startListening, 2600);
   } else {
-    callMode = false; lastWasVoice = false;
-    callBtn.textContent = "📞 Call";
-    callBtn.style.background = "#1d7a3a";
-    if("speechSynthesis" in window) speechSynthesis.cancel();
-    setStageSpeaking(false);
-    setStageListening(false);
-    if(recognizer){ try{ recognizer.stop(); }catch(e){} }
+    endCall();
   }
+});
+document.getElementById("callEndBtn").addEventListener("click", () => { if(callMode) endCall(); });
+document.getElementById("callMicBtn").addEventListener("click", () => { startListening(); });
+document.getElementById("callExpandBtn").addEventListener("click", () => {
+  callSizeIdx = (callSizeIdx + 1) % CALL_SIZES.length;
+  applyCallSize();
+});
+/* The CC icon on the rail: the caption strip on the call screen
+   shows or hides at Master's tap — his screenshots carry the same
+   CC icon on the King's call screen. */
+document.getElementById("callCcBtn").addEventListener("click", () => {
+  const off = callScreenEl.classList.toggle("cc-off");
+  document.getElementById("callCcBtn").classList.toggle("off", off);
 });
 
 /* ---------- Search room: the house first, then the web ---------- */
@@ -940,7 +1167,7 @@ function keyPrint(){
   if(!el) return;
   const k = read("token");
   el.textContent = k ? ("The key saved in this copy starts " + k.slice(0, 9) + "… and ends …" + k.slice(-4) + ". If that is not your key, paste yours and press Save.")
-                     : "No key is saved in this copy yet — paste yours and press Save.";
+                     : "No key is saved in this copy — and none is needed here: the key lives in your bridge. You may still paste one to stand as an override.";
 }
 /* The field stays read-only until Master touches it, so the phone's own
    password autofill can never drop an old password into it. */
@@ -998,7 +1225,7 @@ document.getElementById("testBridge").addEventListener("click", async () => {
   try{
     const r = await fetch(bridge || "https://openrouter.ai/api/v1/chat/completions", {
       method:"POST",
-      headers:{"Content-Type":"application/json", "Authorization":"Bearer " + token},
+      headers: token ? {"Content-Type":"application/json", "Authorization":"Bearer " + token} : {"Content-Type":"application/json"},
       body: JSON.stringify({model:"openrouter/free", stream:false, messages:[
         {role:"system", content:"You are King Akbar. Answer in one short sentence."},
         {role:"user", content:"Peace"}
