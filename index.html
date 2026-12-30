@@ -855,7 +855,10 @@ function speak(text){
     parts.forEach((p, i) => {
       const u = new SpeechSynthesisUtterance(p);
       if(v) u.voice = v;
-      u.volume = parseFloat(read("vvol") || "1");
+      /* kaps-v11.4: in a Call the King rides at FULL volume —
+               Master's order (Dec 30 ~3:13 AM): "loud to call and to
+                        talk." Outside a call, Master's saved volume stands. */
+            u.volume = callMode ? 1 : parseFloat(read("vvol") || "1");
       /* kaps-v11.3: pitch 0.95 — the thin, tiny read came from the
          old small-voice setting; 0.95 is a full, natural voice.
          Rate stays the clear 0.92; volume follows Master's vvol,
