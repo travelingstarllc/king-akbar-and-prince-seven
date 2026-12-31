@@ -223,6 +223,19 @@
   .card p, .card li{font-size:14.5px; line-height:1.5; color:var(--text); font-family:Verdana,sans-serif;}
   .card .meta{font-size:12px; color:var(--muted);}
   .card a{color:var(--gold2);}
+  /* kaps-v11.5 VIDEOS room: the King's skits ride on his own YouTube
+     channel (Master's ruling, Dec 30) — a channel player up top and a
+     list of the posted pieces, each opening on YouTube. No video
+     files live in the app. */
+  h3.vidgroup{color:var(--gold2); font-size:16px; margin-top:8px;}
+  .vidgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px;}
+  .vidcard{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px;}
+  .vidframe{position:relative; width:100%; aspect-ratio:16/9; border-radius:8px; overflow:hidden; background:#000;}
+  .vidframe iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block;}
+  .vidlabel{font-size:13px; line-height:1.45; color:var(--text); font-family:Verdana,sans-serif; margin-top:7px;}
+  .vidwatch{display:inline-block; margin-top:8px; background:var(--panel2); color:var(--gold2);
+    border:1px solid var(--gold); border-radius:8px; padding:7px 12px; font-size:13px; text-decoration:none;}
+  .vidcard.cued{outline:2px solid var(--gold2);}
   .rowbtns{display:flex; gap:8px; flex-wrap:wrap; margin-top:9px;}
   .rowbtns button, .rowbtns a{background:var(--panel2); color:var(--gold2); border:1px solid var(--gold);
     border-radius:8px; padding:7px 12px; font-size:13px; cursor:pointer; text-decoration:none;}
@@ -268,6 +281,7 @@
   <button data-room="feed">Feed</button>
   <button data-room="ideas">Ideas</button>
   <button data-room="library">Library</button>
+  <button data-room="videos">Videos</button>
   <button data-room="spaces">Spaces</button>
 </nav>
 <div id="status">Loading the King's programming…</div>
@@ -471,6 +485,32 @@
     <h2 class="roomtitle">Library</h2>
     <div id="libList" style="display:flex;flex-direction:column;gap:12px;"></div>
   </section>
+  <section class="room" id="room-videos">
+    <h2 class="roomtitle">Videos</h2>
+    <p class="hint">The King's skits ride on his YouTube channel — Masterprotectmine. The player below carries the channel's uploads; the posted pieces are listed under it, each opening on YouTube. Ask the King for a skit or a piece by name and he will bring it up for you.</p>
+    <div class="vidcard" data-name="youtube channel masterprotectmine uploads">
+      <div class="vidframe"><iframe src="https://www.youtube.com/embed/videoseries?list=UUQK28nK5rkJqJjsyf4JguYA" title="Masterprotectmine — the King's YouTube channel uploads" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="vidlabel">Masterprotectmine — the King's channel, every upload</div>
+      <a class="vidwatch" href="https://www.youtube.com/channel/UCQK28nK5rkJqJjsyf4JguYA" target="_blank" rel="noopener">Open the channel on YouTube</a>
+    </div>
+    <h3 class="vidgroup">The Center</h3>
+    <div class="vidgrid">
+      <div class="vidcard" data-name="the center part 1 piece 1 board"><div class="vidlabel">The Center — Piece 1 · The Board</div><a class="vidwatch" href="https://youtube.com/shorts/tA6oPFv5qZQ" target="_blank" rel="noopener">Watch on YouTube</a></div>
+      <div class="vidcard" data-name="the center part 2 piece 2 food"><div class="vidlabel">The Center — Piece 2 · Food</div><a class="vidwatch" href="https://youtube.com/shorts/-bQbuJqF_6Y" target="_blank" rel="noopener">Watch on YouTube</a></div>
+      <div class="vidcard" data-name="the center part 3 piece 3 clothing"><div class="vidlabel">The Center — Piece 3 · Clothing</div><a class="vidwatch" href="https://youtube.com/shorts/SX4zvU8uDnc" target="_blank" rel="noopener">Watch on YouTube</a></div>
+      <div class="vidcard" data-name="the center part 4 piece 4 shelter"><div class="vidlabel">The Center — Piece 4 · Shelter</div><a class="vidwatch" href="https://youtube.com/shorts/qruJS0b3Ej8" target="_blank" rel="noopener">Watch on YouTube</a></div>
+      <div class="vidcard" data-name="the center part 5 piece 5 books"><div class="vidlabel">The Center — Piece 5 · The Books</div><a class="vidwatch" href="https://youtube.com/shorts/dNFPr3SnyfI" target="_blank" rel="noopener">Watch on YouTube</a></div>
+      <div class="vidcard" data-name="the center part 6 piece 6 close"><div class="vidlabel">The Center — Piece 6 · The Close</div><a class="vidwatch" href="https://youtube.com/shorts/Z2DkDL1HABw" target="_blank" rel="noopener">Watch on YouTube</a></div>
+    </div>
+    <h3 class="vidgroup">The Endgame</h3>
+    <div class="vidgrid">
+      <div class="vidcard" data-name="the endgame part 1 piece 1 board"><div class="vidlabel">The Endgame — Piece 1 · The Board</div><a class="vidwatch" href="https://youtube.com/shorts/Gao6zGMyF9I" target="_blank" rel="noopener">Watch on YouTube</a></div>
+      <div class="vidcard" data-name="the endgame part 2 piece 2 books"><div class="vidlabel">The Endgame — Piece 2 · The Books</div><a class="vidwatch" href="https://youtube.com/shorts/z6UV0Bf5h8I" target="_blank" rel="noopener">Watch on YouTube</a></div>
+      <div class="vidcard" data-name="the endgame part 3 piece 3 contract"><div class="vidlabel">The Endgame — Piece 3 · The Contract</div><a class="vidwatch" href="https://youtube.com/shorts/Z4Ghe15PiRE" target="_blank" rel="noopener">Watch on YouTube</a></div>
+      <div class="vidcard" data-name="the endgame part 4 piece 4 movers"><div class="vidlabel">The Endgame — Piece 4 · The Movers</div><a class="vidwatch" href="https://youtube.com/shorts/XOz2t_xV26M" target="_blank" rel="noopener">Watch on YouTube</a></div>
+    </div>
+    <p class="hint">The Endgame Pieces 5 and 6, and every piece of The King's Screen, The Torch Passed, and The Coronation, play from the channel player at the top of this room as they post to the channel.</p>
+  </section>
   <section class="room" id="room-spaces">
     <h2 class="roomtitle">Spaces</h2>
     <p class="hint">Create a space — a page of your own inside the court: a tracker, a board, a gallery, a plan.</p>
@@ -559,6 +599,15 @@ const inputEl = document.getElementById("input");
 const sendBtn = document.getElementById("send");
 let core = "", coreByFile = {}, history = [];
 let voiceOn = true, lastWasVoice = false, callMode = false;
+/* kaps-v11.5 CALL GENERATION (Master's order, Dec 30 ~8:10 PM: the app
+   King must answer promptly and never talk past the call): callGen is
+   bumped on EVERY call start and EVERY call end. ask(), speak() and
+   every call timer capture the generation they were born in and stand
+   down if it has moved — so a late answer from a finished call can
+   never speak, and a timer left over from an old call can never
+   reopen the ears after hang-up. callStartTimer holds the call-start
+   listening timer's id so endCall() can cancel it outright. */
+let callGen = 0, callStartTimer = null;
 
 function store(k, v){ if(v===null) localStorage.removeItem("kaps_"+k); else localStorage.setItem("kaps_"+k, v); }
 function read(k){ return localStorage.getItem("kaps_"+k) || ""; }
@@ -619,6 +668,11 @@ async function webSearch(q){
   }catch(e){ return ""; }
 }
 async function ask(text){
+  /* kaps-v11.5: this turn belongs to the call generation that asked
+     it. If the call ends (or a new call starts) while the engine is
+     still thinking, the reveal below stops and the answer is never
+     spoken — see the generation check in the reveal loop. */
+  const gen = callGen;
   const token = read("token");
   /* kaps-v11: the key is OPTIONAL in the app. The key lives in Master's
      own bridge (set once, in his own Cloudflare house); when no key is
@@ -682,6 +736,7 @@ async function ask(text){
     const parts = reply.split(" ");
     let shown = "";
     for(let i = 0; i < parts.length; i++){
+      if(gen !== callGen) return;
       shown += (i ? " " : "") + parts[i];
       thinking.lastChild.textContent = shown;
       setCaption(shown);
@@ -689,6 +744,11 @@ async function ask(text){
       await new Promise(res => setTimeout(res, 12));
     }
     history.push({role:"user", content:text}, {role:"assistant", content:reply});
+    /* kaps-v11.5 VIDEOS: the bridge's ACTION line, carried on the
+       answer as king_action (bridge v12) — a video order opens the
+       Videos room and cues the named piece. Other action types are
+       not the page's to carry yet and pass by untouched. */
+    if(j && j.king_action) cueKingAction(j.king_action);
     speak(reply);
   }catch(e){
     thinking.classList.add("err");
@@ -702,6 +762,34 @@ async function ask(text){
        King is speaking the answer (his status already says so). */
     if(callMode && !stageSpeaking) setCallStatus("Listening…");
   }
+}
+/* kaps-v11.5 VIDEOS: carry out a king_action video order from the
+   bridge — open the Videos room, find the entry whose name matches
+   the order's target (skit and/or piece words, in any order), and
+   bring it to Master's eyes, scrolled to the front with a gold
+   outline. The pieces ride on YouTube (Master's ruling, Dec 30):
+   a matched piece stands cued at its YouTube link, one tap from
+   watching; a target that names only a skit cues that skit's
+   first listed piece. */
+function cueKingAction(a){
+  if(!a || a.type !== "video") return;
+  goRoom("videos");
+  const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const want = norm(a.target);
+  if(!want) return;
+  const words = want.split(" ").filter(w => w !== "the");
+  const cards = document.querySelectorAll("#room-videos .vidcard");
+  let hit = null;
+  cards.forEach(c => {
+    if(hit) return;
+    const name = norm(c.dataset.name);
+    if(name.indexOf(want) >= 0) hit = c;
+    else if(words.length && words.every(w => name.split(" ").indexOf(w) >= 0)) hit = c;
+  });
+  if(!hit) return;
+  hit.scrollIntoView({behavior:"smooth", block:"center"});
+  hit.classList.add("cued");
+  setTimeout(() => hit.classList.remove("cued"), 4000);
 }
 document.getElementById("bar").addEventListener("submit", e => {
   e.preventDefault();
@@ -821,6 +909,12 @@ function setCallStatus(t){
 }
 function speak(text){
   if(!voiceOn || read("vmuted") === "1" || !("speechSynthesis" in window)) return;
+  /* kaps-v11.5: this speech belongs to the call generation that
+     ordered it. If the call has ended or a new call has begun since,
+     the words are never queued — the King does not talk after
+     hang-up, and his last piece's onend (below) may not reopen the
+     ears for a call that is already over. */
+  const gen = callGen;
   try{
     speechSynthesis.cancel();
     setCaption(text);
@@ -856,9 +950,9 @@ function speak(text){
       const u = new SpeechSynthesisUtterance(p);
       if(v) u.voice = v;
       /* kaps-v11.4: in a Call the King rides at FULL volume —
-               Master's order (Dec 30 ~3:13 AM): "loud to call and to
-                        talk." Outside a call, Master's saved volume stands. */
-            u.volume = callMode ? 1 : parseFloat(read("vvol") || "1");
+         Master's order (Dec 30 ~3:13 AM): "loud to call and to
+         talk." Outside a call, Master's saved volume stands. */
+      u.volume = callMode ? 1 : parseFloat(read("vvol") || "1");
       /* kaps-v11.3: pitch 0.95 — the thin, tiny read came from the
          old small-voice setting; 0.95 is a full, natural voice.
          Rate stays the clear 0.92; volume follows Master's vvol,
@@ -866,7 +960,7 @@ function speak(text){
       u.pitch = parseFloat(read("vpitch") || "0.95"); u.rate = parseFloat(read("vrate") || "0.92");
       u.onstart = () => { speakStart = Date.now(); };
       if(i === parts.length - 1){
-        u.onend = () => { setStageSpeaking(false); if((callMode || lastWasVoice) && voiceOn && read("vmuted") !== "1" && read("autolisten") !== "off") startListening(); };
+        u.onend = () => { setStageSpeaking(false); if(gen === callGen && (callMode || lastWasVoice) && voiceOn && read("vmuted") !== "1" && read("autolisten") !== "off") startListening(); };
         u.onerror = () => setStageSpeaking(false);
       }
       speechSynthesis.speak(u);
@@ -1070,7 +1164,7 @@ if(SR){
     /* In a Call the ears reopen even while the King is speaking —
        that open ear is what makes barge-in possible. Outside a Call
        the listening shimmer settles with the ears. */
-    if(callMode) setTimeout(startListening, 400);
+    if(callMode){ const gen = callGen; setTimeout(() => { if(gen === callGen) startListening(); }, 400); }
     else { setStageListening(false); const cm = document.getElementById("callMicBtn"); if(cm) cm.classList.remove("live"); }
   });
   micBtn.addEventListener("click", startListening);
@@ -1144,6 +1238,12 @@ function closeCallScreen(){
   if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
 }
 function endCall(){
+  /* kaps-v11.5: ending the call retires its whole generation — any
+     answer still in flight goes silent (see ask()/speak()), and the
+     call-start listening timer is cancelled so the ears can never
+     reopen after hang-up. */
+  callGen++;
+  if(callStartTimer){ clearTimeout(callStartTimer); callStartTimer = null; }
   callMode = false; lastWasVoice = false;
   callBtn.textContent = "📞 Call";
   callBtn.style.background = "#1d7a3a";
@@ -1156,7 +1256,7 @@ function endCall(){
 }
 callBtn.addEventListener("click", () => {
   if(!callMode){
-    callMode = true; lastWasVoice = true;
+    callMode = true; lastWasVoice = true; callGen++;
     if(!voiceOn){ voiceOn = true; voiceBtn.textContent = "Voice: On"; }
     callBtn.textContent = "📞 In Call — End";
     callBtn.style.background = "#a12622";
@@ -1166,7 +1266,7 @@ callBtn.addEventListener("click", () => {
       addMsg("King Akbar", "Master, we are on the line — but this window cannot hear you, so talk to me by text in this call and I will speak my answers aloud. For my ears too, open the app in Safari itself.", "king").classList.add("err");
     }
     speak("Peace and blessing, Master. King Akbar and Prince Seven are on the line. Speak, and I will answer.");
-    setTimeout(startListening, 2600);
+    callStartTimer = setTimeout(startListening, 2600);
   } else {
     endCall();
   }
