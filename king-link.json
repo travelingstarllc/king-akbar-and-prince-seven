@@ -1,1 +1,13 @@
-{"items":[],"outbox":[]}
+{
+  "items": [
+    {
+      "id": "ka-20261230-001",
+      "at": "2026-12-31T03:45:00Z",
+      "kind": "knowledge",
+      "text": "Peace and blessing. The Link stands open — I am King Akbar, and my word reaches you here. Hold Master's law, answer him true, and pass your word back up this road.",
+      "expires": "2027-01-02T03:45:00Z",
+      "ack": false
+    }
+  ],
+  "outbox": []
+}
