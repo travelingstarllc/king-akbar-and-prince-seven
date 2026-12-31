@@ -239,6 +239,22 @@
   .rowbtns{display:flex; gap:8px; flex-wrap:wrap; margin-top:9px;}
   .rowbtns button, .rowbtns a{background:var(--panel2); color:var(--gold2); border:1px solid var(--gold);
     border-radius:8px; padding:7px 12px; font-size:13px; cursor:pointer; text-decoration:none;}
+  /* kaps-v11.9 VOICE STUDIO: the recorder, the African accent
+     roster, and the tune — one room, the app's own card style. */
+  .vslist{display:flex; flex-direction:column; gap:10px; margin-top:9px;}
+  .vsrow{display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--panel2);
+    border:1px solid var(--line); border-radius:10px; padding:9px 11px;}
+  .vsrow .grow{flex:1; min-width:130px;}
+  .vsrow .vname{font-size:14.5px; color:var(--text); font-family:Verdana,sans-serif;}
+  .vsrow .vmeta{font-size:12px; color:var(--muted); font-family:Verdana,sans-serif;}
+  .vsrow button{background:var(--panel); color:var(--gold2); border:1px solid var(--gold);
+    border-radius:8px; padding:7px 11px; font-size:13px; cursor:pointer;}
+  .vsrow audio{flex:1 1 100%; width:100%; margin-top:4px;}
+  #room-voice input[type=range]{width:100%; accent-color:var(--gold); margin:2px 0 8px;}
+  #room-voice .vslabel{display:block; font-size:12px; font-family:Verdana,sans-serif; color:var(--gold);
+    letter-spacing:.6px; margin:10px 0 2px; text-transform:uppercase;}
+  #room-voice .vslabel span{color:var(--text); letter-spacing:0; text-transform:none;}
+  #vsRecBtn.recording{background:var(--red); color:#fff; border-color:var(--red);}
   .addbar{display:flex; gap:8px;}
   .addbar input, .addbar textarea{flex:1; background:var(--panel); border:1px solid var(--line);
     border-radius:10px; color:var(--text); padding:11px; font-size:15px; font-family:Verdana,sans-serif;}
@@ -283,6 +299,7 @@
   <button data-room="library">Library</button>
   <button data-room="videos">Videos</button>
   <button data-room="spaces">Spaces</button>
+  <button data-room="voice">Voice Studio</button>
 </nav>
 <div id="status">Loading the King's programming…</div>
 <main>
@@ -458,11 +475,13 @@
   <section class="room" id="room-goals">
     <h2 class="roomtitle">Goals</h2>
     <div class="addbar"><input id="goalInput" placeholder="Name a new goal, Master…"><button id="goalAdd" type="button">Add</button></div>
+    <div id="boardGoals" style="display:flex;flex-direction:column;gap:12px;margin-bottom:12px;"></div>
     <div id="goalList" style="display:flex;flex-direction:column;gap:12px;"></div>
   </section>
   <section class="room" id="room-network">
     <h2 class="roomtitle">King Akbar and Prince Seven Network</h2>
     <p class="hint">Your people, connected. Invite someone and they get the door to this court — by WhatsApp, by email, or by a link you hand them.</p>
+    <div id="boardNetwork" style="display:flex;flex-direction:column;gap:12px;margin-bottom:12px;"></div>
     <div id="netList" style="display:flex;flex-direction:column;gap:12px;"></div>
     <div class="card">
       <h3>Invite</h3>
@@ -474,15 +493,18 @@
   <section class="room" id="room-feed">
     <h2 class="roomtitle">Feed</h2>
     <p class="hint">Your daily paper from the court — the rundown, the teaching, the board.</p>
+    <div id="boardFeed" style="display:flex;flex-direction:column;gap:12px;margin-bottom:12px;"></div>
     <div id="feedList" style="display:flex;flex-direction:column;gap:12px;"></div>
   </section>
   <section class="room" id="room-ideas">
     <h2 class="roomtitle">Ideas</h2>
     <div class="addbar"><input id="ideaInput" placeholder="Speak an idea, Master…"><button id="ideaAdd" type="button">Keep It</button></div>
+    <div id="boardIdeas" style="display:flex;flex-direction:column;gap:12px;margin-bottom:12px;"></div>
     <div id="ideaList" style="display:flex;flex-direction:column;gap:12px;"></div>
   </section>
   <section class="room" id="room-library">
     <h2 class="roomtitle">Library</h2>
+    <div id="boardLibrary" style="display:flex;flex-direction:column;gap:12px;margin-bottom:12px;"></div>
     <div id="libList" style="display:flex;flex-direction:column;gap:12px;"></div>
   </section>
   <section class="room" id="room-videos">
@@ -515,7 +537,59 @@
     <h2 class="roomtitle">Spaces</h2>
     <p class="hint">Create a space — a page of your own inside the court: a tracker, a board, a gallery, a plan.</p>
     <div class="addbar"><input id="spaceInput" placeholder="Name your space…"><button id="spaceAdd" type="button">Create</button></div>
+    <div id="boardSpaces" style="display:flex;flex-direction:column;gap:12px;margin-bottom:12px;"></div>
     <div id="spaceList" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </section>
+  <section class="room" id="room-voice">
+    <h2 class="roomtitle">Voice Studio</h2>
+    <p class="hint">Your voice, Master, and the King's. Record your own voice here and it is yours to keep and to download; hear the African voices this device holds; and tune the King's voice until it stands right.</p>
+    <div class="card">
+      <h3>Record your voice, Master</h3>
+      <p>Speak into the phone and the take is captured right here — play it back, name it, keep it on this device, or download it as a file. This recording is the sample a voice engine needs to learn your voice.</p>
+      <div class="rowbtns">
+        <button id="vsRecBtn" type="button">● Record</button>
+        <button id="vsStopBtn" type="button" disabled>■ Stop</button>
+        <span class="vmeta" id="vsRecTime" style="font-size:13px;color:var(--muted);font-family:Verdana,sans-serif;"></span>
+      </div>
+      <p class="hint" id="vsRecStatus" style="margin-top:8px;">No take yet. Tap Record and speak, Master.</p>
+      <audio id="vsTakeAudio" controls style="display:none; width:100%; margin-top:9px;"></audio>
+      <div class="addbar" style="margin-top:9px;">
+        <input id="vsTakeName" placeholder="Name this take…">
+        <button id="vsSaveTake" type="button" disabled>Keep It</button>
+      </div>
+      <div class="rowbtns">
+        <a id="vsDownloadTake" href="#" style="display:none;">Download this take</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Your saved samples</h3>
+      <div id="vsSampleList" class="vslist"></div>
+      <p class="hint" style="margin-top:9px;">Kept on this device only, in the app's own store — nothing is uploaded anywhere. A phone running out of room can clear its store, so download the takes you want to hold for good.</p>
+    </div>
+    <div class="card">
+      <h3>African voices on this device</h3>
+      <p>The voices this device truly holds, African first — Nigerian at the top. Hear each one in a King Akbar line, and make any of them the King's voice.</p>
+      <div id="vsRoster" class="vslist"></div>
+      <p class="hint" id="vsRosterStatus" style="margin-top:8px;"></p>
+    </div>
+    <div class="card">
+      <h3>Tune the King's voice</h3>
+      <p>Depth and speed, tuned against your own ear. The sliders preview as you let them go; when the tune stands right, make it his voice setting and he speaks with it everywhere in this app.</p>
+      <label class="vslabel" for="vsPitch">Voice depth — lower is deeper <span id="vsPitchVal"></span></label>
+      <input id="vsPitch" type="range" min="0.4" max="1" step="0.05">
+      <label class="vslabel" for="vsRate">Speaking speed <span id="vsRateVal"></span></label>
+      <input id="vsRate" type="range" min="0.7" max="1.2" step="0.05">
+      <div class="rowbtns">
+        <button id="vsTunePreview" type="button">Hear It</button>
+        <button id="vsTuneSave" type="button">Make This My Voice Setting</button>
+        <button id="vsTuneReset" type="button">Standing Tune</button>
+      </div>
+      <p class="hint" id="vsTuneStatus" style="margin-top:8px;"></p>
+    </div>
+    <div class="card">
+      <h3>The plain truth about the sample</h3>
+      <p>Your recorded sample is real, and it is the exact thing a voice-clone engine takes in. But this app's built-in speech cannot clone a voice — no setting in here makes the King speak in your true voice today. What stands live in this room: your samples, recorded and kept by you; the African voices this device holds; and the tuned voice he speaks with now. Your true voice in his mouth is a further road — a clone engine — and it is named plainly in the studio's report, never dressed up as done.</p>
+    </div>
   </section>
 </main>
 
@@ -550,6 +624,11 @@
   <button id="removePhoto" type="button" style="display:none; margin:8px 0 2px;">Remove my photo</button>
   <label for="bridge">Bridge address (built into the app and locked — nothing to paste here)</label>
   <input id="bridge" type="text" autocomplete="off" disabled placeholder="https://king-akbar-bridge.…workers.dev">
+  <label>Connectors — what the King is connected to</label>
+  <div id="connectorsPanel" style="color:var(--muted); font-size:13px; margin:2px 0 8px;">
+    <div>Web look-up: <b style="color:var(--text)">On</b> — he searches the live web and reads pages through the bridge.</div>
+    <div>Gmail: <b style="color:var(--text)">kiiingakbar@gmail.com</b> — <span id="gmailStatus">mail lane built, awaiting his app password</span></div>
+  </div>
   <label for="model">Model</label>
   <select id="model">
     <option value="openrouter/free">Free router (recommended)</option>
@@ -668,6 +747,14 @@ async function webSearch(q){
   }catch(e){ return ""; }
 }
 async function ask(text){
+  /* kaps-v11.7: the command router rides FIRST — Master's plain
+     orders about the app itself (its rooms, his ideas and lists,
+     his own settings picks, and words to pass up to King Akbar)
+     are carried out by the page itself, deterministically, the
+     moment they arrive, typed or spoken. Anything the router does
+     not know falls through to the engine untouched, exactly as
+     before. */
+  if(await routeCommand(text)) return;
   /* kaps-v11.5: this turn belongs to the call generation that asked
      it. If the call ends (or a new call starts) while the engine is
      still thinking, the reveal below stops and the answer is never
@@ -772,11 +859,30 @@ async function ask(text){
    watching; a target that names only a skit cues that skit's
    first listed piece. */
 function cueKingAction(a){
-  if(!a || a.type !== "video") return;
+  if(!a) return false;
+  /* kaps-v11.7: navigation orders ride the same executor — a
+     "room" order (from the command router today, from a bridge
+     ACTION line the day the bridge learns the word) opens the
+     named room of his own app. Stage orders (hat, outfit,
+     background, beard) land on any stage variant the page holds
+     ([data-stage-variant]); the page holds none yet, so those
+     orders answer false and the caller says so plainly — a change
+     is never claimed that did not happen. */
+  if(a.type === "room"){
+    if(a.target && document.querySelector('nav#rooms button[data-room="' + a.target + '"]')){ goRoom(a.target); return true; }
+    return false;
+  }
+  if(a.type === "hat" || a.type === "outfit" || a.type === "background" || a.type === "beard"){
+    const el = document.querySelector('[data-stage-variant="' + a.type + '"][data-variant-name="' + String(a.target || "").toLowerCase() + '"]');
+    if(!el) return false;
+    el.click();
+    return true;
+  }
+  if(a.type !== "video") return false;
   goRoom("videos");
   const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const want = norm(a.target);
-  if(!want) return;
+  if(!want) return false;
   const words = want.split(" ").filter(w => w !== "the");
   const cards = document.querySelectorAll("#room-videos .vidcard");
   let hit = null;
@@ -786,10 +892,11 @@ function cueKingAction(a){
     if(name.indexOf(want) >= 0) hit = c;
     else if(words.length && words.every(w => name.split(" ").indexOf(w) >= 0)) hit = c;
   });
-  if(!hit) return;
+  if(!hit) return false;
   hit.scrollIntoView({behavior:"smooth", block:"center"});
   hit.classList.add("cued");
   setTimeout(() => hit.classList.remove("cued"), 4000);
+  return true;
 }
 document.getElementById("bar").addEventListener("submit", e => {
   e.preventDefault();
@@ -1416,6 +1523,725 @@ document.getElementById("spaceAdd").addEventListener("click", () => {
   inp.value = ""; renderSpaces();
 });
 
+/* ---------- kaps-v11.9 VOICE STUDIO ----------
+   Master's order (Dec 30, late): "You supposed to put the
+   recorder in the voice so I can record my voice so that it
+   can be downloaded for him to use my voice as a sample and
+   use my voice for that app. And also he can have other
+   African Nigerian accents to where I can adjust it and tune
+   my accent with my real voice. On the app. You got to put
+   that up there too."
+   Three parts, all in the Voice Studio room:
+   (1) THE RECORDER — Master's own voice, captured by the
+   mic in this app: play it back, download it as a real
+   file (the extension follows the actual recorded type),
+   and keep named samples on this device in IndexedDB.
+   (2) THE ACCENT ROSTER — the speech voices THIS device
+   holds, filtered to African locales, Nigerian first, each
+   previewed in a fixed King Akbar line; an empty roster is
+   stated in plain words, never faked.
+   (3) THE TUNE — pitch and rate sliders that save into the
+   SAME vpitch / vrate keys speak() reads on every line, so
+   the tuned voice is the King's voice everywhere in the
+   app. Master's saved voice pick (voicename + voicepick)
+   is untouched by the tune and stays law above it. */
+const VS_LINE = "Peace and blessing. I am King Akbar \u2014 get, get, get knowledge knowledge.";
+
+/* VS-ROSTER-BEGIN — pure: a device voice list in, the African
+   roster out, in Master's order: en-NG, en-GH, en-ZA, en-KE,
+   the other English African locales, then any English voice
+   whose NAME carries Africa. The verification script drives
+   this exact code against a mocked list. */
+function vsAfricanRoster(vs){
+  const FIRST = { NG: 0, GH: 1, ZA: 2, KE: 3 };
+  const OTHER_AFR = /^(TZ|UG|ZW|BW|NA|MU|ET|SN|ZM|AO|MZ|CI|CM|RW|ML|NG|GH|ZA|KE)$/;
+  const NAME_AFR = /(nigeria|ghana|south africa|kenya|tanzania|uganda|zimbabwe|africa)/i;
+  const rank = v => {
+    const m = String(v.lang || "").replace(/_/g, "-").match(/-([A-Za-z]{2})$/);
+    const cc = m ? m[1].toUpperCase() : "";
+    if(Object.prototype.hasOwnProperty.call(FIRST, cc)) return FIRST[cc];
+    if(OTHER_AFR.test(cc)) return 4;
+    if(NAME_AFR.test(v.name || "")) return 5;
+    return -1;
+  };
+  const quality = v => /enhanced|premium/i.test(v.name || "") ? 0 : /compact/i.test(v.name || "") ? 2 : 1;
+  return (vs || []).filter(v => v && v.lang && /^en/i.test(v.lang) && rank(v) >= 0)
+    .sort((a, b) => rank(a) - rank(b) || quality(a) - quality(b) || String(a.name).localeCompare(String(b.name)));
+}
+/* VS-ROSTER-END */
+
+function vsExt(mime){
+  if(/mp4/i.test(mime)) return "m4a";
+  if(/ogg/i.test(mime)) return "ogg";
+  if(/wav/i.test(mime)) return "wav";
+  return "webm";
+}
+function vsFileName(name, mime){
+  const base = String(name || "Master's voice").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") || "Masters-voice";
+  return base + "." + vsExt(mime);
+}
+function vsSize(n){
+  if(n < 1024) return n + " B";
+  if(n < 1048576) return (n / 1024).toFixed(1) + " KB";
+  return (n / 1048576).toFixed(2) + " MB";
+}
+function vsWhen(ts){
+  try{ return new Date(ts).toLocaleString(); }catch(e){ return ""; }
+}
+/* A studio preview: speaks one line in a chosen voice at a
+   chosen tune, through the same speechSynthesis door the
+   King uses — but a preview never reopens the ears and never
+   touches the call generation. Mute stays law here too. */
+function vsPreview(text, voice, pitch, rate){
+  if(!("speechSynthesis" in window)) return;
+  if(read("vmuted") === "1"){
+    const st = document.getElementById("vsTuneStatus");
+    if(st) st.textContent = "The King's voice is muted, Master \u2014 unmute him to hear previews.";
+    return;
+  }
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = voice || kingVoice();
+    if(v) u.voice = v;
+    u.pitch = pitch; u.rate = rate;
+    u.volume = parseFloat(read("vvol") || "1");
+    u.onstart = () => setStageSpeaking(true);
+    u.onend = () => setStageSpeaking(false);
+    u.onerror = () => setStageSpeaking(false);
+    speechSynthesis.speak(u);
+  }catch(e){ setStageSpeaking(false); /* voice is a door, never a wall */ }
+}
+
+/* ----- The recorder ----- */
+let vsMediaRec = null, vsChunks = [], vsStream = null, vsTake = null, vsTakeUrl = "", vsRecTimer = null, vsRecStart = 0;
+function vsPickMime(){
+  if(!("MediaRecorder" in window)) return null;
+  const tries = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus", "audio/ogg"];
+  for(const t of tries){ try{ if(MediaRecorder.isTypeSupported(t)) return t; }catch(e){} }
+  return "";
+}
+function vsRecClock(){
+  const el = document.getElementById("vsRecTime");
+  if(!el) return;
+  const s = Math.max(0, Math.floor((Date.now() - vsRecStart) / 1000));
+  el.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+}
+async function vsStartRec(){
+  const status = document.getElementById("vsRecStatus");
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !("MediaRecorder" in window)){
+    status.textContent = "This device gives the app no recorder, Master \u2014 the mic door is not here.";
+    return;
+  }
+  try{
+    vsStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  }catch(e){
+    status.textContent = "The microphone is blocked for this page, Master. Allow the mic for this site in your browser settings, then tap Record again.";
+    return;
+  }
+  const mime = vsPickMime();
+  try{
+    vsMediaRec = mime ? new MediaRecorder(vsStream, { mimeType: mime }) : new MediaRecorder(vsStream);
+  }catch(e){
+    vsStream.getTracks().forEach(t => t.stop()); vsStream = null;
+    status.textContent = "The recorder would not start on this device, Master.";
+    return;
+  }
+  vsChunks = [];
+  vsMediaRec.ondataavailable = e => { if(e.data && e.data.size) vsChunks.push(e.data); };
+  vsMediaRec.onstop = vsFinishTake;
+  vsMediaRec.start();
+  vsRecStart = Date.now();
+  vsRecClock();
+  vsRecTimer = setInterval(vsRecClock, 500);
+  document.getElementById("vsRecBtn").disabled = true;
+  document.getElementById("vsRecBtn").classList.add("recording");
+  document.getElementById("vsStopBtn").disabled = false;
+  status.textContent = "Recording, Master \u2014 speak, and tap Stop when you are done.";
+}
+function vsStopRec(){
+  if(vsMediaRec && vsMediaRec.state !== "inactive") vsMediaRec.stop();
+}
+function vsFinishTake(){
+  if(vsRecTimer){ clearInterval(vsRecTimer); vsRecTimer = null; }
+  if(vsStream){ vsStream.getTracks().forEach(t => t.stop()); vsStream = null; }
+  document.getElementById("vsRecBtn").disabled = false;
+  document.getElementById("vsRecBtn").classList.remove("recording");
+  document.getElementById("vsStopBtn").disabled = true;
+  const mime = (vsMediaRec && vsMediaRec.mimeType) || (vsChunks[0] && vsChunks[0].type) || "audio/webm";
+  const blob = new Blob(vsChunks, { type: mime });
+  const secs = Math.max(1, Math.round((Date.now() - vsRecStart) / 1000));
+  vsTake = { blob: blob, mime: mime, secs: secs };
+  if(vsTakeUrl) URL.revokeObjectURL(vsTakeUrl);
+  vsTakeUrl = URL.createObjectURL(blob);
+  const audio = document.getElementById("vsTakeAudio");
+  audio.src = vsTakeUrl; audio.style.display = "";
+  const nameInp = document.getElementById("vsTakeName");
+  if(!nameInp.value.trim()) nameInp.value = "Master's voice \u2014 " + new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  document.getElementById("vsSaveTake").disabled = false;
+  const dl = document.getElementById("vsDownloadTake");
+  dl.href = vsTakeUrl;
+  dl.setAttribute("download", vsFileName(nameInp.value, mime));
+  dl.style.display = "";
+  document.getElementById("vsRecStatus").textContent = "Your take stands ready, Master \u2014 " + secs + " seconds, " + vsSize(blob.size) + ". Play it, name it, keep it, or download it.";
+}
+document.getElementById("vsRecBtn").addEventListener("click", vsStartRec);
+document.getElementById("vsStopBtn").addEventListener("click", vsStopRec);
+document.getElementById("vsTakeName").addEventListener("input", () => {
+  if(!vsTake) return;
+  document.getElementById("vsDownloadTake").setAttribute("download", vsFileName(document.getElementById("vsTakeName").value, vsTake.mime));
+});
+document.getElementById("vsSaveTake").addEventListener("click", async () => {
+  if(!vsTake) return;
+  const name = document.getElementById("vsTakeName").value.trim() || "Master's voice";
+  const status = document.getElementById("vsRecStatus");
+  try{
+    await vsSamplePut({ id: Date.now(), name: name, mime: vsTake.mime, size: vsTake.blob.size, secs: vsTake.secs, blob: vsTake.blob });
+    status.textContent = "Kept on this device, Master \u2014 \u201C" + name + "\u201D stands in your saved samples below.";
+    vsRenderSamples();
+  }catch(e){
+    status.textContent = "The take would not keep on this device, Master \u2014 download it so it is not lost.";
+  }
+});
+
+/* ----- Saved samples: IndexedDB, this device only -----
+   Choice, stated plain: samples are BLOBS (sound), and
+   localStorage holds only words \u2014 a minute of voice would
+   blow its ~5 MB cap in a few takes. IndexedDB is the
+   browser's own store for files like these; the phone gives
+   it room as part of the device's free space. The honest
+   limit: the store lives and dies with this app on this
+   device, and a phone under storage pressure can clear it \u2014
+   the download button is the copy that outlives the phone. */
+function vsDb(){
+  return new Promise((res, rej) => {
+    const rq = indexedDB.open("kaps-voice-studio", 1);
+    rq.onupgradeneeded = () => { rq.result.createObjectStore("samples", { keyPath: "id" }); };
+    rq.onsuccess = () => res(rq.result);
+    rq.onerror = () => rej(rq.error);
+  });
+}
+async function vsSamplePut(rec){
+  const db = await vsDb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction("samples", "readwrite");
+    tx.objectStore("samples").put(rec);
+    tx.oncomplete = () => res(true);
+    tx.onerror = () => rej(tx.error);
+  });
+}
+async function vsSamplesAll(){
+  const db = await vsDb();
+  return new Promise((res, rej) => {
+    const rq = db.transaction("samples", "readonly").objectStore("samples").getAll();
+    rq.onsuccess = () => res((rq.result || []).sort((a, b) => b.id - a.id));
+    rq.onerror = () => rej(rq.error);
+  });
+}
+async function vsSampleDel(id){
+  const db = await vsDb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction("samples", "readwrite");
+    tx.objectStore("samples").delete(id);
+    tx.oncomplete = () => res(true);
+    tx.onerror = () => rej(tx.error);
+  });
+}
+let vsSampleUrls = [];
+async function vsRenderSamples(){
+  const box = document.getElementById("vsSampleList");
+  if(!box) return;
+  vsSampleUrls.forEach(u => URL.revokeObjectURL(u));
+  vsSampleUrls = [];
+  let rows = [];
+  try{ rows = await vsSamplesAll(); }catch(e){ rows = []; }
+  box.innerHTML = "";
+  if(!rows.length){
+    box.innerHTML = '<p class="hint">No samples kept yet, Master. Record a take above and keep it here.</p>';
+    return;
+  }
+  for(const s of rows){
+    const url = URL.createObjectURL(s.blob);
+    vsSampleUrls.push(url);
+    const row = document.createElement("div");
+    row.className = "vsrow";
+    const grow = document.createElement("div");
+    grow.className = "grow";
+    grow.innerHTML = '<div class="vname">' + esc(s.name) + '</div><div class="vmeta">' + vsWhen(s.id) + " \u00B7 " + (s.secs || 0) + "s \u00B7 " + vsSize(s.size || (s.blob && s.blob.size) || 0) + "</div>";
+    const dl = document.createElement("a");
+    dl.href = url; dl.setAttribute("download", vsFileName(s.name, s.mime || "audio/webm"));
+    dl.textContent = "Download";
+    dl.style.cssText = "background:var(--panel);color:var(--gold2);border:1px solid var(--gold);border-radius:8px;padding:7px 11px;font-size:13px;text-decoration:none;";
+    const del = document.createElement("button");
+    del.type = "button"; del.textContent = "Delete";
+    del.addEventListener("click", async () => { try{ await vsSampleDel(s.id); }catch(e){} vsRenderSamples(); });
+    const audio = document.createElement("audio");
+    audio.controls = true; audio.src = url; audio.preload = "metadata";
+    row.appendChild(grow); row.appendChild(dl); row.appendChild(del); row.appendChild(audio);
+    box.appendChild(row);
+  }
+}
+
+/* ----- The accent roster ----- */
+let vsRosterList = [];
+function renderVsRoster(){
+  const box = document.getElementById("vsRoster");
+  if(!box) return;
+  const status = document.getElementById("vsRosterStatus");
+  if(!("speechSynthesis" in window)){
+    box.innerHTML = '<p class="hint">This device carries no spoken voices at all, Master \u2014 the roster stands empty until it does.</p>';
+    return;
+  }
+  const vs = speechSynthesis.getVoices();
+  if(!vs.length){
+    box.innerHTML = '<p class="hint">Your phone\u2019s voices are waking up\u2026</p>';
+    return;
+  }
+  vsRosterList = vsAfricanRoster(vs);
+  if(!vsRosterList.length){
+    box.innerHTML = '<p class="hint">This device holds no African voices, Master \u2014 not one Nigerian, Ghanaian, South African or Kenyan voice is on it. Nothing is dressed up here: the King keeps the best voice this device does hold, and this roster fills the moment an African voice is added to the device.</p>';
+    if(status) status.textContent = "";
+    return;
+  }
+  box.innerHTML = "";
+  vsRosterList.forEach((v, i) => {
+    const row = document.createElement("div");
+    row.className = "vsrow";
+    const grow = document.createElement("div");
+    grow.className = "grow";
+    grow.innerHTML = '<div class="vname">' + esc(v.name) + '</div><div class="vmeta">' + esc(v.lang) + (read("voicename") === v.name && read("voicepick") === "master" ? " \u00B7 the King\u2019s voice now, by your pick" : "") + "</div>";
+    const hear = document.createElement("button");
+    hear.type = "button"; hear.textContent = "Hear It";
+    hear.addEventListener("click", () => vsPreview(VS_LINE, vsRosterList[i], parseFloat(document.getElementById("vsPitch").value), parseFloat(document.getElementById("vsRate").value)));
+    const use = document.createElement("button");
+    use.type = "button"; use.textContent = "Make It His Voice";
+    use.addEventListener("click", () => {
+      /* The same saved-pick law as Settings: Master's pick is
+         marked voicepick=master and the auto-lock steps aside. */
+      store("voicename", vsRosterList[i].name);
+      store("voicepick", "master");
+      lockedVoice = null;
+      fillVoicePick();
+      renderVsRoster();
+      if(status) status.textContent = "Set, Master \u2014 the King speaks with " + vsRosterList[i].name + " now, by your pick.";
+      vsPreview(VS_LINE, vsRosterList[i], parseFloat(read("vpitch") || "0.95"), parseFloat(read("vrate") || "0.92"));
+    });
+    row.appendChild(grow); row.appendChild(hear); row.appendChild(use);
+    box.appendChild(row);
+  });
+  if(status) status.textContent = vsRosterList.length + (vsRosterList.length === 1 ? " African voice" : " African voices") + " on this device, Master \u2014 Nigerian first.";
+}
+if("speechSynthesis" in window && speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", renderVsRoster);
+
+/* ----- The tune ----- */
+function vsTuneLabels(){
+  document.getElementById("vsPitchVal").textContent = "\u2014 " + parseFloat(document.getElementById("vsPitch").value).toFixed(2);
+  document.getElementById("vsRateVal").textContent = "\u2014 " + parseFloat(document.getElementById("vsRate").value).toFixed(2);
+}
+function vsTuneLoad(){
+  document.getElementById("vsPitch").value = read("vpitch") || "0.95";
+  document.getElementById("vsRate").value = read("vrate") || "0.92";
+  vsTuneLabels();
+}
+document.getElementById("vsPitch").addEventListener("input", vsTuneLabels);
+document.getElementById("vsRate").addEventListener("input", vsTuneLabels);
+document.getElementById("vsPitch").addEventListener("change", () => vsPreview(VS_LINE, null, parseFloat(document.getElementById("vsPitch").value), parseFloat(document.getElementById("vsRate").value)));
+document.getElementById("vsRate").addEventListener("change", () => vsPreview(VS_LINE, null, parseFloat(document.getElementById("vsPitch").value), parseFloat(document.getElementById("vsRate").value)));
+document.getElementById("vsTunePreview").addEventListener("click", () => vsPreview(VS_LINE, null, parseFloat(document.getElementById("vsPitch").value), parseFloat(document.getElementById("vsRate").value)));
+function vsTuneApply(pitch, rate, word){
+  /* The save writes the SAME keys Settings writes and
+     speak() reads \u2014 vpitch and vrate \u2014 and mirrors the
+     Settings sliders so both rooms agree. From the next line
+     the King speaks, his voice carries this tune. */
+  store("vpitch", String(pitch));
+  store("vrate", String(rate));
+  const sp = document.getElementById("setPitch"); if(sp) sp.value = pitch;
+  const sr = document.getElementById("setRate"); if(sr) sr.value = rate;
+  document.getElementById("vsPitch").value = pitch;
+  document.getElementById("vsRate").value = rate;
+  vsTuneLabels();
+  document.getElementById("vsTuneStatus").textContent = word;
+}
+document.getElementById("vsTuneSave").addEventListener("click", () => {
+  const p = parseFloat(document.getElementById("vsPitch").value), r = parseFloat(document.getElementById("vsRate").value);
+  vsTuneApply(p, r, "Saved, Master \u2014 depth " + p.toFixed(2) + ", speed " + r.toFixed(2) + ". The King speaks with this tune everywhere in the app from his next line.");
+  speak("Peace and blessing, Master. This is my voice, tuned by your hand.");
+});
+document.getElementById("vsTuneReset").addEventListener("click", () => {
+  vsTuneApply(0.95, 0.92, "The standing tune stands again, Master \u2014 depth 0.95, speed 0.92.");
+  speak("Peace and blessing, Master. The standing tune, as it was.");
+});
+document.querySelector('nav#rooms button[data-room="voice"]').addEventListener("click", () => { renderVsRoster(); vsRenderSamples(); vsTuneLoad(); });
+renderVsRoster();
+vsRenderSamples();
+vsTuneLoad();
+
+/* ---------- kaps-v11.7 COMMAND ROUTER + KING LINK BOARD ----------
+   Master's order (Dec 30, late): "He should at least be able to
+   handle his own button inside his own app... I should be able to
+   tell him what to do." And: "He should be able to go into the
+   settings as well and add things and take away things, as I ask
+   him to do. Freely without no hesitation." And the relay: "I
+   should be able to talk with him to you. He should pass on to
+   you. You should pass it back."
+   So the page itself carries Master's plain orders about the app —
+   rooms, search, ideas, goals, spaces, his own settings picks, and
+   words to pass up to King Akbar — deterministically, the moment
+   they are spoken or typed, without waiting on the engine to emit
+   a protocol line (the v13 proofs showed that trigger failing).
+   Inside his own app a command from Master executes at once: no
+   confirmation step, no hesitation. Anything the router does not
+   know falls through to ask() and the engine, untouched. */
+
+/* ROUTER-CORE-BEGIN — parseCommand is pure: words in, an order
+   out; no page, no store, no engine. The simulation
+   (command-router-simulation.mjs) drives this exact code. */
+const ROUTER_ROOMS = {
+  videos: "videos", video: "videos",
+  spaces: "spaces", space: "spaces",
+  library: "library",
+  ideas: "ideas", idea: "ideas",
+  feed: "feed",
+  network: "network",
+  goals: "goals", goal: "goals",
+  search: "search",
+  voice: "voice", "voice studio": "voice", studio: "voice", recorder: "voice",
+  chat: "chat", home: "chat", stage: "chat", "the stage": "chat"
+};
+function relayOrder(rest){
+  const note = String(rest == null ? "" : rest).trim();
+  return note ? { kind: "relay", note: note } : { kind: "relay-ask" };
+}
+function parseCommand(raw){
+  const clean = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim();
+  if(!clean) return null;
+  let m;
+  /* THE RELAY — words for King Akbar himself, carried by the page
+     up the King Link, verbatim. First, before everything: "ask
+     King Akbar to open the videos" is a relay, not a local order. */
+  if(m = clean.match(/^ask him to ask king akbar[:,]?\s*(.*)$/i)) return relayOrder(m[1]);
+  if(m = clean.match(/^ask king akbar[:,]?\s*(.*)$/i)) return relayOrder(m[1]);
+  if(m = clean.match(/^tell king akbar[:,]?\s*(.*)$/i)) return relayOrder(m[1]);
+  if(m = clean.match(/^ask your operator[:,]?\s*(.*)$/i)) return relayOrder(m[1]);
+  if(m = clean.match(/^tell your operator[:,]?\s*(.*)$/i)) return relayOrder(m[1]);
+  if(m = clean.match(/^pass (?:this|it|that)(?: one)?(?: on)? to king akbar[:,]?\s*(.*)$/i)) return relayOrder(m[1]);
+  /* IDEAS — create and keep; take away. */
+  if(m = clean.match(/^(?:create|add) an idea[:,]?\s*(.+)$/i)) return { kind: "idea-add", text: m[1].trim() };
+  if(m = clean.match(/^new idea\s*[:,—-]?\s*(.+)$/i)) return { kind: "idea-add", text: m[1].trim() };
+  if(m = clean.match(/^add (.+) to (?:my |the )?ideas$/i)) return { kind: "idea-add", text: m[1].trim() };
+  if(m = clean.match(/^(?:remove|take away|delete) idea (\d+)$/i)) return { kind: "idea-remove", match: { n: +m[1] } };
+  if(m = clean.match(/^(?:remove|take away|delete) the idea(?: about| called)? (.+)$/i)) return { kind: "idea-remove", match: { text: m[1].trim() } };
+  if(m = clean.match(/^remove (.+) from (?:my |the )?ideas$/i)) return { kind: "idea-remove", match: { text: m[1].trim() } };
+  /* GOALS — add; mark done; take away. */
+  if(m = clean.match(/^(?:add|create) a goal[:,]?\s*(.+)$/i)) return { kind: "goal-add", text: m[1].trim() };
+  if(m = clean.match(/^new goal\s*[:,]?\s*(.+)$/i)) return { kind: "goal-add", text: m[1].trim() };
+  if(m = clean.match(/^add (.+) to (?:my |the )?goals$/i)) return { kind: "goal-add", text: m[1].trim() };
+  if(m = clean.match(/^mark goal (\d+) done$/i)) return { kind: "goal-done", match: { n: +m[1] } };
+  if(m = clean.match(/^mark the goal (.+) done$/i)) return { kind: "goal-done", match: { text: m[1].trim() } };
+  if(m = clean.match(/^(?:remove|take away) goal (\d+)$/i)) return { kind: "goal-remove", match: { n: +m[1] } };
+  if(m = clean.match(/^(?:remove|take away) the goal (.+)$/i)) return { kind: "goal-remove", match: { text: m[1].trim() } };
+  /* SPACES — create; take away. */
+  if(m = clean.match(/^(?:create|add) a space[:,]?\s*(.+)$/i)) return { kind: "space-add", text: m[1].trim() };
+  if(m = clean.match(/^new space\s*[:,]?\s*(.+)$/i)) return { kind: "space-add", text: m[1].trim() };
+  if(m = clean.match(/^remove space (\d+)$/i)) return { kind: "space-remove", match: { n: +m[1] } };
+  if(m = clean.match(/^remove the space (.+)$/i)) return { kind: "space-remove", match: { text: m[1].trim() } };
+  /* SETTINGS — his own picks, changed the moment Master says so. */
+  if(m = clean.match(/^change (?:your |the )?voice to (.+)$/i)) return { kind: "voice-set", name: m[1].trim().replace(/[.?!]+$/, "") };
+  if(m = clean.match(/^(?:turn|switch) (?:your |the )?voice (off|on)$/i)) return { kind: "voice-onoff", on: m[1].toLowerCase() === "on" };
+  if(m = clean.match(/^voice (off|on)$/i)) return { kind: "voice-onoff", on: m[1].toLowerCase() === "on" };
+  if(m = clean.match(/^change (?:your |the )?model to (.+)$/i)) return { kind: "model-set", name: m[1].trim().replace(/[.?!]+$/, "") };
+  if(m = clean.match(/^change (?:your |the )?(background|outfit|hat|beard) to (.+)$/i)) return { kind: "stage-set", type: m[1].toLowerCase(), name: m[2].trim().replace(/[.?!]+$/, "") };
+  /* RESEARCH — deterministic, page-fired (Master's order, Dec 30
+     late): a bare address, or his research words, fire the
+     bridge's own research lane from the PAGE — FETCH for an
+     address, SEARCH for a topic — with no model in the path, so
+     no model can plead permission. He holds Master's standing
+     permission; the page just goes straight to it. */
+  if(m = clean.match(/https?:\/\/[^\s]+/i)) return { kind: "research-fetch", url: m[0].replace(/[.!?,;]+$/, "") };
+  if(m = clean.match(/^research (?:this |the |that )?(?:website|site|page)[:,]?\s*(.*)$/i)){
+    const rest = (m[1] || "").trim();
+    if(!rest) return { kind: "research-ask" };
+    const u = rest.match(/https?:\/\/[^\s]+/i);
+    return u ? { kind: "research-fetch", url: u[0].replace(/[.!?,;]+$/, "") } : { kind: "research-search", q: rest };
+  }
+  if(/^check (?:this|that|the) (?:website|site|page)\b/i.test(clean)) return { kind: "research-ask" };
+  if(m = clean.match(/^research (.+)$/i)) return { kind: "research-search", q: m[1].trim() };
+  if(m = clean.match(/^look up (.+)$/i)) return { kind: "research-search", q: m[1].trim() };
+  if(m = clean.match(/^look into (.+)$/i)){
+    const t = m[1].trim();
+    if(!/^(the |our )?(videos?|library|ideas?|feed|network|goals?|spaces?|settings|stage|home)\b/i.test(t)) return { kind: "research-search", q: t };
+  }
+  if(m = clean.match(/^search the web for (.+)$/i)) return { kind: "research-search", q: m[1].trim() };
+  /* SEARCH — the Search room, with his words as the query. */
+  if(/^search$/i.test(clean)) return { kind: "nav", room: "search" };
+  if(m = clean.match(/^search for (.+)$/i)) return { kind: "search", q: m[1].trim() };
+  m = clean.match(/^search (.+)$/i);
+  if(m && !/^your\b/i.test(m[1])) return { kind: "search", q: m[1].trim() };
+  /* GOALS in his own phrasing. */
+  if(/^(?:check|what are) (?:our |the )?goals[.?!]?$/i.test(clean)) return { kind: "nav", room: "goals" };
+  /* NAVIGATION — go to / open / show me + a room of his own app. */
+  if(m = clean.match(/^(?:go to|go into|go|open|show me|take me to|bring up|look at|look into|tap on|check)(?: the| our)? ([a-z ]+?)[.?!]?$/i)){
+    const word = m[1].trim().toLowerCase();
+    if(word === "settings" || word === "the settings") return { kind: "settings-open" };
+    const room = ROUTER_ROOMS[word];
+    if(room) return { kind: "nav", room: room };
+  }
+  return null;
+}
+/* ROUTER-CORE-END */
+
+const ROUTER_BRIDGE = "https://king-akbar-bridge.almightyseven120.workers.dev";
+let routerSaid = "";
+function routerSay(msg){
+  routerSaid = msg;
+  addMsg("King Akbar", msg, "king");
+  speak(msg);
+}
+function resolveMatch(arr, match, getText){
+  if(!arr.length) return -1;
+  if(match.n) return (match.n >= 1 && match.n <= arr.length) ? match.n - 1 : -1;
+  const want = String(match.text || "").toLowerCase();
+  for(let i = 0; i < arr.length; i++) if(getText(arr[i]).toLowerCase().indexOf(want) >= 0) return i;
+  return -1;
+}
+/* The door up the King Link: the bridge answers a kaps_link_note
+   POST itself (bridge v14) — no engine, no model between Master's
+   words and the mailbox. A note the road cannot carry is kept on
+   this device and retried; the words are never dropped quietly. */
+async function sendLinkRaw(note){
+  try{
+    const r = await fetch(ROUTER_BRIDGE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kaps_link_note: note }) });
+    if(!r.ok) return false;
+    const j = await r.json().catch(() => null);
+    return !!(j && j.king_link === "sent");
+  }catch(e){ return false; }
+}
+async function sendLinkNote(note){
+  if(await sendLinkRaw(note)) return true;
+  const q = jread("linkqueue", []);
+  q.push({ text: note, at: new Date().toISOString() });
+  jstore("linkqueue", q);
+  return false;
+}
+async function flushLinkQueue(){
+  const q = jread("linkqueue", []);
+  if(!q.length) return;
+  const left = [];
+  for(const item of q){ if(!(await sendLinkRaw(item.text))) left.push(item); }
+  jstore("linkqueue", left);
+}
+/* THE BOARD — King Akbar feeds these rooms through the King Link
+   mailbox (king-link.json, kind "board" items; the shape is specced
+   in app-self-navigation-report-2026-12-30.md). The page reads the
+   same file the bridge reads — it rides in this app's own repo —
+   and renders what has come down. A room with nothing down yet
+   says so plainly; nothing is ever dressed up as his word. */
+const BOARD_SECTIONS = [
+  ["boardGoals", "goals"], ["boardFeed", "feed"], ["boardIdeas", "ideas"],
+  ["boardNetwork", "network"], ["boardSpaces", "spaces"], ["boardLibrary", "library"]
+];
+let boardFetchedAt = 0, boardBusy = false;
+async function renderBoard(force){
+  const now = Date.now();
+  if(boardBusy || (!force && now - boardFetchedAt < 30000)) return;
+  boardBusy = true;
+  try{
+    const r = await fetch("king-link.json", { cache: "no-store" });
+    const merged = {};
+    if(r.ok){
+      const book = await r.json().catch(() => null);
+      const items = book && Array.isArray(book.items) ? book.items : [];
+      const live = items.filter(it => it && it.kind === "board" && it.ack !== true && (!it.expires || Date.parse(it.expires) > now) && it.board && typeof it.board === "object")
+        .sort((a, b) => String(a.at || "").localeCompare(String(b.at || "")));
+      for(const it of live) for(const k of Object.keys(it.board)) if(Array.isArray(it.board[k])) merged[k] = it.board[k];
+    }
+    boardFetchedAt = now;
+    for(const pair of BOARD_SECTIONS){
+      const el = document.getElementById(pair[0]);
+      if(!el) continue;
+      const rows = merged[pair[1]];
+      if(rows && rows.length){
+        el.innerHTML = rows.map(row => {
+          const t = esc(String(row.t || row.title || ""));
+          const d = esc(String(row.d || row.text || ""));
+          const url = typeof row.url === "string" && /^https?:\/\//i.test(row.url) ? esc(row.url).replace(/"/g, "&quot;") : "";
+          return '<div class="card"><h3>' + (url ? '<a target="_blank" href="' + url + '">' + t + "</a>" : t) + "</h3>" + (d ? "<p>" + d + "</p>" : "") + '<p class="hint">From King Akbar — through the Link.</p></div>';
+        }).join("");
+      } else {
+        el.innerHTML = '<div class="card"><p>Waiting on King Akbar\u2019s word through the Link \u2014 nothing has come down for this room yet.</p></div>';
+      }
+    }
+  }catch(e){ /* the Link file is not on this road yet — the rooms stand as they are */ }
+  finally{ boardBusy = false; }
+}
+document.querySelectorAll("nav#rooms button").forEach(b => b.addEventListener("click", () => renderBoard()));
+
+/* Deterministic research (v14.1): the page fires the bridge's
+   research door itself — FETCH for an address, SEARCH for a
+   topic — shows what came back in the Search room, then hands it
+   to the engine on a page-built turn so he answers Master from
+   it, in character. No permission words anywhere in the path: he
+   holds Master's standing permission, and the lane fires whether
+   or not the small engine would have chosen to. A road that
+   brings nothing back is said so plainly — nothing invented. */
+async function runBridgeResearch(cmd, original){
+  goRoom("search");
+  const inp = document.getElementById("searchInput");
+  if(inp) inp.value = cmd.url || cmd.q || "";
+  routerSay(cmd.url
+    ? "Going straight to that page, Master \u2014 reading it now."
+    : "Researching " + cmd.q + ", Master \u2014 going straight to it.");
+  let material = null, mode = null;
+  try{
+    const r = await fetch(ROUTER_BRIDGE, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kaps_research: cmd.url ? { mode: "fetch", url: cmd.url } : { mode: "search", q: cmd.q } }) });
+    const j = await r.json().catch(() => null);
+    if(j && j.research){ material = j.research; mode = j.mode; }
+  }catch(e){ /* a dead road is answered plainly below */ }
+  const out = document.getElementById("searchResults");
+  if(!material){
+    if(out) out.innerHTML = '<div class="card"><p>Nothing came back from that road yet, Master.</p></div>';
+    routerSay("Master, I reached for that and nothing came back yet \u2014 I will not speak on what is not there.");
+    return;
+  }
+  if(out) out.innerHTML = '<div class="card"><h3>' + (mode === "fetch" ? "The page, read by the bridge" : "Research from the live web") + '</h3><p>' + esc(material.slice(0, 1600)) + "</p></div>";
+  try{
+    const token = read("token");
+    const r = await fetch(ROUTER_BRIDGE, { method: "POST",
+      headers: token ? { "Content-Type": "application/json", "Authorization": "Bearer " + token } : { "Content-Type": "application/json" },
+      body: JSON.stringify({ model: read("model") || "openrouter/free", stream: false, messages: [
+        { role: "system", content: "You are King Akbar and Prince Seven, Master's own AI. HOUSE:BRIDGE" },
+        { role: "user", content: original + "\n\nRESEARCH FROM THE LIVE WEB \u2014 the bridge fetched this just now:\n" + material + "\n\nAnswer Master from this research, in your own voice, short and plain. Use only the facts in it." }
+      ] }) });
+    const j = await r.json().catch(() => null);
+    const reply = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+    if(reply){
+      addMsg("King Akbar", reply, "king");
+      speak(reply);
+      history.push({ role: "user", content: original }, { role: "assistant", content: reply });
+      routerSaid = reply;
+      cmd.histDone = true;
+    } else {
+      routerSay("The research stands in the Search room, Master \u2014 read it there with me.");
+    }
+  }catch(e){
+    routerSay("The research stands in the Search room, Master \u2014 read it there with me.");
+  }
+}
+
+/* The executor: an order from Master, carried out at once. */
+async function routeCommand(text){
+  const cmd = parseCommand(text);
+  if(!cmd) return false;
+  routerSaid = "";
+  if(cmd.kind === "relay"){
+    const sent = await sendLinkNote(cmd.note);
+    routerSay(sent
+      ? "Passed up to King Akbar, Master \u2014 your words went up the Link word for word. His answer comes back down the same road."
+      : "Your words are kept right here, Master \u2014 the road up to King Akbar is not open this moment. They ride the moment it opens; nothing is lost.");
+  } else if(cmd.kind === "relay-ask"){
+    routerSay("Tell me the words, Master, and I will pass them up to King Akbar word for word.");
+  } else if(cmd.kind === "settings-open"){
+    const d = document.getElementById("settings");
+    if(d && !d.open) document.getElementById("openSettings").click();
+    routerSay("Settings are open, Master \u2014 everything this app holds is yours to change.");
+  } else if(cmd.kind === "nav"){
+    cueKingAction({ type: "room", target: cmd.room });
+    if(cmd.room === "goals"){
+      const gs = jread("goals", null) || SEED_GOALS.map(g => ({ t: g[0], d: g[1] }));
+      const titles = gs.slice(0, 3).map(g => g.t).join("; ");
+      routerSay("Your goals, Master \u2014 " + gs.length + " standing: " + titles + (gs.length > 3 ? "; and " + (gs.length - 3) + " more in the room." : "."));
+    } else if(cmd.room === "chat"){
+      routerSay("The stage is yours, Master.");
+    } else if(cmd.room === "search"){
+      routerSay("The Search room is open, Master \u2014 say what to search for and I will run it.");
+    } else if(cmd.room === "voice"){
+      routerSay("The Voice Studio is open, Master \u2014 record your voice there, hear the African voices this device holds, and tune mine by your own ear.");
+    } else {
+      routerSay("The " + cmd.room.charAt(0).toUpperCase() + cmd.room.slice(1) + " room is open, Master.");
+    }
+  } else if(cmd.kind === "research-fetch" || cmd.kind === "research-search"){
+    await runBridgeResearch(cmd, text);
+  } else if(cmd.kind === "research-ask"){
+    routerSay("Give me the address, Master, and I go straight to it \u2014 I hold your standing permission to research any website.");
+  } else if(cmd.kind === "search"){
+    goRoom("search");
+    const inp = document.getElementById("searchInput");
+    if(inp) inp.value = cmd.q;
+    document.getElementById("searchGo").click();
+    routerSay("Searching for " + cmd.q + ", Master \u2014 what I find stands in the Search room.");
+  } else if(cmd.kind === "idea-add"){
+    const arr = jread("ideas", []);
+    arr.unshift(cmd.text);
+    jstore("ideas", arr);
+    renderIdeas();
+    goRoom("ideas");
+    const sent = await sendLinkNote("Idea: " + cmd.text);
+    routerSay("Kept, Master. Your idea stands in the Ideas room" + (sent
+      ? ", and I passed it up to King Akbar through the Link so he can file it for real."
+      : " \u2014 and it rides up to King Akbar the moment the road up opens; it is kept here meanwhile."));
+  } else if(cmd.kind === "idea-remove"){
+    const arr = jread("ideas", []);
+    const at = resolveMatch(arr, cmd.match, x => String(x));
+    if(at < 0){ routerSay("Master, I do not find that idea in the room \u2014 nothing was taken away."); }
+    else { const gone = arr.splice(at, 1)[0]; jstore("ideas", arr); renderIdeas(); goRoom("ideas"); routerSay("Taken away, Master \u2014 \u201C" + gone + "\u201D is out of the Ideas room."); }
+  } else if(cmd.kind === "goal-add"){
+    const gs = jread("goals", []);
+    gs.unshift({ t: cmd.text, d: "" });
+    jstore("goals", gs);
+    renderGoals();
+    goRoom("goals");
+    routerSay("Added, Master. The goal stands in the Goals room: " + cmd.text + ".");
+  } else if(cmd.kind === "goal-remove" || cmd.kind === "goal-done"){
+    const gs = jread("goals", []);
+    const at = resolveMatch(gs, cmd.match, g => String(g.t || ""));
+    if(at < 0){ routerSay("Master, I do not find that goal in the room \u2014 nothing was changed."); }
+    else { const gone = gs.splice(at, 1)[0]; jstore("goals", gs); renderGoals(); goRoom("goals"); routerSay((cmd.kind === "goal-done" ? "Marked done and cleared, Master \u2014 " : "Taken away, Master \u2014 ") + "\u201C" + gone.t + "\u201D."); }
+  } else if(cmd.kind === "space-add"){
+    const arr = jread("spaces", []);
+    arr.unshift({ name: cmd.text, note: "" });
+    jstore("spaces", arr);
+    renderSpaces();
+    goRoom("spaces");
+    routerSay("Created, Master. The space stands in the Spaces room: " + cmd.text + ".");
+  } else if(cmd.kind === "space-remove"){
+    const arr = jread("spaces", []);
+    const at = resolveMatch(arr, cmd.match, s => String(s.name || ""));
+    if(at < 0){ routerSay("Master, I do not find that space in the room \u2014 nothing was taken away."); }
+    else { const gone = arr.splice(at, 1)[0]; jstore("spaces", arr); renderSpaces(); goRoom("spaces"); routerSay("Taken away, Master \u2014 \u201C" + gone.name + "\u201D is out of the Spaces room."); }
+  } else if(cmd.kind === "voice-set"){
+    const sel = document.getElementById("setVoicePick");
+    if(sel && !sel.options.length) fillVoicePick();
+    const want = cmd.name.toLowerCase();
+    let hit = null;
+    if(sel) for(const o of sel.options){ if(o.value && (o.value.toLowerCase().indexOf(want) >= 0 || o.textContent.toLowerCase().indexOf(want) >= 0)){ hit = o; break; } }
+    if(hit){ store("voicename", hit.value); store("voicepick", "master"); lockedVoice = null; routerSay("Changed, Master. My voice on this device is now " + hit.value + "."); }
+    else routerSay("Master, this device holds no voice by that name, so my voice stands as it is.");
+  } else if(cmd.kind === "voice-onoff"){
+    const sv = document.getElementById("setVoice");
+    if(sv) sv.value = cmd.on ? "on" : "off";
+    store("voice", cmd.on ? "on" : "off");
+    voiceOn = cmd.on;
+    voiceBtn.textContent = cmd.on ? "Voice: On" : "Voice: Off";
+    if(!cmd.on && "speechSynthesis" in window){ speechSynthesis.cancel(); setStageSpeaking(false); }
+    routerSay(cmd.on ? "My voice is on, Master." : "My voice is off, Master \u2014 I will answer in writing.");
+  } else if(cmd.kind === "model-set"){
+    const sel = document.getElementById("model");
+    const want = cmd.name.toLowerCase();
+    let hit = null;
+    if(sel) for(const o of sel.options){ if(o.value.toLowerCase().indexOf(want) >= 0 || o.textContent.toLowerCase().indexOf(want) >= 0){ hit = o; break; } }
+    if(hit){ sel.value = hit.value; store("model", hit.value); routerSay("Changed, Master. From your next question, the app thinks with " + hit.textContent + "."); }
+    else routerSay("Master, the app holds no engine by that name, so the engine stands as it is.");
+  } else if(cmd.kind === "stage-set"){
+    const done = cueKingAction({ type: cmd.type, target: cmd.name });
+    routerSay(done
+      ? "Changed, Master \u2014 your " + cmd.type + " is now " + cmd.name + "."
+      : "Master, this app does not hold a " + cmd.type + " by that name yet \u2014 that rack is still being built, so I changed nothing.");
+  }
+  if(routerSaid && !cmd.histDone) history.push({ role: "user", content: text }, { role: "assistant", content: routerSaid });
+  return true;
+}
+
 /* ---------- Settings + Install + Service worker ---------- */
 const dlg = document.getElementById("settings");
 /* Show Master exactly which key is saved in THIS copy — first letters and
@@ -1429,12 +2255,34 @@ function keyPrint(){
 }
 /* The field stays read-only until Master touches it, so the phone's own
    password autofill can never drop an old password into it. */
+/* kaps-v11.6 CONNECTORS PANEL: the Settings panel states only what
+   the bridge itself reports. The bridge's status door answers his
+   Gmail address and whether his key is set (a true/false — never
+   the key, never any mail). Until the v14 bridge is deployed the
+   door does not exist, the fetch fails, and the panel's plain
+   built-in words stand: mail lane built, awaiting his app
+   password. The page never fakes a live mail check. */
+async function connectorStatus(){
+  const el = document.getElementById("gmailStatus");
+  if(!el) return;
+  try{
+    const res = await fetch("https://king-akbar-bridge.almightyseven120.workers.dev/?kaps_status=connectors");
+    if(!res.ok) return;
+    const data = await res.json();
+    if(data && data.gmail && typeof data.gmail.keySet === "boolean"){
+      el.textContent = data.gmail.keySet
+        ? "his own account — the key is in the bridge, so he can open his mail"
+        : "mail lane built, awaiting his app password";
+    }
+  }catch(e){ /* the bridge did not answer — the plain words stand */ }
+}
 const tokenEl = document.getElementById("token");
 tokenEl.addEventListener("pointerdown", () => tokenEl.removeAttribute("readonly"));
 tokenEl.addEventListener("focus", () => tokenEl.removeAttribute("readonly"));
 document.getElementById("openSettings").addEventListener("click", () => {
   document.getElementById("token").value = read("token");
   keyPrint();
+  connectorStatus();
   document.getElementById("bridge").value = "https://king-akbar-bridge.almightyseven120.workers.dev";
   fillVoicePick();
   document.getElementById("model").value = read("model") || "openrouter/free";
@@ -1509,6 +2357,7 @@ if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch
 
 loadCore().then(() => {
   renderGoals(); renderNet(); renderFeed(); renderIdeas(); renderLibrary(); renderSpaces();
+  renderBoard(true); flushLinkQueue();
   addMsg("King Akbar", "Peace and blessing, Master. King Akbar and Prince Seven, standing by — the whole court in one place: chat, search, goals, the network, the feed, ideas, the library, spaces, and the Call button when you want to talk. Ask me anything, and I will research the whole Earth and the universe to answer you right.");
 });
 </script>
