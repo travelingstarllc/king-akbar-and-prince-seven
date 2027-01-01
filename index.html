@@ -1609,6 +1609,7 @@ function endCall(){
   if(callStartTimer){ clearTimeout(callStartTimer); callStartTimer = null; }
   callMode = false; lastWasVoice = false;
   kapsReleaseScreen();
+  store("kaps_in_call", null);
   callBtn.textContent = "📞 Call";
   callBtn.style.background = "#1d7a3a";
   if("speechSynthesis" in window) speechSynthesis.cancel();
@@ -1637,12 +1638,35 @@ function kapsReleaseScreen(){
   if(kapsWake){ try{ kapsWake.release(); }catch(e){} kapsWake = null; }
 }
 document.addEventListener("visibilitychange", () => {
-  if(document.visibilityState === "visible" && callMode) kapsHoldScreen();
+  if(document.visibilityState === "visible" && callMode){
+    kapsHoldScreen();
+    setTimeout(() => { if(callMode) startListening(); }, 350);
+  }
 });
+/* STAY ON — THE RETURN (Master, Jan 1, 2027): a call Master did
+   not end does not end. If the page was put to sleep and comes
+   back — or was reloaded outright — a call that was live stands
+   again: call screen up, screen held, ears open, ready to hear
+   him. Only Master's own end button clears the mark. */
+function kapsRestoreCall(){
+  if(read("kaps_in_call") !== "1") return;
+  if(callMode) return;
+  callMode = true; lastWasVoice = true; callGen++;
+  if(!voiceOn){ voiceOn = true; voiceBtn.textContent = "Voice: On"; }
+  callBtn.textContent = "\u{1F4DE} In Call \u2014 End";
+  callBtn.style.background = "#a12622";
+  goRoom("chat");
+  openCallScreen();
+  kapsHoldScreen();
+  kapsDoing("Still on the call, Master \u2014 listening\u2026");
+  setTimeout(() => { if(callMode) startListening(); }, 600);
+}
+window.addEventListener("pageshow", kapsRestoreCall);
 callBtn.addEventListener("click", () => {
   if(!callMode){
     callMode = true; lastWasVoice = true; callGen++;
     kapsHoldScreen();
+    store("kaps_in_call", "1");
     if(!voiceOn){ voiceOn = true; voiceBtn.textContent = "Voice: On"; }
     callBtn.textContent = "📞 In Call — End";
     callBtn.style.background = "#a12622";
