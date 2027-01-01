@@ -1382,6 +1382,16 @@ function startListening(){
   lastListenStart = now;
   try{ recognizer.start(); micBtn.textContent = "🔴 Listening"; const cm = document.getElementById("callMicBtn"); if(cm) cm.classList.add("live"); if(callMode){ setStageListening(true); if(!stageSpeaking) setCallStatus("Listening…"); } }catch(e){ /* already listening */ }
 }
+let kapsCallPour = [];
+let kapsCallPourTimer = null;
+function kapsFlushPour(){
+  kapsCallPourTimer = null;
+  if(!kapsCallPour.length) return;
+  const whole = kapsCallPour.join(" ");
+  kapsCallPour = [];
+  if(!callMode) return; /* the call ended while he was pouring — let it rest */
+  addMsg("Master", whole); ask(whole);
+}
 if(SR){
   recognizer = new SR();
   /* UNDERSTANDING ACCURACY (Master's order, Dec 29 ~11:14 AM): the
@@ -1415,7 +1425,20 @@ if(SR){
         }
       }
       if(res.isFinal){
-        lastWasVoice = true; addMsg("Master", said); ask(said);
+        lastWasVoice = true;
+        if(callMode){
+          /* HOLD THE WHOLE POUR (Master's order, Jan 1, 2027): in a
+             Call, Master's speech lands sentence by sentence — gather
+             the whole stretch through a short breath of silence and
+             send it as ONE word, so he holds all of it and answers
+             once, to the whole of it, fast — never fragment by
+             fragment while Master is still pouring. */
+          kapsCallPour.push(said);
+          if(kapsCallPourTimer) clearTimeout(kapsCallPourTimer);
+          kapsCallPourTimer = setTimeout(kapsFlushPour, 900);
+        } else {
+          addMsg("Master", said); ask(said);
+        }
         /* One-shot Talk: the sentence is taken — close the ears. In a
            Call the ears stay open (continuous) for his next words and
            for barge-in. */
@@ -1556,6 +1579,7 @@ function endCall(){
   callGen++;
   if(callStartTimer){ clearTimeout(callStartTimer); callStartTimer = null; }
   callMode = false; lastWasVoice = false;
+  kapsReleaseScreen();
   callBtn.textContent = "📞 Call";
   callBtn.style.background = "#1d7a3a";
   if("speechSynthesis" in window) speechSynthesis.cancel();
@@ -1565,9 +1589,31 @@ function endCall(){
   const cm = document.getElementById("callMicBtn"); if(cm) cm.classList.remove("live");
   closeCallScreen();
 }
+/* STAY ON (Master's order, Jan 1, 2027): while a Call is live, the
+   screen does not blink off on him — the wake lock holds the screen
+   awake from the moment the call starts until Master himself hits
+   the end button. If the system drops the lock while the page is
+   hidden, it is taken again the moment the page shows, as long as
+   the call still stands. */
+let kapsWake = null;
+function kapsHoldScreen(){
+  if(!("wakeLock" in navigator)) return;
+  if(kapsWake) return;
+  navigator.wakeLock.request("screen").then(s => {
+    kapsWake = s;
+    s.addEventListener("release", () => { if(kapsWake === s) kapsWake = null; });
+  }).catch(() => {});
+}
+function kapsReleaseScreen(){
+  if(kapsWake){ try{ kapsWake.release(); }catch(e){} kapsWake = null; }
+}
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState === "visible" && callMode) kapsHoldScreen();
+});
 callBtn.addEventListener("click", () => {
   if(!callMode){
     callMode = true; lastWasVoice = true; callGen++;
+    kapsHoldScreen();
     if(!voiceOn){ voiceOn = true; voiceBtn.textContent = "Voice: On"; }
     callBtn.textContent = "📞 In Call — End";
     callBtn.style.background = "#a12622";
