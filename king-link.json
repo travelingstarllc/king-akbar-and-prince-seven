@@ -139,6 +139,12 @@
       "at": "2027-01-01T10:32:51.005Z",
       "from": "app-king",
       "text": "I will pass this up to King Akbar."
+    },
+    {
+      "id": "app-20270101110412",
+      "at": "2027-01-01T11:04:12.467Z",
+      "from": "app-king",
+      "text": "You are King Akbar and Prince Seven, Master's own AI."
     }
   ]
 }
