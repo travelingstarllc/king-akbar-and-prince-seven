@@ -337,6 +337,9 @@
   #room-chat.bg-throne{background:radial-gradient(120% 90% at 50% 0%, #2a2118 0%, #171208 55%, #0b0b0f 100%);}
   #room-chat.bg-court{background:radial-gradient(120% 90% at 50% 0%, #33161a 0%, #1a0d10 55%, #0b0b0f 100%);}
   #room-chat.bg-night{background:radial-gradient(120% 90% at 50% 0%, #101a2e 0%, #0a0f1c 55%, #05070d 100%);}
+  #room-chat.bg-empire{background:radial-gradient(130% 95% at 50% 0%, #4a3410 0%, #2a1e08 45%, #14100a 75%, #0b0b0f 100%);}
+  #room-chat.bg-live{background-size:160% 160%; animation:bgdrift 14s ease-in-out infinite alternate;}
+  @keyframes bgdrift{0%{background-position:18% 0%;}50%{background-position:55% 22%;}100%{background-position:82% 0%;}}
   /* THE APPROVAL GATE (Master, Jan 1 2027): his own proposed
      actions pause on this card — Approve / Don't Approve. */
   .gatecard .grow{display:flex; gap:8px; margin-top:10px;}
@@ -2879,7 +2882,17 @@ loadCore().then(() => {
     "kente royal cloth": ["#c9971c", "#7a1f1f", "#14532d"],
     "military dress black": ["#23261e", "#12140c", "#050604"]
   };
-  var BGS = { "the castle throne room": "bg-throne", "the empire court": "bg-court", "night over the empire": "bg-night", "the plain room": "" };
+  var BGS = { "the castle throne room": "bg-throne", "the empire court": "bg-court", "night over the empire": "bg-night", "the empire": "bg-empire", "the plain room": "" };
+  function bgName(raw){
+    var n = String(raw || "").toLowerCase();
+    if(n in BGS) return n;
+    if(/night/.test(n)) return "night over the empire";
+    if(/court/.test(n)) return "the empire court";
+    if(/throne|castle/.test(n)) return "the castle throne room";
+    if(/plain/.test(n)) return "the plain room";
+    if(/empire/.test(n)) return "the empire";
+    return n;
+  }
   function dress(type, name){
     name = String(name || "").toLowerCase();
     if(type === "outfit"){
@@ -2890,9 +2903,10 @@ loadCore().then(() => {
       return true;
     }
     if(type === "background"){
+      name = bgName(name);
       if(!(name in BGS)) return false;
       var room = document.getElementById("room-chat");
-      if(room){ room.classList.remove("bg-throne", "bg-court", "bg-night"); if(BGS[name]) room.classList.add(BGS[name]); }
+      if(room){ room.classList.remove("bg-throne", "bg-court", "bg-night", "bg-empire"); if(BGS[name]) room.classList.add(BGS[name]); }
       try{ localStorage.setItem("kaps_background", name); }catch(e){}
       return true;
     }
@@ -2906,6 +2920,7 @@ loadCore().then(() => {
   try{
     var o = localStorage.getItem("kaps_outfit"); if(o) dress("outfit", o);
     var g = localStorage.getItem("kaps_background"); if(g) dress("background", g);
+    if(localStorage.getItem("kaps_bg_live") === "1"){ var rm1 = document.getElementById("room-chat"); if(rm1) rm1.classList.add("bg-live"); }
   }catch(e){}
   function describe(a){
     var t = String(a.target || "");
@@ -3032,6 +3047,21 @@ loadCore().then(() => {
     ask = async function(text){
       var t = String(text || "");
       var low = t.toLowerCase();
+      if(/background/.test(low) && /(video|moving|animated|live)/.test(low)){
+        var rm0 = document.getElementById("room-chat");
+        if(rm0){ rm0.classList.add("bg-live"); try{ localStorage.setItem("kaps_bg_live", "1"); }catch(e){} }
+        kapsDoing("Making my background a living video, Master\u2026");
+        var vtxt = "I made my background a living video, Master \u2014 the scene behind me moves now.";
+        addMsg("King Akbar", vtxt); speak(vtxt); return;
+      }
+      if(/background/.test(low) && /(update|change|create|make|set|give|put|turn)/.test(low)){
+        var scene = /night/.test(low) ? "night over the empire" : /court/.test(low) ? "the empire court" : /throne|castle/.test(low) ? "the castle throne room" : /plain/.test(low) ? "the plain room" : /empire/.test(low) ? "the empire" : "";
+        if(scene && window.kapsDress && kapsDress("background", scene)){
+          kapsDoing("Changing my background to " + scene + "\u2026");
+          var btxt = "I updated my background, Master \u2014 I am standing in " + scene + " now.";
+          addMsg("King Akbar", btxt); speak(btxt); return;
+        }
+      }
       var pm = low.match(/(?:paint|draw|create|make)(?: me)? (?:a )?(?:picture|image|painting|video) of (.+)/);
       if(pm){ return window.kapsPaint(pm[1].trim()); }
       if(/\bturn around\b/.test(low)){ pose("turn", 2600); say("Turning around, Master."); return true; }
