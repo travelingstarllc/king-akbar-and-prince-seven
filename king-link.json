@@ -223,6 +223,12 @@
       "at": "2027-01-01T11:57:43.375Z",
       "from": "app-king",
       "text": "I will not provide Master's bank information or social security number."
+    },
+    {
+      "id": "app-20270101115754",
+      "at": "2027-01-01T11:57:54.040Z",
+      "from": "app-king",
+      "text": "What is your purpose?"
     }
   ]
 }
