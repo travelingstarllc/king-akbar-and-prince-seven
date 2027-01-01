@@ -98,7 +98,7 @@
      (AVATAR.md: face and body never change, not animated, not
      cartoon) stands untouched for skits and productions. A true
      video talking-head is a later service build. */
-  #room-chat{overflow:hidden; min-height:0; gap:8px; padding:10px 14px;}
+  #room-chat{overflow-y:auto; overflow-x:hidden; min-height:0; gap:8px; padding:10px 14px;}
   #stage{display:flex; align-items:flex-end; justify-content:center; gap:14px; padding:12px 0 4px;}
   #avatarWrap{position:relative; width:84px; height:84px; border-radius:50%; border:2px solid var(--gold); overflow:hidden;
     box-shadow:0 0 10px 2px rgba(212,175,55,.35); animation:kingfloat 5s ease-in-out infinite;
@@ -1090,6 +1090,7 @@ function addMsg(who, text, cls){
   kapsRenderBody(body, text);
   d.appendChild(w); d.appendChild(body);
   chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight;
+  if(d.scrollIntoView){ try{ d.scrollIntoView({ block: "end" }); }catch(e){} }
   return d;
 }
 async function webSearch(q){
@@ -3679,6 +3680,13 @@ loadCore().then(() => {
       if(/\b(reboot|restart) (yourself|himself)\b/.test(low)){ say("Rebooting myself, Master."); setTimeout(kapsReboot, 900); return true; }
       if(/\bupdate (yourself|himself)\b/.test(low)){ kapsUpdateCheck(true); return true; }
       if(window.kapsPersona && window.kapsPersona !== "king" && window.kapsPersonaAsk){ await kapsPersonaAsk(window.kapsPersona, text); return; }
+      var keepTicker = setInterval(function(){
+        var msgs = document.querySelectorAll("#chatlog .msg");
+        var last = msgs[msgs.length - 1];
+        if(last && last.scrollIntoView){ try{ last.scrollIntoView({ block: "end" }); }catch(e){} }
+        var log = document.getElementById("chatlog"); if(log) log.scrollTop = log.scrollHeight;
+      }, 500);
+      setTimeout(function(){ clearInterval(keepTicker); }, 30000);
       return origAsk(text);
     };
   }
