@@ -547,6 +547,8 @@ svg.robe-gold .robeC{ fill:#8a6d1f !important; }
 #govtBoard.zoom{ position:fixed; inset:12px; z-index:60; overflow:auto; cursor:zoom-out; }
 #govtBoard.zoom #govtBoardBody{ font-size:19px; }
 #govtSvg{ width:100%; display:block; }
+#govtSvg.zoom{ position:fixed; inset:0; width:100%; height:100%; z-index:70; background:#0d0903; }
+#govtCheck{ margin:4px 10px 0; font-size:11.5px; color:#9fc3e8; text-align:center; font-family:Georgia, serif; }
 #govtSvg .gname{ font-family:Georgia, serif; font-size:6.4px; font-weight:bold; fill:#f3cd55; text-anchor:middle; }
 #govtSvg .gstate{ font-size:5.6px; fill:#9fc3e8; text-anchor:middle; }
 #govtSvg .gmember.speaking .gstate{ fill:#ffd94d; }
@@ -841,9 +843,10 @@ svg.robe-gold .robeC{ fill:#8a6d1f !important; }
   </section>
   <section class="room" id="room-govt">
   <div id="govtHead">THE ROYAL GOVERNMENT OF ER INCORPORATION</div>
+  <div id="govtCheck">TABLE CHECK — the room is taking its count…</div>
   <svg id="govtSvg" viewBox="0 0 360 830" aria-label="The Royal Government of ER Incorporation"></svg>
   <div id="govtBoard"><div id="govtBoardTitle">THE BOARD \u2014 IN SESSION</div><div id="govtBoardBody">The board is in session. Tap any member and their clipboard comes up here, big, where you can read it. Tap the board itself to zoom it full screen.</div></div>
-  <div id="govtBtns"><button type="button" data-gb="blueprint">The Blueprint</button><button type="button" data-gb="anthem">The Anthem</button><button type="button" data-gb="pledge">The Pledge</button><button type="button" data-gb="step">The Torch Step</button><button type="button" data-gb="book">The Minutes</button><button type="button" id="govtSceneBtn">Scenery</button></div>
+  <div id="govtBtns"><button type="button" data-gb="blueprint">The Blueprint</button><button type="button" data-gb="anthem">The Anthem</button><button type="button" data-gb="pledge">The Pledge</button><button type="button" data-gb="step">The Torch Step</button><button type="button" data-gb="book">The Minutes</button><button type="button" id="govtSceneBtn">Scenery</button><button type="button" id="govtCamBtn">Camera — Watch the Table</button></div>
   <div id="govtLog"></div>
   <div id="govtBar" hidden><div id="govtWho"></div><input id="govtInput" type="text" placeholder="Speak to the member" autocomplete="off"><button id="govtSend" type="button">Speak</button></div>
   <div id="govtNameRow" hidden><input id="govtNameInput" type="text" maxlength="18" placeholder="Name for this seat" autocomplete="off"><button id="govtNameBtn" type="button">Set the name</button></div>
@@ -852,7 +855,7 @@ svg.robe-gold .robeC{ fill:#8a6d1f !important; }
 <section class="room" id="room-field">
   <div id="fieldHead">THE FIELD \u2014 EARTH RULER FORMATION</div>
   <svg id="fieldSvg" viewBox="0 0 360 300" aria-label="The Field — Earth Ruler formation"></svg>
-  <div id="fieldBtns"><button type="button" data-drill="salute">Salute as One</button><button type="button" data-drill="step">The Torch Step</button><button type="button" data-drill="turn">Unity Turn</button><button type="button" data-drill="eyes">Eyes to the King</button><button type="button" data-drill="forward">Forward March</button><button type="button" data-drill="left">Column Left</button><button type="button" data-drill="right">Column Right</button><button type="button" data-drill="about">About Face</button><button type="button" data-drill="pass">Obstacle Pass</button><button type="button" data-drill="call">Call and Response</button><button type="button" data-drill="orchestra">THE ORCHESTRA</button><button type="button" data-drill="anthem">Sing the Anthem</button><button type="button" data-drill="event">Event \u2014 Arrivals</button><button type="button" data-drill="ranks">The Ranks</button><button type="button" data-drill="reset">Return to Ranks</button><button type="button" data-drill="bigview">Big View</button></div>
+  <div id="fieldBtns"><button type="button" data-drill="salute">Salute as One</button><button type="button" data-drill="step">The Torch Step</button><button type="button" data-drill="turn">Unity Turn</button><button type="button" data-drill="eyes">Eyes to the King</button><button type="button" data-drill="forward">Forward March</button><button type="button" data-drill="left">Column Left</button><button type="button" data-drill="right">Column Right</button><button type="button" data-drill="about">About Face</button><button type="button" data-drill="pass">Obstacle Pass</button><button type="button" data-drill="call">Call and Response</button><button type="button" data-drill="orchestra">THE ORCHESTRA</button><button type="button" data-drill="anthem">Sing the Anthem</button><button type="button" data-drill="event">Event \u2014 Arrivals</button><button type="button" data-drill="ranks">The Ranks</button><button type="button" data-drill="reset">Return to Ranks</button><button type="button" data-drill="bigview">Big View</button><button type="button" id="fieldCamBtn">Camera — Watch the Field</button></div>
   <div id="fieldSizeRow"><span>Company:</span><button type="button" data-size="25">25</button><button type="button" data-size="50">50</button><button type="button" data-size="100">100</button></div>
   <div id="patRow"><select id="patMove"><option value="salute">Salute</option><option value="step">Torch Step</option><option value="turn">Unity Turn</option><option value="eyes">Eyes to the King</option><option value="forward">Forward March</option><option value="left">Column Left</option><option value="right">Column Right</option><option value="about">About Face</option><option value="pass">Obstacle Pass</option><option value="call">Call and Response</option></select><button type="button" id="patAdd">Add the move</button><input id="patName" type="text" maxlength="24" placeholder="Name your pattern" autocomplete="off"><button type="button" id="patSave">Save my pattern</button></div>
   <div id="patList"></div><div id="patBtns"></div>
@@ -1108,6 +1111,7 @@ svg.robe-gold .robeC{ fill:#8a6d1f !important; }
   <p class="hint" id="testOut" style="white-space:pre-wrap;word-break:break-word"></p>
 </dialog>
 
+<script>window.__kapsErr="";window.addEventListener("error",function(e){if(!window.__kapsErr){window.__kapsErr=String(e.message||"script error");}});</script>
 <script>
 const FILES = ["IDENTITY.md","SOUL.md","USER.md","AGENTS.md","SYSTEM.md","lessons.md","AVATAR.md","ENGINE.md","PRODUCTION.md","MEMORY.md","BOARD.md","BUILD-CHECKLIST.md"];
 const APP_URL = "https://travelingstarllc.github.io/king-akbar-and-prince-seven/";
@@ -3719,7 +3723,8 @@ loadCore().then(() => {
     }catch(e){}
     govtLiveBusy = false;
   }
-  function govtName(id){ try{ return localStorage.getItem("kaps_govt_name_" + id) || ""; }catch(e){ return ""; } }
+  var GOVT_NAMES = { chairman: "God Supreme", asstchair: "God Born", treasurer: "Earth Equality", secretary: "Earth Wisdom", bookkeeper: "God Cipher", archivist: "Earth Refinement", sp: "God Power", tm: "God Build" };
+  function govtName(id){ try{ var n = localStorage.getItem("kaps_govt_name_" + id); if(n) return n; }catch(e){} return GOVT_NAMES[id] || ""; }
   function govtApplyNames(){
     GOVT.forEach(function(m){ var n = govtName(m.id); if(!n) return;
       document.querySelectorAll('.gmember[data-mid="' + m.id + '"] .gname, .soldier[data-mid="' + m.id + '"] .gname').forEach(function(t){ t.textContent = n.toUpperCase(); }); });
@@ -4590,5 +4595,23 @@ loadCore().then(() => {
 </script>
 <button id="tplPrev" class="tplArrow" type="button" aria-label="Previous panel">&#9664;</button>
 <button id="tplNext" class="tplArrow" type="button" aria-label="Next panel">&#9654;</button>
+<script>
+(function(){
+  function stamp(){
+    var el = document.getElementById("govtCheck"); if(!el) return;
+    var g = document.querySelectorAll("#govtSvg .gmember").length;
+    var f = document.querySelectorAll("#fieldSvg .soldier, #fieldSvg .ranker").length;
+    var t = "TABLE CHECK — build kaps-v15.8 \u00b7 the table: " + g + " of 12 standing \u00b7 the field: " + f + " standing";
+    if(window.__kapsErr) t += " \u00b7 the room reports: " + window.__kapsErr;
+    el.textContent = t;
+  }
+  function wire(){
+    var gc = document.getElementById("govtCamBtn"); if(gc) gc.addEventListener("click", function(){ var s = document.getElementById("govtSvg"); if(s) s.classList.toggle("zoom"); });
+    var fc = document.getElementById("fieldCamBtn"); if(fc) fc.addEventListener("click", function(){ var s = document.getElementById("fieldSvg"); if(s) s.classList.toggle("zoom"); });
+    stamp(); setTimeout(stamp, 1500); setTimeout(stamp, 4500);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire); else wire();
+})();
+</script>
 </body>
 </html>
