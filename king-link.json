@@ -85,6 +85,12 @@
       "at": "2027-01-01T08:10:20.150Z",
       "from": "app-king",
       "text": "I will pass up to King Akbar"
+    },
+    {
+      "id": "app-20270101081056",
+      "at": "2027-01-01T08:10:56.924Z",
+      "from": "app-king",
+      "text": "King Akbar's standing word is [knowledge]"
     }
   ]
 }
