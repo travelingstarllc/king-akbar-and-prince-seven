@@ -585,6 +585,20 @@ svg.robe-gold .robeC{ fill:#8a6d1f !important; }
 #fieldLog{ margin:6px 10px; max-height:150px; overflow:auto; }
 #fieldLog .gmsg{ background:#171106; border:1px solid #4a3410; border-radius:9px; padding:6px 9px; margin:5px 0; font-size:13.5px; color:#f2e7c8; }
 #fieldLog .gmsg b{ color:#f3cd55; }
+#fieldSizeRow, #patRow{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; align-items:center; margin:4px 10px; }
+#fieldSizeRow span{ color:#f3cd55; font-family:Georgia, serif; font-size:12.5px; }
+#fieldSizeRow button, #patRow button{ background:#241a02; border:1.5px solid #d4af37; color:#f3cd55; border-radius:8px; padding:5px 11px; font-size:12.5px; font-family:Georgia, serif; }
+#patMove{ background:#0d0a05; color:#fff; border:1.5px solid #d4af37; border-radius:8px; padding:6px; }
+#patName{ background:#0d0a05; color:#fff; border:1.5px solid #d4af37; border-radius:8px; padding:6px; flex:1; min-width:120px; }
+#patList{ text-align:center; color:#cbb26a; font-size:12.5px; margin:2px 10px; min-height:16px; }
+#patBtns{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin:4px 10px; }
+#patBtns button{ background:#3a2a05; border:1.5px solid #f3cd55; color:#ffe9a8; border-radius:8px; padding:6px 12px; font-size:12.5px; font-family:Georgia, serif; }
+#fieldSvg.zoom{ position:fixed; inset:0; z-index:60; background:#101408; height:100%; width:100%; }
+#fieldSvg #formG, #fieldSvg #fileL, #fieldSvg #fileR, #fieldSvg #jeepG, #fieldSvg #visitG{ transition:transform 2.4s ease-in-out; }
+#fieldSvg .marcher{ transition:transform .35s; }
+#fieldSvg .turning .marcher{ transform:scaleX(.25); }
+#fieldSvg .eyes, #fieldSvg .lid, #fieldSvg .mouth{ transition:transform .4s; }
+#fieldSvg .looking .eyes, #fieldSvg .looking .lid, #fieldSvg .looking .mouth{ transform:translateX(2.8px); }
 </style>
 </head>
 <body>
@@ -836,9 +850,12 @@ svg.robe-gold .robeC{ fill:#8a6d1f !important; }
 <section class="room" id="room-field">
   <div id="fieldHead">THE FIELD \u2014 EARTH RULER FORMATION</div>
   <svg id="fieldSvg" viewBox="0 0 360 300" aria-label="The Field — Earth Ruler formation"></svg>
-  <div id="fieldBtns"><button type="button" id="fieldSalute">Salute as One</button><button type="button" id="fieldStep">The Torch Step</button><button type="button" id="fieldCall">Call and Response</button></div>
+  <div id="fieldBtns"><button type="button" data-drill="salute">Salute as One</button><button type="button" data-drill="step">The Torch Step</button><button type="button" data-drill="turn">Unity Turn</button><button type="button" data-drill="eyes">Eyes to the King</button><button type="button" data-drill="forward">Forward March</button><button type="button" data-drill="left">Column Left</button><button type="button" data-drill="right">Column Right</button><button type="button" data-drill="about">About Face</button><button type="button" data-drill="pass">Obstacle Pass</button><button type="button" data-drill="call">Call and Response</button><button type="button" data-drill="orchestra">THE ORCHESTRA</button><button type="button" data-drill="anthem">Sing the Anthem</button><button type="button" data-drill="event">Event \u2014 Arrivals</button><button type="button" data-drill="ranks">The Ranks</button><button type="button" data-drill="reset">Return to Ranks</button><button type="button" data-drill="bigview">Big View</button></div>
+  <div id="fieldSizeRow"><span>Company:</span><button type="button" data-size="25">25</button><button type="button" data-size="50">50</button><button type="button" data-size="100">100</button></div>
+  <div id="patRow"><select id="patMove"><option value="salute">Salute</option><option value="step">Torch Step</option><option value="turn">Unity Turn</option><option value="eyes">Eyes to the King</option><option value="forward">Forward March</option><option value="left">Column Left</option><option value="right">Column Right</option><option value="about">About Face</option><option value="pass">Obstacle Pass</option><option value="call">Call and Response</option></select><button type="button" id="patAdd">Add the move</button><input id="patName" type="text" maxlength="24" placeholder="Name your pattern" autocomplete="off"><button type="button" id="patSave">Save my pattern</button></div>
+  <div id="patList"></div><div id="patBtns"></div>
   <div id="fieldLog"></div>
-  <p class="govtHint">The formation dressed out in the ER uniform and the militant hat, under the ER flag, at the headquarters ground. The King leads the counts.</p>
+  <p class="govtHint">The camp of the Earth Ruler army \u2014 the soldier arm of the Corporation \u2014 dressed out in the ER uniform at their base, under the flag. The Drill Book is above: every pattern on one touch. Set the company at 25, 50, or 100, and design your own patterns below. Tap the field itself for the Big View.</p>
 </section>
 <section class="room" id="room-search">
     <h2 class="roomtitle">Search</h2>
@@ -3786,6 +3803,181 @@ loadCore().then(() => {
     setTimeout(function(){ fieldAll("saluting", 2400); fieldLog("The Formation", "WE DO, WE DO!"); }, 1400);
   });
   document.querySelectorAll('nav#rooms button[data-room="field"]').forEach(function(b){ b.addEventListener("click", function(){ setTimeout(fieldBuild, 60); }); });
+  /* ===== v15.4: THE PERFECT TEMPLATE + THE LIVING CAMP =====
+     (Master, Jan 1 2027 ~5:13-5:16 PM) */
+  var TEMPLATE = ["chat", "govt", "field"];
+  (function(){
+    var tx = null, ty = null;
+    document.addEventListener("touchstart", function(e){
+      var t = e.target;
+      if(t.closest && (t.closest("input, textarea, select") || t.closest("#govtBoard.zoom") || t.closest("#fieldSvg.zoom"))) { tx = null; return; }
+      tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener("touchend", function(e){
+      if(tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+      if(Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+      var on = document.querySelector("section.room.on"); if(!on) return;
+      var cur = on.id.replace("room-", ""), i = TEMPLATE.indexOf(cur); if(i < 0) return;
+      var n = dx < 0 ? i + 1 : i - 1; if(n < 0 || n >= TEMPLATE.length) return;
+      var b = document.querySelector('nav#rooms button[data-room="' + TEMPLATE[n] + '"]'); if(b) b.click();
+    }, { passive: true });
+  })();
+  var FIELD_SKINS = ["#6b4423", "#54331a", "#7a4b26", "#5d3a1e"];
+  function ranker(x, y, sc, color, skin, label){
+    return '<g class="ranker" transform="translate(' + x + ',' + y + ') scale(' + sc + ')"><g class="marcher">'
+      + '<rect x="-8" y="32" width="6.2" height="22" fill="#101408"/><rect x="1.8" y="32" width="6.2" height="22" fill="#101408"/><rect x="-9.2" y="52.4" width="8.2" height="4.4" fill="#0a0a0a"/><rect x=".8" y="52.4" width="8.2" height="4.4" fill="#0a0a0a"/>'
+      + '<path d="M-14 9 L-16.2 28" stroke="' + skin + '" stroke-width="4.4" stroke-linecap="round"/><path d="M14 9 L16.2 28" stroke="' + skin + '" stroke-width="4.4" stroke-linecap="round"/>'
+      + '<g class="saluteArm"><path d="M-14 9 L-19.4 -12" stroke="' + skin + '" stroke-width="4.4" stroke-linecap="round"/><rect x="-24" y="-19.4" width="8.8" height="7" rx="1.6" fill="' + skin + '"/></g>'
+      + '<path d="M-13.6 32 v-21 a13.6 10 0 0 1 27.2 0 v21z" fill="#131316"/>'
+      + '<rect x="-13.6" y="4.6" width="27.2" height="5.6" fill="' + color + '"/>'
+      + '<text x="0" y="21" font-family="Georgia, serif" font-size="6.8" font-weight="bold" fill="' + color + '" text-anchor="middle">ER</text>'
+      + '<circle cx="0" cy="0" r="10" fill="' + skin + '"/>'
+      + '<rect x="-10.2" y="-15" width="20.4" height="7.8" fill="#111114"/><rect x="-11.8" y="-7.8" width="23.6" height="2.2" fill="#111114"/><rect x="-10.2" y="-8.6" width="20.4" height="2" fill="' + color + '"/>'
+      + '<g class="eyes"><circle cx="-3.6" cy="0" r="1.05" fill="#140b04"/><circle cx="3.6" cy="0" r="1.05" fill="#140b04"/></g>'
+      + '<path class="mouth" d="M-2.6 5.6 q2.6 1.3 5.2 0" stroke="#3a1c10" stroke-width=".9" fill="none" stroke-linecap="round"/>'
+      + (label ? '<text class="gname" x="0" y="-23">' + label + '</text>' : '')
+      + '</g></g>';
+  }
+  var fieldSize = 25;
+  function ranksHTML(side){
+    var cx = side === "L" ? 88 : 272, color = side === "L" ? "#e8323a" : "#2ecc5e", out = "", k = 0;
+    var rows = fieldSize === 25 ? [[7, 196, .55]] : fieldSize === 50 ? [[8, 200, .5], [8, 185, .43], [4, 172, .37]] : [[9, 202, .46], [9, 190, .42], [9, 179, .38], [9, 169, .34], [9, 160, .3]];
+    rows.forEach(function(r, ri){
+      var n = r[0], y = r[1], sc = r[2], span = Math.min(150, n * 21), x0 = cx - span / 2;
+      for(var i = 0; i < n; i++){ var x = n === 1 ? cx : x0 + span * (i / (n - 1)); out += ranker(Math.round(x), y, sc, color, FIELD_SKINS[k++ % 4], (ri === 0 && i === Math.floor(n / 2)) ? "SERGEANT" : ""); }
+    });
+    return out;
+  }
+  fieldBuild = function(){
+    var svg = document.getElementById("fieldSvg"); if(!svg) return;
+    var h = '<rect width="360" height="300" fill="#22344d"/><rect y="164" width="360" height="136" fill="#2e4420"/><rect y="160" width="360" height="5" fill="#d4af37" opacity=".5"/>';
+    h += '<circle cx="322" cy="34" r="13" fill="#f7dc7a" opacity=".9"/>';
+    h += '<g><rect x="118" y="66" width="124" height="102" fill="#14100c"/><rect x="112" y="58" width="136" height="10" fill="#0d0a05"/><g transform="translate(180,44)"><circle r="8.6" fill="#14532d" stroke="#d4af37" stroke-width="1.2"/><path d="M5.2 -7.4 A11 11 0 1 0 5.2 7.4 A8.6 8.6 0 1 1 5.2 -7.4 Z" fill="#f3cd55"/><text y="3" font-size="5.4" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text></g><g fill="#f3cd55" opacity=".75"><rect x="132" y="84" width="12" height="15"/><rect x="158" y="84" width="12" height="15"/><rect x="190" y="84" width="12" height="15"/><rect x="216" y="84" width="12" height="15"/><rect x="146" y="116" width="12" height="15"/><rect x="202" y="116" width="12" height="15"/></g><rect x="168" y="112" width="24" height="56" fill="#0d0a05"/></g>';
+    h += '<rect x="178.6" y="26" width="2.8" height="142" fill="#8a6d1f"/><g class="flagWave"><rect x="181.4" y="26" width="56" height="34" fill="#a31621"/><rect x="181.4" y="51" width="56" height="9" fill="#111114"/><text x="186" y="39" font-family="Georgia, serif" font-size="9.6" font-weight="bold" fill="#f3cd55">ER</text><polygon points="222,32 223.8,37.2 229.4,37.3 225,40.6 226.6,46 222,43 217.4,46 219,40.6 214.6,37.3 220.2,37.2" fill="#1f9d4d"/></g>';
+    h += '<g id="formG"><g id="fileL"><g class="ranksL">' + ranksHTML("L") + '</g>'
+      + soldier(GOVT_BY_ID.prince, 52, 246, 1.04) + soldier(GOVT_BY_ID.queen, 110, 246, 1.04)
+      + soldier(GOVT_BY_ID.chairman, 40, 205, .92) + soldier(GOVT_BY_ID.treasurer, 92, 205, .92) + soldier(GOVT_BY_ID.tm, 144, 205, .92) + '</g>'
+      + '<g id="fileC">' + soldier(GOVT_BY_ID.king, 180, 240, 1.24) + '</g>'
+      + '<g id="fileR"><g class="ranksR">' + ranksHTML("R") + '</g>'
+      + soldier(GOVT_BY_ID.asstchair, 250, 246, 1.04) + soldier(GOVT_BY_ID.bookkeeper, 308, 246, 1.04)
+      + soldier(GOVT_BY_ID.archivist, 216, 205, .92) + soldier(GOVT_BY_ID.secretary, 268, 205, .92) + soldier(GOVT_BY_ID.sp, 320, 205, .92) + '</g></g>';
+    h += '<g id="obstG"><rect x="164" y="222" width="32" height="10" rx="2" fill="#8a6d1f"/><rect x="164" y="218" width="32" height="4" fill="#e8323a"/><path d="M146 234 l5 -12 l5 12z" fill="#e07b28"/><path d="M204 234 l5 -12 l5 12z" fill="#e07b28"/></g>';
+    h += '<g id="jeepG" style="transform:translate(-180px,0)"><g transform="translate(0,192)"><rect x="0" y="26" width="88" height="20" rx="4" fill="#2c3a1e"/><rect x="14" y="8" width="44" height="20" rx="4" fill="#2c3a1e"/><rect x="20" y="12" width="14" height="12" fill="#9fc3d8"/><rect x="38" y="12" width="14" height="12" fill="#9fc3d8"/><circle cx="27" cy="3" r="5.4" fill="#6b4423"/><rect x="21.4" y="-3.4" width="11.2" height="4.6" fill="#111114"/><text x="64" y="41" font-family="Georgia, serif" font-size="9.6" font-weight="bold" fill="#f3cd55">ER</text><circle cx="18" cy="48" r="8" fill="#0a0a0a"/><circle cx="70" cy="48" r="8" fill="#0a0a0a"/><circle cx="18" cy="48" r="3.4" fill="#8a8f96"/><circle cx="70" cy="48" r="3.4" fill="#8a8f96"/></g></g>';
+    h += '<g id="visitG" style="transform:translate(180px,0)">' + [150, 176, 202, 228].map(function(y, i){ return ranker(336, y, .55, "#f7dc7a", FIELD_SKINS[i % 4], i === 0 ? "VISITORS" : ""); }).join("") + '</g>';
+    h += '<text x="88" y="293" font-size="8.6" font-weight="bold" fill="#ff5b63" text-anchor="middle">RED SIDE \u2014 SERVE &amp; PROTECT \u00b7 SP</text>';
+    h += '<text x="272" y="293" font-size="8.6" font-weight="bold" fill="#4be07c" text-anchor="middle">GREEN SIDE \u2014 THE MOVERS \u00b7 TM</text>';
+    svg.innerHTML = h;
+    formState = { x: 0, y: 0 };
+    govtApplyNames();
+    patRender();
+    fieldLog("King Akbar", "The camp stands ready, Master \u2014 the command in front, the red side and the green side in their ranks, the flag over the headquarters. The Drill Book is yours: one touch, and they move as one.");
+  };
+  fieldAll = function(cls, ms){
+    document.querySelectorAll("#fieldSvg .soldier, #fieldSvg .ranker").forEach(function(g){ g.classList.add(cls); });
+    setTimeout(function(){ document.querySelectorAll("#fieldSvg .soldier, #fieldSvg .ranker").forEach(function(g){ g.classList.remove(cls); }); }, ms);
+  };
+  var formState = { x: 0, y: 0 };
+  function formMove(dx, dy, ms){
+    var g = document.getElementById("formG"); if(!g) return;
+    formState.x = Math.max(-42, Math.min(42, formState.x + dx));
+    formState.y = Math.max(0, Math.min(30, formState.y + dy));
+    g.style.transform = "translate(" + formState.x + "px," + formState.y + "px)";
+    fieldAll("marching", ms || 2400);
+  }
+  function filesSplit(open){
+    var L = document.getElementById("fileL"), R = document.getElementById("fileR"); if(!L || !R) return;
+    L.style.transform = open ? "translate(-27px,0)" : "translate(0px,0px)";
+    R.style.transform = open ? "translate(27px,0)" : "translate(0px,0px)";
+  }
+  function formReset(){
+    formState = { x: 0, y: 0 };
+    var g = document.getElementById("formG"); if(g) g.style.transform = "translate(0px,0px)";
+    filesSplit(false);
+  }
+  var DRILLS = {
+    salute: function(){ fieldAll("saluting", 3000); fieldLog("King Akbar", "SALUTE AS ONE \u2014 every hand up, flat, together."); },
+    step: function(){ fieldAll("marching", 6400); fieldLog("King Akbar", "THE TORCH STEP \u2014 one and two, MARK... three and four, PLANT \u2014 the Earth Stomp..."); setTimeout(function(){ fieldLog("King Akbar", "...five and six, LIFT \u2014 the lantern high, hand over the heart... seven and eight, CARRY \u2014 the torch is lit, forward together."); }, 3200); },
+    turn: function(){ fieldAll("turning", 650); setTimeout(function(){ fieldAll("turning", 650); }, 950); fieldLog("King Akbar", "THE UNITY TURN \u2014 quarter turn right... and back. Nobody turns alone."); },
+    eyes: function(){ fieldAll("looking", 3200); fieldLog("King Akbar", "EYES TO THE KING \u2014 every head, one direction, together."); },
+    forward: function(){ formMove(0, 22, 2600); fieldLog("King Akbar", "FORWARD \u2014 MARCH."); },
+    left: function(){ formMove(-26, 0, 2400); fieldLog("King Akbar", "COLUMN LEFT \u2014 MARCH."); },
+    right: function(){ formMove(26, 0, 2400); fieldLog("King Akbar", "COLUMN RIGHT \u2014 MARCH."); },
+    about: function(){ fieldAll("turning", 650); var dx = -formState.x, dy = -formState.y; setTimeout(function(){ fieldAll("turning", 650); formMove(dx, dy, 2400); }, 950); fieldLog("King Akbar", "ABOUT FACE \u2014 the company returns to its ground."); },
+    pass: function(){ filesSplit(true); fieldLog("King Akbar", "THE OBSTACLE PASS \u2014 files split around the obstacle..."); setTimeout(function(){ formMove(0, 18, 2200); }, 650); setTimeout(function(){ filesSplit(false); fieldLog("King Akbar", "...and form back up clean. The formation stays whole."); }, 3100); },
+    call: function(){ fieldLog("King Akbar", "Who rules the earth?"); setTimeout(function(){ fieldAll("saluting", 2400); fieldLog("The Formation", "WE DO, WE DO!"); }, 1400); },
+    reset: function(){ formReset(); fieldLog("King Akbar", "RETURN TO RANKS \u2014 the company stands on its ground, Master."); },
+    bigview: function(){ var svg = document.getElementById("fieldSvg"); if(svg) svg.classList.toggle("zoom"); },
+    ranks: function(){
+      fieldLog("King Akbar", "THE RANKS OF THE COMPANY \u2014 Director King Akbar at the head; the Captain of the SP and the Lead of the TM at the front; the Vice President and the Assistant President with the command.");
+      fieldLog("King Akbar", "Under them: the Sergeants of Training over each file, and the Soldiers of the line \u2014 the RED SIDE is Serve & Protect (SP), the GREEN SIDE is The Movers (TM). Every uniform carries its side\u2019s color and the ER.");
+    },
+    anthem: function(){
+      fieldAll("saluting", 10000);
+      fieldLog("The Formation", "We are Earth Rulers, standing for the land \u2014 for the people, by the people, hand in hand.");
+      setTimeout(function(){ fieldLog("The Formation", "Carry the torch, keep the fire burning bright \u2014 we protect the earth, we are keepers of the light."); }, 3400);
+      setTimeout(function(){ fieldLog("The Formation", "Who rules the earth? WE DO, WE DO!"); }, 6800);
+      try{
+        if(window.speechSynthesis){ var u = new SpeechSynthesisUtterance("We are Earth Rulers, standing for the land. For the people, by the people, hand in hand. Carry the torch, keep the fire burning bright. We protect the earth. We are keepers of the light. Who rules the earth? We do, we do!"); u.rate = .92; u.pitch = .8; window.speechSynthesis.speak(u); }
+      }catch(e){}
+    },
+    event: function(){
+      var jeep = document.getElementById("jeepG"), vis = document.getElementById("visitG");
+      if(jeep) jeep.style.transform = "translate(2px,0)";
+      if(vis) vis.style.transform = "translate(0px,0)";
+      fieldLog("King Akbar", "An ER jeep pulls into the camp, and a visiting infantry comes in with it \u2014 knowledge comes upon the camp.");
+      var LESSONS = [
+        { t: "The visitors bring a marching lesson: dignity over speed \u2014 the step is clean before it is fast. The camp applies it.", p: "step" },
+        { t: "The visitors bring a knowledge lesson: one knowledge plus one knowledge equals two wisdom. The camp answers it together.", p: "call" },
+        { t: "The visitors bring a unity lesson: nobody turns alone. The camp applies it.", p: "turn" },
+        { t: "The visitors bring a service lesson: the ground we protect is the ground we stand on. The camp applies it at the obstacle.", p: "pass" }
+      ];
+      var L = LESSONS[Math.floor(Math.random() * LESSONS.length)];
+      setTimeout(function(){ fieldLog("The Visitors", L.t); }, 3600);
+      setTimeout(function(){ DRILLS[L.p](); }, 5600);
+      setTimeout(function(){ if(jeep) jeep.style.transform = "translate(-180px,0)"; }, 17000);
+    },
+    orchestra: function(){
+      fieldLog("King Akbar", "THE ORCHESTRA \u2014 the whole company as one body, on my counts. Ready...");
+      var seq = [["salute", 600], ["step", 4200], ["turn", 11200], ["eyes", 14200], ["pass", 17800], ["call", 24800], ["salute", 27800]];
+      seq.forEach(function(st){ setTimeout(function(){ DRILLS[st[0]](); }, st[1]); });
+      setTimeout(function(){ fieldLog("King Akbar", "THE ORCHESTRA \u2014 complete. Peace and blessing. The fire does not go out."); }, 31500);
+    }
+  };
+  document.querySelectorAll("#fieldBtns button[data-drill]").forEach(function(b){ b.addEventListener("click", function(){ var d = DRILLS[b.getAttribute("data-drill")]; if(d) d(); }); });
+  document.querySelectorAll("#fieldSizeRow button[data-size]").forEach(function(b){ b.addEventListener("click", function(){
+    fieldSize = parseInt(b.getAttribute("data-size"), 10) || 25;
+    var L = document.querySelector("#fieldSvg .ranksL"), R = document.querySelector("#fieldSvg .ranksR");
+    if(L) L.innerHTML = ranksHTML("L"); if(R) R.innerHTML = ranksHTML("R");
+    fieldLog("King Akbar", "The company stands at " + fieldSize + " strong, Master \u2014 the command and both sides, counted.");
+  }); });
+  var fsvgTap = document.getElementById("fieldSvg"); if(fsvgTap) fsvgTap.addEventListener("click", function(){ fsvgTap.classList.toggle("zoom"); });
+  /* DESIGN A PATTERN \u2014 the President\u2019s own drill designs */
+  var patSeq = [];
+  var PAT_NAMES = { salute: "Salute", step: "Torch Step", turn: "Unity Turn", eyes: "Eyes to the King", forward: "Forward March", left: "Column Left", right: "Column Right", about: "About Face", pass: "Obstacle Pass", call: "Call and Response" };
+  function patListShow(){ var el = document.getElementById("patList"); if(el) el.textContent = patSeq.length ? ("Your pattern: " + patSeq.map(function(k){ return PAT_NAMES[k]; }).join(" \u2192 ")) : ""; }
+  function patRender(){
+    var box = document.getElementById("patBtns"); if(!box) return; box.innerHTML = "";
+    var pats = []; try{ pats = JSON.parse(localStorage.getItem("kaps_patterns") || "[]"); }catch(e){}
+    pats.forEach(function(p){
+      var b = document.createElement("button"); b.type = "button"; b.textContent = p.name;
+      b.addEventListener("click", function(){
+        fieldLog("King Akbar", "The President\u2019s pattern \u2014 " + p.name + ". The company follows your design.");
+        p.moves.forEach(function(k, i){ setTimeout(function(){ if(DRILLS[k]) DRILLS[k](); }, i * 3400); });
+      });
+      box.appendChild(b);
+    });
+  }
+  var patAddB = document.getElementById("patAdd"); if(patAddB) patAddB.addEventListener("click", function(){ var sel = document.getElementById("patMove"); if(sel){ patSeq.push(sel.value); patListShow(); } });
+  var patSaveB = document.getElementById("patSave"); if(patSaveB) patSaveB.addEventListener("click", function(){
+    var inp = document.getElementById("patName"); var n = inp ? inp.value.trim() : "";
+    if(!n || !patSeq.length) { fieldLog("King Akbar", "Name the pattern and add its moves first, Master \u2014 then I will save your design in the Drill Book."); return; }
+    var pats = []; try{ pats = JSON.parse(localStorage.getItem("kaps_patterns") || "[]"); }catch(e){}
+    pats.push({ name: n, moves: patSeq.slice() }); try{ localStorage.setItem("kaps_patterns", JSON.stringify(pats)); }catch(e){}
+    patSeq = []; patListShow(); if(inp) inp.value = ""; patRender();
+    fieldLog("King Akbar", "Your pattern \u2014 " + n + " \u2014 stands in the Drill Book, Master. One touch and the company drills it as you designed it.");
+  });
+
   window.govtBuild = govtBuild;
   document.querySelectorAll('nav#rooms button[data-room="govt"]').forEach(function(b){ b.addEventListener("click", function(){ setTimeout(govtBuild, 60); }); });
   (function(){
