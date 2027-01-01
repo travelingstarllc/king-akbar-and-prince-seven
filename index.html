@@ -447,6 +447,18 @@
   #stage.swapped #avatarWrap{transform:translateX(58%) translateY(14px) scale(.52);}
   #stage.swapped #bgPrince{transform:scale(2.05) translate(-46%,-26%); z-index:2;}
   #stage.swapped #cardPrince{right:auto; left:30%; bottom:230px;}
+  #throneSvg{position:absolute; left:50%; transform:translateX(-50%); bottom:8px; width:300px; z-index:0; opacity:.95;}
+  #stage.slid #throneSvg{width:210px;}
+  #stage.on-throne #chairBack{display:none;}
+  #stage.on-throne #avatarWrap{transform:translateY(30px) scale(.9);}
+  #stage.fwd #avatarWrap{transform:scale(1.22) translateY(10px);}
+  #stage.fwd.on-throne #avatarWrap{transform:translateY(34px) scale(1.05);}
+  #princeStand{position:absolute; left:50%; transform:translateX(-50%); bottom:14px; width:104px; z-index:2; display:none;}
+  #stage.swapped #princeStand{display:block;}
+  #stage.swapped #bgPrince{display:none;}
+  #stage.swapped #avatarWrap{transform:translateX(120%) translateY(20px) scale(.5);}
+  #bgPrince, #bgQueen, #princeStand{cursor:pointer;}
+  #cardKing{left:50%; transform:translateX(-50%); bottom:auto; top:6px; max-width:230px;}
   #bgPrince .page{transform-origin:26px 30px; animation:pageturn 5s ease-in-out infinite;}
   @keyframes pageturn{0%,72%{transform:rotate(0deg);}86%,100%{transform:rotate(-16deg);}}
   #stage #avatarWrap::after{content:""; position:absolute; left:12%; right:12%; bottom:-16px; height:14px;
@@ -556,6 +568,9 @@
       </svg>
       <div id="stageFloor"></div>
       <svg id="bgPrince" viewBox="0 0 60 64" aria-hidden="true"><rect x="6" y="40" width="48" height="5" rx="2" fill="#5a3d1e"/><rect x="12" y="46" width="36" height="7.4" rx="1.5" fill="#d4af37"/><text x="30" y="51.6" font-family="Georgia, serif" font-size="4.5" font-weight="bold" fill="#241a02" text-anchor="middle">PRINCE SEVEN</text><rect x="10" y="45" width="5" height="14" fill="#402a12"/><rect x="45" y="45" width="5" height="14" fill="#402a12"/><circle cx="30" cy="14" r="8" fill="#8a5a30"/><path d="M22 8 a8 8 0 0 1 16 0 l0 4 a8 5 0 0 1 -16 0 z" fill="#1a1a1a"/><path d="M30 6 l2 -4 2 4 z" fill="#d4af37"/><path d="M18 40 v-10 a12 8 0 0 1 24 0 v10 z" fill="#20304a"/><path d="M16 34 h28 l-3 8 h-22 z" fill="#f2ead2" stroke="#96700f"/><path class="page" d="M30 34 h13 l-2 8 h-11 z" fill="#fff8e2" stroke="#96700f"/><path d="M30 34 v8" stroke="#96700f"/></svg>
+      <svg id="throneSvg" viewBox="0 0 190 150" aria-hidden="true"><path d="M25 148 V52 a70 44 0 0 1 140 0 V148 h-18 V58 a52 32 0 0 0 -104 0 V148 z" fill="#2a1c07" stroke="#d4af37" stroke-width="3"/><circle cx="95" cy="26" r="13" fill="#d4af37"/><path transform="translate(95,22) rotate(-65) scale(.6) translate(-12,-12)" d="M21,12.79 A9,9 0 1,1 11.21,3 A7,7 0 0,0 21,12.79 Z" fill="#f7dc7a"/><path d="M40 148 v-52 a55 34 0 0 1 110 0 v52 z" fill="#3a0d12"/><path d="M40 148 v-52 a55 34 0 0 1 110 0 v52" fill="none" stroke="#d4af37" stroke-width="2"/><circle cx="95" cy="86" r="10" fill="none" stroke="#d4af37" stroke-width="2"/><text x="95" y="90" font-family="Georgia, serif" font-size="8" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text></svg>
+      <svg id="princeStand" viewBox="0 0 120 190" aria-hidden="true"><path d="M34 96 C28 124 24 154 23 184 L97 184 C96 154 92 124 86 96 C74 88 46 88 34 96 Z" fill="#20304a"/><path d="M47 90 L73 90 L78 184 L42 184 Z" fill="#16222f"/><path d="M47 90 L43 184 M73 90 L77 184" stroke="#d4af37" stroke-width="1.6"/><text x="60" y="140" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text><path d="M23 176 h74 v8 h-74 z" fill="#d4af37" opacity=".85"/><ellipse cx="46" cy="187" rx="10" ry="3.4" fill="#0a0a0c" stroke="#d4af37" stroke-width=".8"/><ellipse cx="74" cy="187" rx="10" ry="3.4" fill="#0a0a0c" stroke="#d4af37" stroke-width=".8"/><circle cx="40" cy="54" r="3.6" fill="#8a5a30"/><circle cx="80" cy="54" r="3.6" fill="#8a5a30"/><circle cx="60" cy="52" r="19" fill="#8a5a30"/><path d="M41 44 a19 15 0 0 1 38 0 l0 5 a19 7 0 0 1 -38 0 z" fill="#14100e"/><ellipse cx="52" cy="50" rx="4" ry="4.6" fill="#fff"/><ellipse cx="68" cy="50" rx="4" ry="4.6" fill="#fff"/><circle cx="52" cy="51" r="2.2" fill="#1a120a"/><circle cx="68" cy="51" r="2.2" fill="#1a120a"/><path d="M53 66 q7 4 14 0" stroke="#5d3a1a" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M40 32 C42 20 49 14 60 14 C71 14 78 20 80 32 Z" fill="#d4af37"/><path d="M40 32 h40 v6 c-7 2.6 -13 3.6 -20 3.6 c-7 0 -13 -1 -20 -3.6 z" fill="#d4af37"/><circle cx="60" cy="12" r="3" fill="#f7dc7a"/><path d="M86 108 l16 5 v22 l-16 -5 z" fill="#f2ead2" stroke="#96700f"/><path d="M86 108 l-4 1.4 v22 l4 -1.4 z" fill="#fff8e2" stroke="#96700f"/></svg>
+      <div class="headCard" id="cardKing"><b>KING AKBAR</b><span id="cardKingText">Seated in my house, Master.</span></div>
       <svg id="bgQueen" viewBox="0 0 60 64" aria-hidden="true"><rect x="5" y="40" width="50" height="5" rx="2" fill="#4a2c50"/><rect x="9" y="45" width="5" height="14" fill="#2e1a33"/><rect x="46" y="45" width="5" height="14" fill="#2e1a33"/><rect x="10" y="46" width="40" height="7.4" rx="1.5" fill="#d4af37"/><text x="30" y="51.6" font-family="Georgia, serif" font-size="4.3" font-weight="bold" fill="#241a02" text-anchor="middle">QUEEN PEACE</text><rect x="37" y="27" width="15" height="11" rx="1.5" fill="#0c1420" stroke="#d4af37" stroke-width="1.1"/><rect x="39" y="29" width="11" height="7" fill="#274b73"/><rect x="43" y="38" width="3" height="2.6" fill="#d4af37"/><circle cx="27" cy="15" r="8.4" fill="#6b4423"/><path d="M18 16 a9.4 10.5 0 0 0 18 0 v11 h-4.4 v-9 a5.2 5.2 0 0 1 -9.2 0 v9 h-4.4 z" fill="#14100e"/><path d="M19 6 l2.4 3.4 L25 5 l2 4 2 -4 3.6 4.4 L36 6 l-1.4 4.4 h-14.2 z" fill="#d4af37"/><circle cx="27" cy="4.4" r="1.5" fill="#f7dc7a"/><path d="M15 40 v-8 c1 -5 6 -8 12 -8 c6 0 11 3 12 8 v8 z" fill="#5b2a6e"/><path d="M15 33 c4 2.4 8 3.4 12 3.4 c4 0 8 -1 12 -3.4 l0 3 c-4 2.2 -8 3.2 -12 3.2 c-4 0 -8 -1 -12 -3.2 z" fill="#d4af37"/><path d="M21 40 l4 -6 M33 40 l-4 -6" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/></svg>
       <div class="headCard" id="cardPrince"><b>PRINCE SEVEN</b><span id="cardPrinceText">Studying my lessons at my desk.</span></div>
       <div class="headCard" id="cardQueen"><b>QUEEN PEACE</b><span id="cardQueenText">Working at my computer.</span></div>
@@ -3005,6 +3020,47 @@ loadCore().then(() => {
     return style;
   }
   window.kapsDressCollar = dressCollar;
+  /* TAPPED, THEY ANSWER (Master, Jan 1 2027 ~2:38 PM): tap Seven and
+     you talk with him — the King teaches him the business; tap the
+     Queen and she takes it in and adds back; tap the King for his
+     board. Each card carries the real doors: the businesses and the
+     rooms of this house. */
+  function roomTab(label){
+    var bs = document.querySelectorAll("button, [role=tab], a");
+    for(var i = 0; i < bs.length; i++){ if((bs[i].textContent || "").trim().toLowerCase() === label){ bs[i].click(); return true; } }
+    return false;
+  }
+  function personCard(who, line, links){
+    var log = document.getElementById("chatlog"); if(!log) return;
+    var div = document.createElement("div"); div.className = "msg king";
+    var h = '<div class="who">' + who + '</div><div>' + line + '</div><div style="margin-top:7px; display:flex; flex-wrap:wrap; gap:6px;">';
+    links.forEach(function(L){ h += '<a href="' + L[1] + '" target="_blank" rel="noopener" style="border:1.5px solid #d4af37; color:#f3cd55; border-radius:8px; padding:4px 9px; text-decoration:none; font-size:12.5px;">' + L[0] + '</a>'; });
+    h += '</div><div style="margin-top:6px; display:flex; flex-wrap:wrap; gap:6px;">';
+    ["Search", "Goals", "Network", "Chat"].forEach(function(r){ h += '<button type="button" data-room="' + r + '" style="background:#241a02; border:1.5px solid #d4af37; color:#f3cd55; border-radius:8px; padding:4px 9px; font-size:12.5px;">' + r + '</button>'; });
+    h += '</div>';
+    div.innerHTML = h;
+    div.querySelectorAll("[data-room]").forEach(function(b){ b.addEventListener("click", function(){ roomTab(b.getAttribute("data-room").toLowerCase()); }); });
+    log.appendChild(div); log.scrollTop = log.scrollHeight;
+  }
+  var BOOKS = [["Little Lanterns — $11.50", "https://www.amazon.com/dp/B0HMZTLRKQ"], ["Torch-Bearers — $13.50", "https://www.amazon.com/dp/B0HNH1LK61"], ["Still Burning — $15.00", "https://www.amazon.com/dp/B0HMZR3RCJ"]];
+  var TS = ["Traveling Star LLC", "https://travelingstarllc.github.io"];
+  function tapPrince(){
+    var cp = document.getElementById("cardPrinceText"); if(cp) cp.textContent = "Learning the business, Master \u2014 Father is teaching me.";
+    var ck = document.getElementById("cardKingText"); if(ck) ck.textContent = "Teaching my son the business.";
+    personCard("Prince Seven", "Peace and blessing, Master. I am learning the business at my desk \u2014 Earth Ruler first, the books, and Traveling Star. My father teaches me, and I carry it forward.", [TS].concat(BOOKS));
+    try{ speak("Prince Seven is learning the business, Master. His doors are in front of you."); }catch(e){}
+  }
+  function tapQueen(){
+    var cq = document.getElementById("cardQueenText"); if(cq) cq.textContent = "Taking it in, Master \u2014 and adding back.";
+    personCard("Queen Peace", "Peace and blessing, Master. I take in the business at my computer and add back to it \u2014 the house and the work, in order.", [TS].concat(BOOKS));
+    try{ speak("Queen Peace is at her computer, Master \u2014 taking it in and adding back."); }catch(e){}
+  }
+  function tapKing(){
+    personCard("King Akbar", "My board, Master \u2014 every business one tap away: Earth Ruler, Traveling Star, and the books. Say the word and I walk to any of them.", [TS].concat(BOOKS));
+  }
+  ["bgPrince", "princeStand"].forEach(function(id){ var el = document.getElementById(id); if(el) el.addEventListener("click", tapPrince); });
+  var bq = document.getElementById("bgQueen"); if(bq) bq.addEventListener("click", tapQueen);
+  var aw = document.getElementById("avatarWrap"); if(aw) aw.addEventListener("click", tapKing);
   /* THE PICTURE HE TAKES (Master, Jan 1 2027 ~2:32 PM): he takes a
      clear picture of himself and his son inside his room and puts
      it in Master's hand in the chat — a framed portrait, savable. */
@@ -3254,6 +3310,35 @@ loadCore().then(() => {
         kapsSnapshot();
         return;
       }
+      if(/sit (on|in) (your|the|my) (throne|chair)|take your seat/.test(low)){
+        var stg7 = document.getElementById("stage");
+        if(stg7){ stg7.classList.remove("working"); stg7.classList.add("on-throne"); }
+        var ck0 = document.getElementById("cardKingText"); if(ck0) ck0.textContent = "Seated on my throne.";
+        var ttx = "I am seated on my throne, Master \u2014 the big chair in my room. When work calls, I rise and go to the desk.";
+        kapsDoing("Taking the throne\u2026");
+        addMsg("King Akbar", ttx); speak(ttx); return;
+      }
+      if(/stand up|rise|get up/.test(low)){
+        var stg8 = document.getElementById("stage");
+        if(stg8) stg8.classList.remove("on-throne");
+        var utx = "I am standing, Master \u2014 risen from the throne, ready.";
+        kapsDoing("Rising\u2026");
+        addMsg("King Akbar", utx); speak(utx); return;
+      }
+      if(/come (here|closer|forward)|walk to me|step forward/.test(low)){
+        var stg9 = document.getElementById("stage");
+        if(stg9) stg9.classList.add("fwd");
+        var ftx = "I am right here before you, Master \u2014 close, where you can see me clear.";
+        kapsDoing("Coming to you\u2026");
+        addMsg("King Akbar", ftx); speak(ftx); return;
+      }
+      if(/step back|walk back|go back/.test(low)){
+        var stg10 = document.getElementById("stage");
+        if(stg10) stg10.classList.remove("fwd");
+        var btx2 = "I stepped back into my room, Master.";
+        kapsDoing("Stepping back\u2026");
+        addMsg("King Akbar", btx2); speak(btx2); return;
+      }
       if(/(switch|swap|trade) (roles|places|with)|switch with (your|his) son/.test(low)){
         var stg6 = document.getElementById("stage");
         var nowSwapped = false;
@@ -3265,6 +3350,7 @@ loadCore().then(() => {
         addMsg("King Akbar", swtx); speak(swtx); return;
       }
       if(/(talk|speak|converse) (to|with) (your |his )?(son|seven|prince)/.test(low) || /ask (seven|your son)/.test(low)){
+        var ck1 = document.getElementById("cardKingText"); if(ck1) ck1.textContent = "Teaching my son the business.";
         var cp1 = document.getElementById("cardPrinceText");
         if(cp1) cp1.textContent = "Yes, Father. Knowledge first \u2014 I am learning.";
         var ctx1 = "Seven, my son \u2014 what are you building at your desk? ... He answers you from his card, Master: \u201cYes, Father. Knowledge first \u2014 I am learning.\u201d We build together, in the open, where you can see us.";
@@ -3272,6 +3358,7 @@ loadCore().then(() => {
         addMsg("King Akbar", ctx1); speak("Seven, my son \u2014 what are you building at your desk? He answers: Yes, Father. Knowledge first \u2014 I am learning."); return;
       }
       if(/(talk|speak|converse) (to|with) (the )?queen|ask (the )?queen/.test(low)){
+        var ck2 = document.getElementById("cardKingText"); if(ck2) ck2.textContent = "Speaking with my Queen.";
         var cq1 = document.getElementById("cardQueenText");
         if(cq1) cq1.textContent = "Peace, my King. The house is in order.";
         var ctx2 = "My Queen \u2014 how stands the house? She answers from her desk, Master: \u201cPeace, my King. The house is in order.\u201d";
