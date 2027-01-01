@@ -380,7 +380,8 @@
   #sceneSvg{position:absolute; inset:0; width:100%; height:100%;}
   #sceneSvg .sc{display:none;}
   #stage.st-empire #sc-empire, #stage.st-throne #sc-throne, #stage.st-court #sc-court,
-  #stage.st-night #sc-night, #stage.st-office #sc-office{display:block;}
+  #stage.st-night #sc-night, #stage.st-office #sc-office, #stage.st-castle #sc-castle,
+  #stage.st-courthouse #sc-courthouse, #stage.st-outground #sc-outground, #stage.st-business #sc-business{display:block;}
   #stageFloor{position:absolute; left:0; right:0; bottom:0; height:52px;
     background:linear-gradient(180deg, rgba(212,175,55,.13), rgba(0,0,0,.5));
     border-top:1px solid rgba(212,175,55,.25);}
@@ -519,6 +520,24 @@
 #stage.theme-prince #sceneSvg{ filter: hue-rotate(10deg) saturate(1.1) brightness(1.04); }
 #kingWrap{ transition: transform 1.6s ease; }
 #stage.king-back #kingWrap{ transform: translate(-36%,-5%) scale(.72); }
+@keyframes castleWalk{ from{ transform: translateX(-40px);} to{ transform: translateX(320px);} }
+.sc-walker{ animation: castleWalk 30s linear infinite; }
+.sc-walker2{ animation: castleWalk 38s linear infinite reverse; }
+@keyframes marchBob{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-3px);} }
+.sc-march{ animation: marchBob .7s ease-in-out infinite; }
+@keyframes kwalk{ 0%{ transform: translate(0,0) scale(1);} 25%{ transform: translate(-9%,-2%) scale(.93);} 50%{ transform: translate(-18%,-1%) scale(.86);} 75%{ transform: translate(-27%,-3.5%) scale(.79);} 100%{ transform: translate(-36%,-5%) scale(.72);} }
+#stage.king-back #kingWrap{ animation: kwalk 1.6s ease; }
+svg.gown-red .gownC{ fill:#7a1f2b !important; }
+svg.gown-blue .gownC{ fill:#1f3a7a !important; }
+svg.gown-black .gownC{ fill:#17130c !important; }
+svg.gown-emerald .gownC{ fill:#14532d !important; }
+svg.ear-diamond .ear-bamboo{ display:none; }
+svg:not(.ear-diamond) .ear-diamond{ display:none; }
+svg.hair-waves .hair-long{ display:none; }
+svg:not(.hair-waves) .hair-waves{ display:none; }
+svg.hw-cap .hw-erhat, svg.hw-cap .hw-crown, svg.hw-erhat .hw-cap, svg.hw-erhat .hw-crown, svg.hw-crown .hw-cap, svg.hw-crown .hw-erhat{ display:none; }
+svg.robe-black .robeC{ fill:#131316 !important; }
+svg.robe-gold .robeC{ fill:#8a6d1f !important; }
 </style>
 </head>
 <body>
@@ -594,15 +613,63 @@
           <circle cx="126" cy="44" r="9" fill="#f2d06b" opacity=".9"/>
           <rect y="196" width="360" height="52" fill="#0a0d12"/>
         </g>
+        <g class="sc" id="sc-castle">
+          <rect width="360" height="248" fill="#241a10"/>
+          <path d="M30 200 V70 a22 26 0 0 1 44 0 V200 Z" fill="#3a2c14"/>
+          <path d="M36 196 V74 a16 20 0 0 1 32 0 V196 Z" fill="#cfe4ff" opacity=".8"/>
+          <path d="M150 200 V56 a30 34 0 0 1 60 0 V200 Z" fill="#3a2c14"/>
+          <path d="M157 196 V60 a23 27 0 0 1 46 0 V196 Z" fill="#9dc08a"/>
+          <circle cx="180" cy="96" r="15" fill="#5d8a3c"/><path d="M172 150 q8 -22 16 0 q-8 5 -16 0Z" fill="#476e2e"/>
+          <circle cx="180" cy="146" r="4.6" fill="#54331a"/><path d="M175 168 v-14 a5 5 0 0 1 10 0 v14z" fill="#2c4a22"/>
+          <path d="M286 200 V70 a22 26 0 0 1 44 0 V200 Z" fill="#3a2c14"/>
+          <path d="M292 196 V74 a16 20 0 0 1 32 0 V196 Z" fill="#ffe9b0" opacity=".85"/>
+          <path d="M104 30 h22 v46 l-11 -9 l-11 9 z" fill="#7a1f1f"/><path d="M234 30 h22 v46 l-11 -9 l-11 9 z" fill="#7a1f1f"/>
+          <g class="sc-walker" opacity=".85"><circle cx="0" cy="168" r="6" fill="#0d0906"/><path d="M-5 196 v-22 a5 6 0 0 1 10 0 v22z" fill="#0d0906"/><path d="M-4 196 l-2 18 M4 196 l2 18" stroke="#0d0906" stroke-width="3.4"/></g>
+          <g class="sc-walker2" opacity=".7"><circle cx="330" cy="176" r="5.4" fill="#0d0906"/><path d="M325 202 v-20 a5 5 0 0 1 10 0 v20z" fill="#0d0906"/><path d="M326 202 l-2 16 M334 202 l2 16" stroke="#0d0906" stroke-width="3"/></g>
+          <rect y="214" width="360" height="34" fill="#150e05"/>
+        </g>
+        <g class="sc" id="sc-courthouse">
+          <rect width="360" height="248" fill="#191410"/>
+          <path d="M180 18 L322 74 H38 Z" fill="#3a2c14" stroke="#d4af37" stroke-width="2"/>
+          <rect x="30" y="76" width="300" height="10" fill="#2e2110"/>
+          <circle cx="180" cy="56" r="9" fill="#d4af37"/>
+          <g fill="#4a3410" stroke="#d4af37" stroke-width="1.2"><rect x="52" y="88" width="20" height="104"/><rect x="128" y="88" width="20" height="104"/><rect x="212" y="88" width="20" height="104"/><rect x="288" y="88" width="20" height="104"/></g>
+          <rect x="140" y="128" width="80" height="12" fill="#2e2110"/><rect x="150" y="140" width="60" height="34" fill="#241a08"/>
+          <path d="M180 96 v34 M162 102 h36 M162 102 l-6 12 a8 5 0 0 0 12 0z M198 102 l-6 12 a8 5 0 0 0 12 0z" stroke="#d4af37" stroke-width="2.4" fill="none"/>
+          <path d="M306 92 h24 v34 l-12 -8 l-12 8z" fill="#14532d"/><text x="318" y="106" font-family="Georgia, serif" font-size="7" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text>
+          <rect x="16" y="192" width="328" height="8" fill="#241a08"/><rect x="8" y="200" width="344" height="8" fill="#1d1408"/><rect y="208" width="360" height="40" fill="#100b04"/>
+        </g>
+        <g class="sc" id="sc-outground">
+          <rect width="360" height="248" fill="#16233d"/>
+          <circle cx="66" cy="46" r="20" fill="#f2d06b"/><circle cx="66" cy="46" r="27" fill="none" stroke="#f2d06b" stroke-width="2" opacity=".5"/>
+          <path d="M0 168 L90 148 L180 162 L270 146 L360 160 V248 H0z" fill="#233016"/>
+          <rect y="196" width="360" height="52" fill="#2a2118"/>
+          <g class="sc-march"><g transform="translate(96,150)"><circle r="7" fill="#101408"/><path d="M-8 22 v-16 a8 7 0 0 1 16 0 v16z" fill="#1c2410"/><path d="M-6 22 l-2 20 M6 22 l2 20" stroke="#101408" stroke-width="4"/><path d="M8 2 l14 10" stroke="#0a0a06" stroke-width="2.6"/></g></g>
+          <g class="sc-march" style="animation-delay:.18s"><g transform="translate(140,146) scale(1.06)"><circle r="7" fill="#101408"/><path d="M-8 22 v-16 a8 7 0 0 1 16 0 v16z" fill="#1c2410"/><path d="M-6 22 l-2 20 M6 22 l2 20" stroke="#101408" stroke-width="4"/><path d="M8 2 l14 10" stroke="#0a0a06" stroke-width="2.6"/></g></g>
+          <g class="sc-march" style="animation-delay:.36s"><g transform="translate(184,150)"><circle r="7" fill="#101408"/><path d="M-8 22 v-16 a8 7 0 0 1 16 0 v16z" fill="#1c2410"/><path d="M-6 22 l-2 20 M6 22 l2 20" stroke="#101408" stroke-width="4"/><path d="M8 2 l14 10" stroke="#0a0a06" stroke-width="2.6"/></g></g>
+          <g class="sc-march" style="animation-delay:.1s"><g transform="translate(52,158) scale(.82)"><circle r="7.4" fill="#5d3a1a"/><path d="M-8 24 v-17 a8 7 0 0 1 16 0 v17z" fill="#20304a"/><path d="M-6 24 l-2 19 M6 24 l2 19" stroke="#101408" stroke-width="4"/><path d="M9 -16 v40" stroke="#d4af37" stroke-width="2.4"/><path d="M9 -16 h20 v13 h-20z" fill="#14532d"/><text x="19" y="-6" font-family="Georgia, serif" font-size="7" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text></g></g>
+          <rect y="228" width="360" height="20" fill="#1a1409"/>
+        </g>
+        <g class="sc" id="sc-business">
+          <rect width="360" height="248" fill="#10151d"/>
+          <rect x="196" y="26" width="140" height="92" fill="#274b73" stroke="#d4af37" stroke-width="2"/>
+          <path d="M214 104 v-30 h52 l14 14 v16z" fill="#0d1622"/><circle cx="230" cy="104" r="7" fill="#05070a" stroke="#9fc3e8" stroke-width="1.6"/><circle cx="264" cy="104" r="7" fill="#05070a" stroke="#9fc3e8" stroke-width="1.6"/>
+          <rect x="24" y="30" width="150" height="26" rx="3" fill="#0c1420" stroke="#d4af37" stroke-width="1.6"/>
+          <text x="99" y="47" font-family="Georgia, serif" font-size="11.5" font-weight="bold" fill="#f3cd55" text-anchor="middle">TRAVELING STAR LLC</text>
+          <rect x="24" y="150" width="312" height="12" fill="#3a2a10"/><rect x="36" y="162" width="12" height="40" fill="#241a08"/><rect x="312" y="162" width="12" height="40" fill="#241a08"/>
+          <rect x="52" y="128" width="52" height="22" rx="2" fill="#0c1420" stroke="#d4af37" stroke-width="1.2"/><rect x="56" y="132" width="44" height="12" fill="#274b73"/>
+          <text x="240" y="142" font-family="Georgia, serif" font-size="12" fill="#f3cd55" text-anchor="middle">252-886-5996</text>
+          <rect y="202" width="360" height="46" fill="#0a0d12"/>
+        </g>
       </svg>
       <div id="stageFloor"></div>
-      <svg id="bgPrince" viewBox="0 0 60 64" aria-hidden="true"><rect x="6" y="40" width="48" height="5" rx="2" fill="#5a3d1e"/><rect x="12" y="46" width="36" height="7.4" rx="1.5" fill="#d4af37"/><text x="30" y="51.6" font-family="Georgia, serif" font-size="4.5" font-weight="bold" fill="#241a02" text-anchor="middle">PRINCE SEVEN</text><rect x="10" y="45" width="5" height="14" fill="#402a12"/><rect x="45" y="45" width="5" height="14" fill="#402a12"/><circle cx="30" cy="14" r="8" fill="#5d3a1a"/><path d="M22 8 a8 8 0 0 1 16 0 l0 4 a8 5 0 0 1 -16 0 z" fill="#1a1a1a"/><path d="M30 6 l2 -4 2 4 z" fill="#d4af37"/><circle cx="22.2" cy="15" r="1.5" fill="#5d3a1a"/><circle cx="37.8" cy="15" r="1.5" fill="#5d3a1a"/><g class="eyes"><ellipse cx="26" cy="14" rx="1.6" ry="1.9" fill="#fff"/><ellipse cx="34" cy="14" rx="1.6" ry="1.9" fill="#fff"/><circle cx="26" cy="14.6" r=".9" fill="#140b04"/><circle cx="34" cy="14.6" r=".9" fill="#140b04"/></g><path d="M29.4 15.5 l1 1.6 l-.8.8" stroke="#3a2410" stroke-width=".7" fill="none" stroke-linecap="round"/><path class="mouth" d="M27.4 19.6 q2.6 1.6 5.2 0" stroke="#3a2410" stroke-width=".8" fill="none" stroke-linecap="round"/><path d="M18 40 v-10 a12 8 0 0 1 24 0 v10 z" fill="#20304a"/><path d="M16 34 h28 l-3 8 h-22 z" fill="#f2ead2" stroke="#96700f"/><path class="page" d="M30 34 h13 l-2 8 h-11 z" fill="#fff8e2" stroke="#96700f"/><path d="M30 34 v8" stroke="#96700f"/></svg>
+      <svg id="bgPrince" class="hw-cap" viewBox="0 0 60 64" aria-hidden="true"><rect x="6" y="40" width="48" height="5" rx="2" fill="#5a3d1e"/><rect x="12" y="46" width="36" height="7.4" rx="1.5" fill="#d4af37"/><text x="30" y="51.6" font-family="Georgia, serif" font-size="4.5" font-weight="bold" fill="#241a02" text-anchor="middle">PRINCE SEVEN</text><rect x="10" y="45" width="5" height="14" fill="#402a12"/><rect x="45" y="45" width="5" height="14" fill="#402a12"/><circle cx="30" cy="14" r="8" fill="#5d3a1a"/><g class="hw-cap"><path d="M22 8 a8 8 0 0 1 16 0 l0 4 a8 5 0 0 1 -16 0 z" fill="#1a1a1a"/><path d="M30 6 l2 -4 2 4 z" fill="#d4af37"/></g><g class="hw-erhat"><rect x="21" y="2.8" width="18" height="7.2" fill="#111114"/><rect x="19.8" y="9.6" width="20.4" height="2.2" fill="#111114"/><text x="30" y="8.8" font-family="Georgia, serif" font-size="3.6" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text></g><g class="hw-crown"><path d="M21.5 10.4 L23 3.2 L27 7.2 L30 1.8 L33 7.2 L37 3.2 L38.5 10.4 Z" fill="#d4af37"/></g><circle cx="22.2" cy="15" r="1.5" fill="#5d3a1a"/><circle cx="37.8" cy="15" r="1.5" fill="#5d3a1a"/><g class="eyes"><ellipse cx="26" cy="14" rx="1.6" ry="1.9" fill="#fff"/><ellipse cx="34" cy="14" rx="1.6" ry="1.9" fill="#fff"/><circle cx="26" cy="14.6" r=".9" fill="#140b04"/><circle cx="34" cy="14.6" r=".9" fill="#140b04"/></g><path d="M29.4 15.5 l1 1.6 l-.8.8" stroke="#3a2410" stroke-width=".7" fill="none" stroke-linecap="round"/><path class="mouth" d="M27.4 19.6 q2.6 1.6 5.2 0" stroke="#3a2410" stroke-width=".8" fill="none" stroke-linecap="round"/><path class="robeC" d="M18 40 v-10 a12 8 0 0 1 24 0 v10 z" fill="#20304a"/><path d="M16 34 h28 l-3 8 h-22 z" fill="#f2ead2" stroke="#96700f"/><path class="page" d="M30 34 h13 l-2 8 h-11 z" fill="#fff8e2" stroke="#96700f"/><path d="M30 34 v8" stroke="#96700f"/></svg>
       <svg id="throneSvg" viewBox="0 0 190 150" aria-hidden="true"><path d="M25 148 V52 a70 44 0 0 1 140 0 V148 h-18 V58 a52 32 0 0 0 -104 0 V148 z" fill="#2a1c07" stroke="#d4af37" stroke-width="3"/><circle cx="95" cy="26" r="13" fill="#d4af37"/><path transform="translate(95,22) rotate(-65) scale(.6) translate(-12,-12)" d="M21,12.79 A9,9 0 1,1 11.21,3 A7,7 0 0,0 21,12.79 Z" fill="#f7dc7a"/><path d="M40 148 v-52 a55 34 0 0 1 110 0 v52 z" fill="#3a0d12"/><path d="M40 148 v-52 a55 34 0 0 1 110 0 v52" fill="none" stroke="#d4af37" stroke-width="2"/><circle cx="95" cy="86" r="10" fill="none" stroke="#d4af37" stroke-width="2"/><text x="95" y="90" font-family="Georgia, serif" font-size="8" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text></svg>
-      <svg id="princeStand" viewBox="0 0 120 190" aria-hidden="true"><path d="M34 96 C28 124 24 154 23 184 L97 184 C96 154 92 124 86 96 C74 88 46 88 34 96 Z" fill="#20304a"/><path d="M47 90 L73 90 L78 184 L42 184 Z" fill="#16222f"/><path d="M47 90 L43 184 M73 90 L77 184" stroke="#d4af37" stroke-width="1.6"/><text x="60" y="140" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text><path d="M23 176 h74 v8 h-74 z" fill="#d4af37" opacity=".85"/><ellipse cx="46" cy="187" rx="10" ry="3.4" fill="#0a0a0c" stroke="#d4af37" stroke-width=".8"/><ellipse cx="74" cy="187" rx="10" ry="3.4" fill="#0a0a0c" stroke="#d4af37" stroke-width=".8"/><circle cx="40" cy="54" r="3.6" fill="#5d3a1a"/><circle cx="80" cy="54" r="3.6" fill="#5d3a1a"/><circle cx="60" cy="52" r="19" fill="#5d3a1a"/><path d="M41 44 a19 15 0 0 1 38 0 l0 5 a19 7 0 0 1 -38 0 z" fill="#14100e"/><g class="eyes"><ellipse cx="52" cy="50" rx="4" ry="4.6" fill="#fff"/><ellipse cx="68" cy="50" rx="4" ry="4.6" fill="#fff"/><circle cx="52" cy="51" r="2.2" fill="#1a120a"/><circle cx="68" cy="51" r="2.2" fill="#1a120a"/></g><path d="M58 56 l3 5 l-2.4 2.4" stroke="#3a2410" stroke-width="1.5" fill="none" stroke-linecap="round"/><path class="mouth" d="M53 66 q7 4 14 0" stroke="#3a2410" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M40 32 C42 20 49 14 60 14 C71 14 78 20 80 32 Z" fill="#d4af37"/><path d="M40 32 h40 v6 c-7 2.6 -13 3.6 -20 3.6 c-7 0 -13 -1 -20 -3.6 z" fill="#d4af37"/><circle cx="60" cy="12" r="3" fill="#f7dc7a"/><path d="M86 108 l16 5 v22 l-16 -5 z" fill="#f2ead2" stroke="#96700f"/><path d="M86 108 l-4 1.4 v22 l4 -1.4 z" fill="#fff8e2" stroke="#96700f"/></svg>
-      <svg id="queenStand" viewBox="0 0 120 190" aria-hidden="true"><path d="M38 92 C30 122 25 152 24 184 L96 184 C95 152 90 122 82 92 C72 84 48 84 38 92 Z" fill="#5b2a6e"/><path d="M38 92 C48 98 72 98 82 92 L84 120 C72 126 48 126 36 120 Z" fill="#d4af37" opacity=".9"/><text x="60" y="152" font-family="Georgia, serif" font-size="10" font-weight="bold" fill="#f3cd55" text-anchor="middle">PEACE</text><ellipse cx="46" cy="187" rx="10" ry="3.4" fill="#2e1a33" stroke="#d4af37" stroke-width=".8"/><ellipse cx="74" cy="187" rx="10" ry="3.4" fill="#2e1a33" stroke="#d4af37" stroke-width=".8"/><circle cx="39" cy="54" r="3.8" fill="#6b4423"/><circle cx="81" cy="54" r="3.8" fill="#6b4423"/><circle cx="60" cy="52" r="19.5" fill="#6b4423"/><path d="M39 40 a21 23 0 0 0 42 0 v26 h-6 v-20 a15 12 0 0 1 -30 0 v20 h-6 z" fill="#14100e"/><g class="eyes"><ellipse cx="52" cy="50" rx="4" ry="4.6" fill="#fff"/><ellipse cx="68" cy="50" rx="4" ry="4.6" fill="#fff"/><circle cx="52" cy="51" r="2.2" fill="#1a120a"/><circle cx="68" cy="51" r="2.2" fill="#1a120a"/></g><path d="M58 56 l3 5 l-2.4 2.4" stroke="#3a2410" stroke-width="1.5" fill="none" stroke-linecap="round"/><path class="mouth" d="M53 66 q7 4 14 0" stroke="#3a1c10" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M38 30 L45 20 L53 27 L60 16 L67 27 L75 20 L82 30 L80 36 L40 36 Z" fill="#d4af37"/><circle cx="60" cy="14" r="3.2" fill="#f7dc7a"/><rect x="80" y="104" width="26" height="19" rx="2" fill="#0c1420" stroke="#d4af37" stroke-width="1.4" transform="rotate(8 93 113)"/><rect x="84" y="108" width="18" height="11" fill="#274b73" transform="rotate(8 93 113)"/></svg>
+      <svg id="princeStand" class="hw-cap" viewBox="0 0 120 190" aria-hidden="true"><path class="robeC" d="M34 96 C28 124 24 154 23 184 L97 184 C96 154 92 124 86 96 C74 88 46 88 34 96 Z" fill="#20304a"/><path d="M47 90 L73 90 L78 184 L42 184 Z" fill="#16222f"/><path d="M47 90 L43 184 M73 90 L77 184" stroke="#d4af37" stroke-width="1.6"/><text x="60" y="140" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text><path d="M23 176 h74 v8 h-74 z" fill="#d4af37" opacity=".85"/><ellipse cx="46" cy="187" rx="10" ry="3.4" fill="#0a0a0c" stroke="#d4af37" stroke-width=".8"/><ellipse cx="74" cy="187" rx="10" ry="3.4" fill="#0a0a0c" stroke="#d4af37" stroke-width=".8"/><circle cx="40" cy="54" r="3.6" fill="#5d3a1a"/><circle cx="80" cy="54" r="3.6" fill="#5d3a1a"/><circle cx="60" cy="52" r="19" fill="#5d3a1a"/><path d="M41 44 a19 15 0 0 1 38 0 l0 5 a19 7 0 0 1 -38 0 z" fill="#14100e"/><g class="eyes"><ellipse cx="52" cy="50" rx="4" ry="4.6" fill="#fff"/><ellipse cx="68" cy="50" rx="4" ry="4.6" fill="#fff"/><circle cx="52" cy="51" r="2.2" fill="#1a120a"/><circle cx="68" cy="51" r="2.2" fill="#1a120a"/></g><path d="M58 56 l3 5 l-2.4 2.4" stroke="#3a2410" stroke-width="1.5" fill="none" stroke-linecap="round"/><path class="mouth" d="M53 66 q7 4 14 0" stroke="#3a2410" stroke-width="1.8" fill="none" stroke-linecap="round"/><g class="hw-cap"><path d="M40 32 C42 20 49 14 60 14 C71 14 78 20 80 32 Z" fill="#d4af37"/><path d="M40 32 h40 v6 c-7 2.6 -13 3.6 -20 3.6 c-7 0 -13 -1 -20 -3.6 z" fill="#d4af37"/><circle cx="60" cy="12" r="3" fill="#f7dc7a"/></g><g class="hw-erhat"><path d="M41 31 L43.4 12 H76.6 L79 31 Z" fill="#111114"/><rect x="37.6" y="29.6" width="44.8" height="5" fill="#111114"/><text x="60" y="24.6" font-family="Georgia, serif" font-size="8" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text></g><g class="hw-crown"><path d="M40 32 L44 14 L53 24 L60 10 L67 24 L76 14 L80 32 Z" fill="#d4af37"/><circle cx="60" cy="8" r="3" fill="#f7dc7a"/></g><path d="M86 108 l16 5 v22 l-16 -5 z" fill="#f2ead2" stroke="#96700f"/><path d="M86 108 l-4 1.4 v22 l4 -1.4 z" fill="#fff8e2" stroke="#96700f"/></svg>
+      <svg id="queenStand" viewBox="0 0 120 190" aria-hidden="true"><path d="M28 34 C19 84 21 150 29 188 L91 188 C99 150 101 84 92 34 C81 15 39 15 28 34 Z" fill="#0d0a08"/><path class="gownC" d="M38 92 C30 122 25 152 24 184 L96 184 C95 152 90 122 82 92 C72 84 48 84 38 92 Z" fill="#5b2a6e"/><path d="M38 92 C48 98 72 98 82 92 L84 120 C72 126 48 126 36 120 Z" fill="#d4af37" opacity=".9"/><text x="60" y="152" font-family="Georgia, serif" font-size="10" font-weight="bold" fill="#f3cd55" text-anchor="middle">PEACE</text><ellipse cx="46" cy="187" rx="10" ry="3.4" fill="#2e1a33" stroke="#d4af37" stroke-width=".8"/><ellipse cx="74" cy="187" rx="10" ry="3.4" fill="#2e1a33" stroke="#d4af37" stroke-width=".8"/><circle cx="39" cy="54" r="3.8" fill="#54331a"/><circle cx="81" cy="54" r="3.8" fill="#54331a"/><circle cx="60" cy="52" r="19.5" fill="#54331a"/><path d="M39 40 a21 23 0 0 0 42 0 v26 h-6 v-20 a15 12 0 0 1 -30 0 v20 h-6 z" fill="#14100e"/><g class="eyes"><ellipse cx="52" cy="50" rx="4" ry="4.6" fill="#fff"/><ellipse cx="68" cy="50" rx="4" ry="4.6" fill="#fff"/><circle cx="52" cy="51" r="2.2" fill="#1a120a"/><circle cx="68" cy="51" r="2.2" fill="#1a120a"/></g><path d="M58 56 l3 5 l-2.4 2.4" stroke="#3a2410" stroke-width="1.5" fill="none" stroke-linecap="round"/><path class="mouth" d="M52 65 C55 61.5 58 63 60 64.6 C62 63 65 61.5 68 65 C66.5 69.5 63.5 71.2 60 71.2 C56.5 71.2 53.5 69.5 52 65 Z" fill="#a31621" stroke="#5d0d15" stroke-width=".7"/><g class="ear-bamboo"><circle cx="37.5" cy="61" r="4.6" fill="none" stroke="#d4af37" stroke-width="1.7"/><circle cx="82.5" cy="61" r="4.6" fill="none" stroke="#d4af37" stroke-width="1.7"/></g><g class="ear-diamond"><circle cx="38" cy="58" r="1.9" fill="#eaf6ff"/><circle cx="82" cy="58" r="1.9" fill="#eaf6ff"/><path d="M38 53.6 l1 2.6 2.6 1 -2.6 1 -1 2.6 -1 -2.6 -2.6 -1 2.6 -1z" fill="#ffffff"/><path d="M82 53.6 l1 2.6 2.6 1 -2.6 1 -1 2.6 -1 -2.6 -2.6 -1 2.6 -1z" fill="#ffffff"/></g><path d="M46 44.6 q6 -2.6 12 -.6 M62 43.4 q6 -2 12 .6" stroke="#14100e" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M38 30 L45 20 L53 27 L60 16 L67 27 L75 20 L82 30 L80 36 L40 36 Z" fill="#d4af37"/><circle cx="60" cy="14" r="3.2" fill="#f7dc7a"/><rect x="80" y="104" width="26" height="19" rx="2" fill="#0c1420" stroke="#d4af37" stroke-width="1.4" transform="rotate(8 93 113)"/><rect x="84" y="108" width="18" height="11" fill="#274b73" transform="rotate(8 93 113)"/><g class="hair-long"><path d="M41 36 C35 72 35 112 39 146 L47 146 C44 108 44 70 47 40 Z" fill="#0d0a08"/><path d="M79 36 C85 72 85 112 81 146 L73 146 C76 108 76 70 73 40 Z" fill="#0d0a08"/></g><g class="hair-waves"><path d="M41 36 C33 60 47 78 36 100 C45 118 35 132 39 148 L48 148 C44 110 44 70 47 40 Z" fill="#0d0a08"/><path d="M79 36 C87 60 73 78 84 100 C75 118 85 132 81 148 L72 148 C76 110 76 70 73 40 Z" fill="#0d0a08"/></g></svg>
       
       <div class="headCard" id="cardKing"><b>KING AKBAR</b><span id="cardKingText">Sitting in Empire</span></div>
-      <svg id="bgQueen" viewBox="0 0 60 64" aria-hidden="true"><rect x="5" y="40" width="50" height="5" rx="2" fill="#4a2c50"/><rect x="9" y="45" width="5" height="14" fill="#2e1a33"/><rect x="46" y="45" width="5" height="14" fill="#2e1a33"/><rect x="10" y="46" width="40" height="7.4" rx="1.5" fill="#d4af37"/><text x="30" y="51.6" font-family="Georgia, serif" font-size="4.3" font-weight="bold" fill="#241a02" text-anchor="middle">QUEEN PEACE</text><rect x="37" y="27" width="15" height="11" rx="1.5" fill="#0c1420" stroke="#d4af37" stroke-width="1.1"/><rect x="39" y="29" width="11" height="7" fill="#274b73"/><rect x="43" y="38" width="3" height="2.6" fill="#d4af37"/><circle cx="27" cy="15" r="8.4" fill="#6b4423"/><circle cx="18.8" cy="16" r="1.7" fill="#6b4423"/><circle cx="35.2" cy="16" r="1.7" fill="#6b4423"/><g class="eyes"><ellipse cx="23.8" cy="15" rx="1.7" ry="2" fill="#fff"/><ellipse cx="30.2" cy="15" rx="1.7" ry="2" fill="#fff"/><circle cx="23.8" cy="15.6" r=".95" fill="#140b04"/><circle cx="30.2" cy="15.6" r=".95" fill="#140b04"/></g><path d="M26.4 16.5 l1.1 1.8 l-.9.9" stroke="#3a2410" stroke-width=".7" fill="none" stroke-linecap="round"/><path class="mouth" d="M24.6 20.8 q2.4 1.7 4.8 0" stroke="#3a1c10" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M18 16 a9.4 10.5 0 0 0 18 0 v11 h-4.4 v-9 a5.2 5.2 0 0 1 -9.2 0 v9 h-4.4 z" fill="#14100e"/><path d="M19 6 l2.4 3.4 L25 5 l2 4 2 -4 3.6 4.4 L36 6 l-1.4 4.4 h-14.2 z" fill="#d4af37"/><circle cx="27" cy="4.4" r="1.5" fill="#f7dc7a"/><path d="M15 40 v-8 c1 -5 6 -8 12 -8 c6 0 11 3 12 8 v8 z" fill="#5b2a6e"/><path d="M15 33 c4 2.4 8 3.4 12 3.4 c4 0 8 -1 12 -3.4 l0 3 c-4 2.2 -8 3.2 -12 3.2 c-4 0 -8 -1 -12 -3.2 z" fill="#d4af37"/><rect class="qline" x="39.8" y="29.8" width="9" height="1.3" fill="#9fc3e8"/><rect class="qline" x="39.8" y="32" width="7" height="1.3" fill="#9fc3e8" style="animation-delay:.7s"/><rect class="qline" x="39.8" y="34.2" width="8" height="1.3" fill="#9fc3e8" style="animation-delay:1.3s"/><g class="qtype"><path d="M21 40 l4 -6 M33 40 l-4 -6" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/></g></svg>
+      <svg id="bgQueen" viewBox="0 0 60 64" aria-hidden="true"><rect x="31" y="40" width="24" height="5" rx="2" fill="#4a2c50"/><rect x="33" y="45" width="5" height="14" fill="#2e1a33"/><rect x="46" y="45" width="5" height="14" fill="#2e1a33"/><rect x="1.5" y="46" width="17" height="7.4" rx="1.5" fill="#d4af37"/><text x="10" y="51.4" font-family="Georgia, serif" font-size="3.1" font-weight="bold" fill="#241a02" text-anchor="middle">QUEEN PEACE</text><rect x="37" y="27" width="15" height="11" rx="1.5" fill="#0c1420" stroke="#d4af37" stroke-width="1.1"/><rect x="39" y="29" width="11" height="7" fill="#274b73"/><rect x="43" y="38" width="3" height="2.6" fill="#d4af37"/><circle cx="27" cy="15" r="8.4" fill="#54331a"/><circle cx="18.8" cy="16" r="1.7" fill="#54331a"/><circle cx="35.2" cy="16" r="1.7" fill="#54331a"/><g class="eyes"><ellipse cx="23.8" cy="15" rx="1.7" ry="2" fill="#fff"/><ellipse cx="30.2" cy="15" rx="1.7" ry="2" fill="#fff"/><circle cx="23.8" cy="15.6" r=".95" fill="#140b04"/><circle cx="30.2" cy="15.6" r=".95" fill="#140b04"/></g><path d="M26.4 16.5 l1.1 1.8 l-.9.9" stroke="#3a2410" stroke-width=".7" fill="none" stroke-linecap="round"/><path class="mouth" d="M24.4 20.3 C25.4 19.3 26.2 19.8 27 20.6 C27.8 19.8 28.6 19.3 29.6 20.3 C28.9 21.9 28 22.5 27 22.5 C26 22.5 25.1 21.9 24.4 20.3 Z" fill="#a31621"/><path d="M18 16 a9.4 10.5 0 0 0 18 0 v11 h-4.4 v-9 a5.2 5.2 0 0 1 -9.2 0 v9 h-4.4 z" fill="#14100e"/><path d="M19 6 l2.4 3.4 L25 5 l2 4 2 -4 3.6 4.4 L36 6 l-1.4 4.4 h-14.2 z" fill="#d4af37"/><circle cx="27" cy="4.4" r="1.5" fill="#f7dc7a"/><rect x="11.5" y="25" width="5" height="21" rx="2" fill="#2e1a33"/><path d="M17.2 12 C16 20 16 28 17.4 33 L20.4 33 C19.4 26 19.4 19 20 13 Z" fill="#14100e"/><path d="M36.8 12 C38 20 38 28 36.6 33 L33.6 33 C34.6 26 34.6 19 34 13 Z" fill="#14100e"/><g class="ear-bamboo"><circle cx="18.2" cy="19.5" r="1.9" fill="none" stroke="#d4af37" stroke-width=".8"/><circle cx="35.8" cy="19.5" r="1.9" fill="none" stroke="#d4af37" stroke-width=".8"/></g><g class="ear-diamond"><circle cx="18.8" cy="18" r=".95" fill="#eaf6ff"/><circle cx="35.2" cy="18" r=".95" fill="#eaf6ff"/></g><path class="gownC" d="M15 40 v-8 c1 -5 6 -8 12 -8 c6 0 11 3 12 8 v8 z" fill="#5b2a6e"/><path d="M16.5 39.6 h21 l2.4 6.4 h-25.8z" fill="#4a2160"/><path d="M20.6 45.6 v8.6 M29.4 45.6 v8.6" stroke="#54331a" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="20.6" cy="55.6" rx="3.4" ry="1.6" fill="#d4af37"/><ellipse cx="29.4" cy="55.6" rx="3.4" ry="1.6" fill="#d4af37"/><path d="M15 33 c4 2.4 8 3.4 12 3.4 c4 0 8 -1 12 -3.4 l0 3 c-4 2.2 -8 3.2 -12 3.2 c-4 0 -8 -1 -12 -3.2 z" fill="#d4af37"/><rect class="qline" x="39.8" y="29.8" width="9" height="1.3" fill="#9fc3e8"/><rect class="qline" x="39.8" y="32" width="7" height="1.3" fill="#9fc3e8" style="animation-delay:.7s"/><rect class="qline" x="39.8" y="34.2" width="8" height="1.3" fill="#9fc3e8" style="animation-delay:1.3s"/><g class="qtype"><path d="M21 40 l4 -6 M33 40 l-4 -6" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/></g></svg>
       <div class="headCard" id="cardPrince"><b>PRINCE SEVEN</b><span id="cardPrinceText">Studying my lessons at my desk.</span></div>
       <div class="headCard" id="cardQueen"><b>QUEEN PEACE</b><span id="cardQueenText">Working at my computer.</span></div>
       <svg id="buildBook" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 6 h24 a4 4 0 0 1 4 4 v14 a4 4 0 0 0 -4 -4 h-24 z" fill="#f2ead2" stroke="#96700f"/><path d="M60 6 h-24 a4 4 0 0 0 -4 4 v14 a4 4 0 0 1 4 -4 h24 z" fill="#fff8e2" stroke="#96700f"/><path d="M10 11 h14 M10 16 h14 M40 11 h14 M40 16 h14" stroke="#96700f" stroke-width="1.4"/></svg>
@@ -3321,6 +3388,40 @@ loadCore().then(() => {
     return v;
   }
   window.kapsPVoiceTune = kapsPVoiceTune;
+  /* THEIR WARDROBE (Master, Jan 1 2027 ~3:53-4:05 PM): a large
+     wardrobe for them too \u2014 the Queen's gowns (purple, red, royal
+     blue, black-and-gold, emerald), her earrings (bamboo hoops or
+     diamonds) and her hair (long or waves); the Prince's headwear
+     (gold cap, the ER square hat, the tall crown) and his robe
+     colors. They change at Master's word \u2014 spoken to them, or
+     passed through the King. */
+  function kapsPDress(who, low){
+    var targets = who === "queen" ? ["bgQueen", "queenStand"] : ["bgPrince", "princeStand"];
+    function cls(el, group, val, opts){ opts.forEach(function(o){ el.classList.remove(group + "-" + o); }); if(val) el.classList.add(group + "-" + val); }
+    targets.forEach(function(id){
+      var el = document.getElementById(id); if(!el) return;
+      if(who === "queen"){
+        if(/\bred\b/.test(low)) cls(el, "gown", "red", ["red", "blue", "black", "emerald"]);
+        else if(/blue/.test(low)) cls(el, "gown", "blue", ["red", "blue", "black", "emerald"]);
+        else if(/black/.test(low)) cls(el, "gown", "black", ["red", "blue", "black", "emerald"]);
+        else if(/emerald|green/.test(low)) cls(el, "gown", "emerald", ["red", "blue", "black", "emerald"]);
+        else if(/purple/.test(low)) cls(el, "gown", "", ["red", "blue", "black", "emerald"]);
+        if(/diamond/.test(low)) el.classList.add("ear-diamond"); else if(/bamboo/.test(low)) el.classList.remove("ear-diamond");
+        if(/wave/.test(low)) el.classList.add("hair-waves"); else if(/straight/.test(low)) el.classList.remove("hair-waves");
+      } else {
+        if(/square hat|er hat/.test(low)) cls(el, "hw", "erhat", ["cap", "erhat", "crown"]);
+        else if(/crown/.test(low)) cls(el, "hw", "crown", ["cap", "erhat", "crown"]);
+        else if(/\bcap\b/.test(low)) cls(el, "hw", "cap", ["cap", "erhat", "crown"]);
+        if(/black robe/.test(low)) cls(el, "robe", "black", ["black", "gold"]);
+        else if(/gold robe/.test(low)) cls(el, "robe", "gold", ["black", "gold"]);
+        else if(/blue robe/.test(low)) cls(el, "robe", "", ["black", "gold"]);
+      }
+    });
+    try{ localStorage.setItem("kaps_ward_" + who, low.slice(0, 60)); }catch(e){}
+    return true;
+  }
+  window.kapsPDress = kapsPDress;
+  try{ ["prince", "queen"].forEach(function(k){ var w = localStorage.getItem("kaps_ward_" + k); if(w) kapsPDress(k, w); }); }catch(e){}
   /* Her work shows (Master, Jan 1 2027 ~2:48 PM): her card cycles
      what she is actually doing at her computer. */
   var queenWork = ["Typing at my computer \u2014 the empire accounts.", "Researching what the King needs\u2026", "Adding back to the business.", "Reviewing Traveling Star bookings.", "Typing at my computer \u2014 notes for the King."];
@@ -3453,13 +3554,18 @@ loadCore().then(() => {
     });
     if(st.classList.contains("slid")) b.textContent = "Slide up";
   })();
-  var BGS = { "the castle throne room": "bg-throne", "the empire court": "bg-court", "night over the empire": "bg-night", "the empire": "bg-empire", "the plain room": "" };
+  var BGS = { "the castle throne room": "bg-throne", "the empire court": "bg-court", "night over the empire": "bg-night", "the empire": "bg-empire", "the plain room": "", "the castle": "", "the courthouse": "", "the outground": "", "the business": "", "the office": "" };
   function bgName(raw){
     var n = String(raw || "").toLowerCase();
     if(n in BGS) return n;
     if(/night/.test(n)) return "night over the empire";
+    if(/courthouse/.test(n)) return "the courthouse";
+    if(/outground|parade|marching/.test(n)) return "the outground";
+    if(/business/.test(n)) return "the business";
+    if(/office/.test(n)) return "the office";
     if(/court/.test(n)) return "the empire court";
-    if(/throne|castle/.test(n)) return "the castle throne room";
+    if(/castle/.test(n)) return "the castle";
+    if(/throne/.test(n)) return "the castle throne room";
     if(/plain/.test(n)) return "the plain room";
     if(/empire/.test(n)) return "the empire";
     return n;
@@ -3480,8 +3586,8 @@ loadCore().then(() => {
       if(room){ room.classList.remove("bg-throne", "bg-court", "bg-night", "bg-empire"); if(BGS[name]) room.classList.add(BGS[name]); }
       try{ localStorage.setItem("kaps_background", name); }catch(e){}
       var stg = document.getElementById("stage");
-      if(stg){ var scn = name === "the castle throne room" ? "st-throne" : name === "the empire court" ? "st-court" : name === "night over the empire" ? "st-night" : "st-empire";
-        stg.classList.remove("st-empire", "st-throne", "st-court", "st-night", "st-office"); stg.classList.add(scn); }
+      if(stg){ var scn = ({ "the castle throne room": "st-throne", "the empire court": "st-court", "night over the empire": "st-night", "the castle": "st-castle", "the courthouse": "st-courthouse", "the outground": "st-outground", "the business": "st-business", "the office": "st-office" })[name] || "st-empire";
+        stg.classList.remove("st-empire", "st-throne", "st-court", "st-night", "st-office", "st-castle", "st-courthouse", "st-outground", "st-business"); stg.classList.add(scn); }
       return true;
     }
     return false;
@@ -3746,6 +3852,14 @@ loadCore().then(() => {
       if(/(talk|speak|switch) (to|with) (seven|prince|my son)|let me talk to (seven|prince)/.test(low) && window.kapsTalkTo){ kapsTalkTo("prince"); return; }
       if(/(talk|speak|switch) (to|with) (the queen|queen|her)|let me talk to (the queen|queen)/.test(low) && window.kapsTalkTo){ kapsTalkTo("queen"); return; }
       if(/(back to the king|talk to the king|switch back)/.test(low) && window.kapsTalkTo){ kapsTalkTo("king"); return; }
+      if(/(queen|my queen)/.test(low) && /(wear|gown|dress|earring|put on)/.test(low) && window.kapsPDress){
+        kapsPDress("queen", low);
+        addMsg("King Akbar", "I passed your word to my Queen, Master \u2014 she wears it now."); return;
+      }
+      if(/(seven|prince|my son)/.test(low) && /(wear|hat|crown|cap|robe|put on)/.test(low) && window.kapsPDress){
+        kapsPDress("prince", low);
+        addMsg("King Akbar", "I passed your word to my son, Master \u2014 he wears it now."); return;
+      }
       if(/\b(tell|have|ask|order)\b/.test(low) && /(seven|prince|my son)/.test(low) && window.kapsCommand){
         var ptopic = /book/.test(low) ? "books" : /greet|traveling star/.test(low) ? "greeting" : "lesson";
         kapsCommand("prince", ptopic === "books" ? "books" : ptopic === "greeting" ? "greeting" : "mathematics", true);
@@ -3781,7 +3895,7 @@ loadCore().then(() => {
         addMsg("King Akbar", vtxt); speak(vtxt); return;
       }
       if(/background/.test(low) && /(update|change|create|make|set|give|put|turn)/.test(low)){
-        var scene = /night/.test(low) ? "night over the empire" : /court/.test(low) ? "the empire court" : /throne|castle/.test(low) ? "the castle throne room" : /plain/.test(low) ? "the plain room" : /empire/.test(low) ? "the empire" : "";
+        var scene = /courthouse/.test(low) ? "the courthouse" : /outground|parade ground|marching/.test(low) ? "the outground" : /business/.test(low) ? "the business" : /night/.test(low) ? "night over the empire" : /court/.test(low) ? "the empire court" : /throne/.test(low) ? "the castle throne room" : /castle|garden/.test(low) ? "the castle" : /plain/.test(low) ? "the plain room" : /empire/.test(low) ? "the empire" : "";
         if(scene && window.kapsDress && kapsDress("background", scene)){
           kapsDoing("Changing my background to " + scene + "\u2026");
           var btxt = "I updated my background, Master \u2014 I am standing in " + scene + " now.";
@@ -3804,6 +3918,12 @@ loadCore().then(() => {
       }
       if(window.kapsPersona && window.kapsPersona !== "king" && /(come forward|pop up|come here|step up|front and center)/.test(low)){
         if(window.kapsTalkTo) kapsTalkTo(window.kapsPersona); return;
+      }
+      if(window.kapsPersona && window.kapsPersona !== "king" && /(wear|gown|dress|robe|earring|hat|crown|cap|put on)/.test(low) && window.kapsPDress){
+        kapsPDress(window.kapsPersona, low);
+        var nm3 = window.kapsPersona === "prince" ? "Prince Seven" : "Queen Peace";
+        var tl3 = window.kapsPersona === "prince" ? "Yes, Father \u2014 I changed as you said. How do I look?" : "Yes, Master \u2014 I changed as you said. How do I look?";
+        addMsg(nm3, tl3); if(window.kapsSpeakAs) kapsSpeakAs(window.kapsPersona, tl3); return;
       }
       if(window.kapsPersona && window.kapsPersona !== "king" && /(voice|pitch)/.test(low) && window.kapsPVoiceTune){
         var tuned = kapsPVoiceTune(window.kapsPersona, low);
