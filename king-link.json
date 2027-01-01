@@ -75,12 +75,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101110412",
-      "at": "2027-01-01T11:04:12.467Z",
-      "from": "app-king",
-      "text": "You are King Akbar and Prince Seven, Master's own AI."
-    },
-    {
       "id": "app-20270101111019",
       "at": "2027-01-01T11:10:19.961Z",
       "from": "app-king",
@@ -373,6 +367,12 @@
       "at": "2027-01-01T20:38:37.553Z",
       "from": "app-king",
       "text": "I am King Akbar, created by Arthur L. Davis-EL."
+    },
+    {
+      "id": "app-20270101203859",
+      "at": "2027-01-01T20:38:59.034Z",
+      "from": "app-king",
+      "text": "I don't know that yet, Master."
     }
   ]
 }
