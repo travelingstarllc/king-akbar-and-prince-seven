@@ -301,6 +301,12 @@
       "at": "2027-01-01T12:44:17.876Z",
       "from": "app-king",
       "text": "Master's current location is unknown."
+    },
+    {
+      "id": "app-20270101124810",
+      "at": "2027-01-01T12:48:10.236Z",
+      "from": "app-king",
+      "text": "I am unable to answer that."
     }
   ]
 }
