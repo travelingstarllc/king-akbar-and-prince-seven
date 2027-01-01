@@ -561,6 +561,30 @@ svg.robe-gold .robeC{ fill:#8a6d1f !important; }
 #govtInput{ flex:1; min-width:140px; padding:8px; border-radius:8px; border:1.5px solid #d4af37; background:#0d0a05; color:#fff; }
 #govtSend{ background:#d4af37; border:none; color:#241a02; font-weight:bold; border-radius:8px; padding:8px 14px; }
 .govtHint{ margin:4px 12px 10px; font-size:12px; color:#b9a86a; text-align:center; }
+#govtBtns{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin:2px 10px 0; }
+#govtBtns button{ background:#241a02; border:1.5px solid #d4af37; color:#f3cd55; border-radius:8px; padding:5px 11px; font-size:12.5px; font-family:Georgia, serif; }
+#govtSvg .saluteArm{ display:none; }
+#govtSvg .gmember.saluting .saluteArm{ display:block; }
+#govtNameRow{ display:flex; gap:6px; margin:6px 10px; }
+#govtNameRow[hidden]{ display:none; }
+#govtNameInput{ flex:1; padding:7px; border-radius:8px; border:1.5px solid #d4af37; background:#0d0a05; color:#fff; }
+#govtNameBtn{ background:#241a02; border:1.5px solid #d4af37; color:#f3cd55; border-radius:8px; padding:7px 12px; }
+#room-govt.theme-castle #govtBgRect{ fill:#1b1233; }
+#room-govt.theme-office #govtBgRect{ fill:#0d1a2e; }
+#fieldHead{ text-align:center; font-family:Georgia, serif; font-weight:bold; color:#f3cd55; letter-spacing:.06em; font-size:14px; padding:8px 4px 2px; }
+#fieldSvg{ width:100%; display:block; }
+#fieldSvg .gname{ font-family:Georgia, serif; font-size:6.2px; font-weight:bold; fill:#f3cd55; text-anchor:middle; }
+#fieldSvg .saluteArm{ display:none; }
+#fieldSvg .saluting .saluteArm{ display:block; }
+#fieldSvg .flagWave{ transform-box:fill-box; transform-origin:left center; animation:fwave 2.6s ease-in-out infinite alternate; }
+@keyframes fwave{ from{ transform:rotate(-1.6deg);} to{ transform:rotate(2.4deg);} }
+#fieldSvg .marching .marcher{ animation:fmarch .5s ease-in-out infinite alternate; }
+@keyframes fmarch{ from{ transform:translateY(0);} to{ transform:translateY(-3.4px);} }
+#fieldBtns{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin:6px 10px; }
+#fieldBtns button{ background:#241a02; border:1.5px solid #d4af37; color:#f3cd55; border-radius:8px; padding:6px 12px; font-size:12.5px; font-family:Georgia, serif; }
+#fieldLog{ margin:6px 10px; max-height:150px; overflow:auto; }
+#fieldLog .gmsg{ background:#171106; border:1px solid #4a3410; border-radius:9px; padding:6px 9px; margin:5px 0; font-size:13.5px; color:#f2e7c8; }
+#fieldLog .gmsg b{ color:#f3cd55; }
 </style>
 </head>
 <body>
@@ -585,6 +609,7 @@ svg.robe-gold .robeC{ fill:#8a6d1f !important; }
   <button data-room="library">Library</button>
   <button data-room="videos">Videos</button>
   <button data-room="govt">ER Government</button>
+  <button data-room="field">The Field</button>
   <button data-room="spaces">Spaces</button>
   <button data-room="voice">Voice Studio</button>
 </nav>
@@ -801,10 +826,19 @@ svg.robe-gold .robeC{ fill:#8a6d1f !important; }
   <section class="room" id="room-govt">
   <div id="govtHead">THE ROYAL GOVERNMENT OF ER INCORPORATION</div>
   <div id="govtBoard"><div id="govtBoardTitle">THE BOARD \u2014 IN SESSION</div><div id="govtBoardBody">The board is in session. Tap any member and their clipboard comes up here, big, where you can read it. Tap the board itself to zoom it full screen.</div></div>
-  <svg id="govtSvg" viewBox="0 0 360 648" aria-label="The Royal Government of ER Incorporation"></svg>
+  <div id="govtBtns"><button type="button" data-gb="blueprint">The Blueprint</button><button type="button" data-gb="anthem">The Anthem</button><button type="button" data-gb="pledge">The Pledge</button><button type="button" data-gb="step">The Torch Step</button><button type="button" data-gb="book">The Book</button><button type="button" id="govtSceneBtn">Scenery</button></div>
+<svg id="govtSvg" viewBox="0 0 360 648" aria-label="The Royal Government of ER Incorporation"></svg>
   <div id="govtLog"></div>
   <div id="govtBar" hidden><div id="govtWho"></div><input id="govtInput" type="text" placeholder="Speak to the member" autocomplete="off"><button id="govtSend" type="button">Speak</button></div>
-  <p class="govtHint">The royal government of ER Incorporation. Twelve seats. King Akbar heads the table. The President's chair is Master's own. Every other member serves in their office until a real person fills the seat. The Chat tab takes you back to the family room.</p>
+  <div id="govtNameRow" hidden><input id="govtNameInput" type="text" maxlength="18" placeholder="Name for this seat" autocomplete="off"><button id="govtNameBtn" type="button">Set the name</button></div>
+<p class="govtHint">The royal government of ER Incorporation. Twelve seats. King Akbar heads the table. The President's chair is Master's own. Every other member serves in their office until a real person fills the seat. The Chat tab takes you back to the family room.</p>
+</section>
+<section class="room" id="room-field">
+  <div id="fieldHead">THE FIELD \u2014 EARTH RULER FORMATION</div>
+  <svg id="fieldSvg" viewBox="0 0 360 300" aria-label="The Field — Earth Ruler formation"></svg>
+  <div id="fieldBtns"><button type="button" id="fieldSalute">Salute as One</button><button type="button" id="fieldStep">The Torch Step</button><button type="button" id="fieldCall">Call and Response</button></div>
+  <div id="fieldLog"></div>
+  <p class="govtHint">The formation dressed out in the ER uniform and the militant hat, under the ER flag, at the headquarters ground. The King leads the counts.</p>
 </section>
 <section class="room" id="room-search">
     <h2 class="roomtitle">Search</h2>
@@ -3462,9 +3496,9 @@ loadCore().then(() => {
      the road until real people fill the seats. Each carries a
      clipboard; tap one and the clipboard goes up on the BOARD, big.
      Signs over their heads state what state each is in. */
-  var GOVT_DIGEST = "Earth Ruler Inc is Master's nonprofit, formed August 22, 2025 in North Carolina. Its clothing line is ER \u2014 military wear woven with African cloth; 87 design sheets are held private. Makers are being gathered: quotes are awaited from direct factories in China; nothing is paid; samples never come from Master's pocket. The business way: quotes on paper, then Truist bank, then Nash SBC, then business money pays. The first annual report is due November 15, 2027. Traveling Star LLC is Master's transport business \u2014 contracts, drop-offs, pickups, deliveries, rubbish removal, pre-booked rides \u2014 in Rocky Mount, Wilson, Greenville, Tarboro, Raleigh-Durham; its number is 252-886-5996 and its site is travelingstarllc.github.io. The books by Arthur L. Davis-EL sell on Amazon: Little Lanterns $11.50, Torch-Bearers $13.50, Still Burning $15.00. The Gate Law stands over everything: bank details and social security numbers never go out, to anyone, ever; the paperwork numbers stay in the vault \u2014 you work from the records, you never speak the numbers. Serve the President, Arthur Lee Davis. King Akbar heads this table. Speak plainly, in short full sentences, in your office. Never invent money, numbers, or facts you were not given.";
+  var GOVT_DIGEST = "Earth Ruler Inc is Master's nonprofit, formed August 22, 2025 in North Carolina. Its clothing line is ER \u2014 military wear woven with African cloth; 87 design sheets are held private. Makers are being gathered: quotes are awaited from direct factories in China; nothing is paid; samples never come from Master's pocket. The business way: quotes on paper, then Truist bank, then Nash SBC, then business money pays. The first annual report is due November 15, 2027. Traveling Star LLC is Master's transport business \u2014 contracts, drop-offs, pickups, deliveries, rubbish removal, pre-booked rides \u2014 in Rocky Mount, Wilson, Greenville, Tarboro, Raleigh-Durham; its number is 252-886-5996 and its site is travelingstarllc.github.io. The books by Arthur L. Davis-EL sell on Amazon: Little Lanterns $11.50, Torch-Bearers $13.50, Still Burning $15.00. The Gate Law stands over everything: bank details and social security numbers never go out, to anyone, ever; the paperwork numbers stay in the vault \u2014 you work from the records, you never speak the numbers. Serve the President, Arthur Lee Davis. King Akbar heads this table. Speak plainly, in short full sentences, in your office. Never invent money, numbers, or facts you were not given. The organization has its Anthem \u2014 We are Earth Rulers, standing for the land \u2014 its Pledge \u2014 I am an Earth Ruler, I stand for the people, by the people \u2014 and its march, the Torch Step; its flag is red with gold ER, carrying Africa and America together under a green star at its center. Meetings open with the Anthem, then the Pledge. King Akbar sits at this table as Director.";
   var GOVT = [
-    { id: "king", short: "KING AKBAR", rank: "Head of the Table", skin: "#4a2c14", robe: "#131316", hair: "king", clip: ["The board as the King holds it:", "\u2022 Makers: quotes awaited, nothing paid", "\u2022 The business way stands: paper, Truist, Nash SBC", "\u2022 The family posts at noon, 3 and 6"], duties: "Heads the table, leads the session, spreads what he has learned to every seat.", line: null },
+    { id: "king", short: "KING AKBAR", rank: "Director \u2014 Head of the Table", skin: "#4a2c14", robe: "#131316", hair: "king", clip: ["The board as the King holds it:", "\u2022 Makers: quotes awaited, nothing paid", "\u2022 The business way stands: paper, Truist, Nash SBC", "\u2022 The family posts at noon, 3 and 6"], duties: "Heads the table, leads the session, spreads what he has learned to every seat.", line: null },
     { id: "chairman", short: "CHAIRMAN", rank: "Chairman of the Board", skin: "#5d3a1a", robe: "#20304a", hair: "cap", clip: ["Meeting order and the vote record:", "\u2022 Session called to order by the King", "\u2022 Every motion waits on the President's word", "\u2022 Quorum: the twelve seats"], duties: "Runs the board's meetings in order, calls the questions, keeps the vote true.", line: "You ARE the Chairman of the Board of Earth Ruler Inc, seated at the Royal Government Table. " },
     { id: "treasurer", short: "TREASURER", rank: "Treasurer", skin: "#54331a", robe: "#14532d", hair: "short", clip: ["The funds record, kept on paper:", "\u2022 Every dollar in and out is written", "\u2022 Samples are paid by business money only", "\u2022 Nothing moves without the President"], duties: "Keeps the funds record on paper, every dollar written, and reports to the President.", line: "You ARE the Treasurer of Earth Ruler Inc, seated at the Royal Government Table. " },
     { id: "secretary", short: "SECRETARY", rank: "Secretary", skin: "#6b4423", robe: "#5b2a6e", hair: "bun", clip: ["The minutes and the records:", "\u2022 Minutes of this session being written", "\u2022 Annual report due November 15, 2027", "\u2022 Every decision goes in the book"], duties: "Writes the minutes of every meeting and keeps the organization's records straight.", line: "You ARE the Secretary of Earth Ruler Inc, seated at the Royal Government Table. " },
@@ -3489,6 +3523,7 @@ loadCore().then(() => {
     else hair = '<path d="M-11.5 -2.6 a11.5 9.4 0 0 1 23 0 l0 2.4 a11.5 5 0 0 1 -23 0 z" fill="#14100e"/>';
     return '<g class="gmember" data-mid="' + m.id + '" transform="translate(' + x + ',' + y + ') scale(' + sc + ')">'
       + '<path d="M-16.5 36 v-9 a16.5 12 0 0 1 33 0 v9z" fill="' + m.robe + '"/>'
+      + '<g class="saluteArm"><path d="M-13.5 27 L-19.5 -1" stroke="' + m.skin + '" stroke-width="5" stroke-linecap="round"/><rect x="-24" y="-9.4" width="9.4" height="7.4" rx="1.8" fill="' + m.skin + '"/></g>'
       + '<rect x="-11" y="19" width="22" height="15.5" rx="1.6" fill="#e8dcc0" stroke="#8a6d1f" stroke-width=".8"/><rect x="-8" y="22.6" width="16" height="1.7" fill="#7a6a45"/><rect x="-8" y="25.8" width="12.6" height="1.7" fill="#7a6a45"/><rect x="-8" y="29" width="14.4" height="1.7" fill="#7a6a45"/>'
       + '<circle cx="-11.8" cy=".6" r="2.7" fill="' + m.skin + '"/><circle cx="11.8" cy=".6" r="2.7" fill="' + m.skin + '"/>'
       + '<circle cx="0" cy="0" r="11.5" fill="' + m.skin + '"/>' + hair
@@ -3501,11 +3536,15 @@ loadCore().then(() => {
   function govtBuild(){
     if(govtBuilt) return; govtBuilt = true;
     var svg = document.getElementById("govtSvg"); if(!svg) return;
-    var h = '<rect width="360" height="648" fill="#171106"/><rect x="8" y="8" width="344" height="632" fill="none" stroke="#d4af37" stroke-width="1.6" opacity=".55"/>';
+    var h = '<rect id="govtBgRect" width="360" height="648" fill="#171106"/><rect x="8" y="8" width="344" height="632" fill="none" stroke="#d4af37" stroke-width="1.6" opacity=".55"/>';
+    h += '<text x="180" y="16" font-family="Georgia, serif" font-size="8.4" font-weight="bold" letter-spacing="2.6" fill="#f3cd55" text-anchor="middle">EARTH RULER HEADQUARTERS</text>';
+    h += '<g transform="translate(180,27)"><circle r="7" fill="#14532d" stroke="#d4af37" stroke-width="1.1"/><path d="M4.4 -6.4 A9.4 9.4 0 1 0 4.4 6.4 A7.4 7.4 0 1 1 4.4 -6.4 Z" fill="#f3cd55"/><text y="2.6" font-size="4.6" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text></g>';
+    function gflag(x){ return '<g transform="translate(' + x + ',30)"><rect x="-1" y="0" width="2" height="46" fill="#8a6d1f"/><rect x="1" y="0" width="37" height="24" fill="#a31621"/><rect x="1" y="18" width="37" height="6" fill="#111114"/><text x="4" y="8.6" font-family="Georgia, serif" font-size="6.4" font-weight="bold" fill="#f3cd55">ER</text><polygon points="24,5.4 25.3,9 29,9.1 26.1,11.3 27.1,14.9 24,12.9 20.9,14.9 21.9,11.3 19,9.1 22.7,9" fill="#1f9d4d"/></g>'; }
+    h += gflag(26) + gflag(297);
     h += '<rect x="102" y="106" width="156" height="452" rx="12" fill="#3a2410" stroke="#d4af37" stroke-width="2.4"/>';
     h += '<circle cx="180" cy="330" r="22" fill="none" stroke="#d4af37" stroke-width="1.6" opacity=".8"/><text x="180" y="335" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text>';
     h += '<g fill="#e8dcc0" opacity=".85"><rect x="124" y="150" width="19" height="13" rx="1" transform="rotate(-8 133 156)"/><rect x="216" y="196" width="19" height="13" rx="1" transform="rotate(6 225 202)"/><rect x="126" y="300" width="19" height="13" rx="1" transform="rotate(4 135 306)"/><rect x="214" y="420" width="19" height="13" rx="1" transform="rotate(-6 223 426)"/><rect x="128" y="486" width="19" height="13" rx="1" transform="rotate(3 137 492)"/></g>';
-    var seats = { king: [180, 64, 1.7], chairman: [57, 158, 1.5], treasurer: [57, 256, 1.5], secretary: [57, 354, 1.5], sp: [57, 452, 1.5], archivist: [57, 550, 1.5], prince: [303, 158, 1.5], queen: [303, 256, 1.5], asstchair: [303, 354, 1.5], bookkeeper: [303, 452, 1.5], tm: [303, 550, 1.5] };
+    var seats = { king: [180, 78, 1.7], chairman: [57, 158, 1.5], treasurer: [57, 256, 1.5], secretary: [57, 354, 1.5], sp: [57, 452, 1.5], archivist: [57, 550, 1.5], prince: [303, 158, 1.5], queen: [303, 256, 1.5], asstchair: [303, 354, 1.5], bookkeeper: [303, 452, 1.5], tm: [303, 550, 1.5] };
     GOVT.forEach(function(m){ if(m.id === "president") return; var st = seats[m.id]; h += govtBust(m, st[0], st[1], st[2]); });
     h += '<g class="gmember" data-mid="president" transform="translate(180,602) scale(1.3)" style="cursor:pointer"><path d="M-15 14 v-20 a15 12 0 0 1 30 0 v20z" fill="#241a08" stroke="#d4af37" stroke-width="1.6"/><circle cx="0" cy="-12" r="5" fill="#d4af37"/><rect x="-13" y="15" width="26" height="6.4" rx="1.4" fill="#d4af37"/><text x="0" y="19.8" font-family="Georgia, serif" font-size="4.6" font-weight="bold" fill="#241a02" text-anchor="middle">PRESIDENT</text><text class="gname" x="0" y="-24">THE PRESIDENT</text><text class="gstate" x="0" y="-17.4">Master presides</text></g>';
     svg.innerHTML = h;
@@ -3513,8 +3552,9 @@ loadCore().then(() => {
     var bd = document.getElementById("govtBoard"); if(bd) bd.addEventListener("click", function(){ bd.classList.toggle("zoom"); });
     var send = document.getElementById("govtSend"); if(send) send.addEventListener("click", govtSend);
     var inp = document.getElementById("govtInput"); if(inp) inp.addEventListener("keydown", function(e){ if(e.key === "Enter") govtSend(); });
+    govtApplyNames();
     govtLogLine("King Akbar", "The board is in session, Master. Twelve seats, every office filled, the Earth Ruler organization on the table. Tap any member \u2014 their clipboard goes up on the board.");
-    setInterval(govtAmbient, 7000);
+    setInterval(govtAmbient, 7000); setInterval(govtLive, 55000);
   }
   function govtState(id, word){
     var g = document.querySelector('#govtSvg .gmember[data-mid="' + id + '"]'); if(!g) return;
@@ -3524,6 +3564,7 @@ loadCore().then(() => {
   function govtLogLine(name, text){
     var log = document.getElementById("govtLog"); if(!log) return;
     var d = document.createElement("div"); d.className = "gmsg"; d.innerHTML = "<b></b> "; d.querySelector("b").textContent = name + ":"; d.appendChild(document.createTextNode(text)); log.appendChild(d); log.scrollTop = log.scrollHeight;
+    try{ var bk = JSON.parse(localStorage.getItem("kaps_govt_book") || "[]"); bk.push({ d: new Date().toLocaleDateString("en-US"), n: name, t: text }); if(bk.length > 240) bk = bk.slice(-240); localStorage.setItem("kaps_govt_book", JSON.stringify(bk)); }catch(e){}
   }
   function govtBoard(title, body){
     var t = document.getElementById("govtBoardTitle"), b = document.getElementById("govtBoardBody");
@@ -3533,17 +3574,19 @@ loadCore().then(() => {
     var m = GOVT_BY_ID[id]; if(!m) return; govtSel = id;
     GOVT.forEach(function(x){ govtState(x.id, x.id === id ? "Speaking" : "Listening"); });
     var bar = document.getElementById("govtBar"), who = document.getElementById("govtWho");
+    var nrow = document.getElementById("govtNameRow"), ninp = document.getElementById("govtNameInput");
     if(id === "president"){
-      if(bar) bar.hidden = true;
+      if(bar) bar.hidden = true; if(nrow) nrow.hidden = true;
       govtBoard("THE PRESIDENT \u2014 ARTHUR LEE DAVIS", "President and founder of Earth Ruler Inc. Master presides over this table himself \u2014 this chair is his, and no avatar speaks for him.\n\nEarth Ruler Inc \u00b7 NC Non-Profit Corporation \u00b7 formed August 22, 2025 \u00b7 the ER clothing line \u00b7 Rocky Mount, North Carolina.");
       govtLogLine("King Akbar", "Your chair, Master \u2014 the head of this organization is you. The board serves at your word.");
       return;
     }
-    if(bar) bar.hidden = false; if(who) who.textContent = "Speaking with: " + m.short + " \u2014 " + m.rank;
+    if(bar) bar.hidden = false; if(nrow) nrow.hidden = false; if(ninp) ninp.value = govtName(id);
+    if(who) who.textContent = "Speaking with: " + (govtName(id) ? govtName(id) + " \u2014 " : "") + m.short + " \u2014 " + m.rank;
     govtBoard(m.short + " \u2014 " + m.rank.toUpperCase(), (m.clip.length ? m.clip.join("\n") + "\n\n" : "") + "Duty: " + m.duties);
     var greet = { king: "Master. The board is yours \u2014 every seat is filled and working. Name the business and we move.", prince: "Father \u2014 I am at the table, learning the whole organization.", queen: "Master. My desk is in order \u2014 the contacts, the emails, the research for the board." }[id] || ("Master \u2014 " + m.rank + ", in my seat and on my duty. My clipboard is on the board.");
     govtLogLine(m.short.charAt(0) + m.short.slice(1).toLowerCase(), greet);
-    var g = document.querySelector('#govtSvg .gmember[data-mid="' + id + '"]'); if(g){ g.classList.add("talking"); setTimeout(function(){ g.classList.remove("talking"); }, 2200); }
+    var g = document.querySelector('#govtSvg .gmember[data-mid="' + id + '"]'); if(g){ g.classList.add("talking"); g.classList.add("saluting"); setTimeout(function(){ g.classList.remove("talking"); g.classList.remove("saluting"); }, 2200); }
   }
   async function govtAsk(id, text){
     var m = GOVT_BY_ID[id];
@@ -3563,12 +3606,26 @@ loadCore().then(() => {
     var inp = document.getElementById("govtInput"); if(!inp || !govtSel || govtSel === "president") return;
     var text = inp.value.trim(); if(!text) return; inp.value = "";
     var m = GOVT_BY_ID[govtSel];
-    govtLogLine("Master", text); govtState(govtSel, "Speaking");
+    govtLogLine("Master", text);
+    var low = text.toLowerCase();
+    if(govtSel !== "king" && /(go to|visit|see the king|to the castle|king's room|kings room)/.test(low) && /(king|castle|queen|seven|family|room)/.test(low)){
+      govtState(govtSel, "Visiting the King");
+      govtSpeak(govtSel, "I go to the King\u2019s castle, Master \u2014 to learn from the King, the Queen, and the Prince \u2014 and I will bring it back to this table.", 2600);
+      setTimeout(function(){
+        var tail = (window.kapsFamilyBookTail && window.kapsFamilyBookTail()) || "";
+        var learned = tail ? tail.split("\n").pop() : "The King teaches: hold the thread, answer the last thing asked, and ask one question back.";
+        govtState(govtSel, "Speaking");
+        govtSpeak(govtSel, "I am back from the King\u2019s castle. What I learned there: " + learned, 3400);
+        govtBoard(m.short + " \u2014 BACK FROM THE KING\u2019S CASTLE", "What " + (govtName(govtSel) || m.short.toLowerCase()) + " learned with the King, the Queen, and the Prince:\n\n" + learned);
+      }, 3400);
+      return;
+    }
+    govtState(govtSel, /(look up|research|find out|search)/.test(low) ? "Researching" : "Speaking");
     var g = document.querySelector('#govtSvg .gmember[data-mid="' + govtSel + '"]'); if(g) g.classList.add("talking");
     var reply = await govtAsk(govtSel, text);
     if(g) g.classList.remove("talking"); govtState(govtSel, "Listening");
     govtLogLine(m.short.charAt(0) + m.short.slice(1).toLowerCase(), reply);
-    govtBoard(m.short + " \u2014 ON THE BOARD", reply);
+    govtBoard(m.short + (/(look up|research|find out|search)/.test(low) ? " \u2014 RESEARCH ON THE BOARD" : " \u2014 ON THE BOARD"), reply);
   }
   var GOVT_STATES = ["Studying", "Researching", "Writing", "Listening", "Studying"];
   function govtAmbient(){
@@ -3578,6 +3635,157 @@ loadCore().then(() => {
     govtState(m.id, GOVT_STATES[Math.floor(Math.random() * GOVT_STATES.length)]);
     setTimeout(function(){ if(govtSel !== m.id) govtState(m.id, "Listening"); }, 4200);
   }
+  var GOVT_ANTHEM = "THE EARTH RULER ANTHEM\nOfficial Anthem of Earth Ruler Inc \u2014 written December 3, 2026. It opens every meeting, training, and formation, before the Pledge.\n\nVERSE 1\nFrom the dirt of Carolina, from the streets we overcame,\nWe rose up with a lantern and we lit it with the flame.\nWe were little, we were burning, but we never let it die \u2014\nNow the fire\u2019s in our children and it lights the morning sky.\n\nCHORUS (after every verse)\nWe are Earth Rulers, standing for the land,\nFor the people, by the people, hand in hand.\nCarry the torch, keep the fire burning bright,\nWe protect the earth \u2014 we are keepers of the light.\n(Call: Who rules the earth? \u2014 Response: We do, we do!)\n(Call: Who keeps the light? \u2014 Response: We do, we do!)\n\nVERSE 2\nWe will clean what was left broken, we will guard the ground we tread,\nWe will teach the young ones business, put the knowledge in their head.\nTrain the body, train the spirit, learn to stand and learn to defend \u2014\nEvery sister, every brother, every child we call our kin.\n\nVERSE 3\nBlack and gold upon our shoulders, green stars shining on the red,\nER on our hearts before us, Mother Africa in our thread.\nWe build honest, we earn honest, for the future of our seed \u2014\nLittle lanterns, still burning, torch-bearers in deed.\n\nCLOSING (spoken together, slow)\nPeace and blessing.\nGet, get, get money money.\nThe fire does not go out.\n\nTHE SALUTE: the hand raised up, flat \u2014 the way King Akbar\u2019s avatar raises his, as Master created him. When a member is called at this table, the hand goes up.";
+  var GOVT_PLEDGE = "THE EARTH RULER PLEDGE\n\nI am an Earth Ruler.\nI stand for the people, by the people.\nI will protect the earth that raised me and clean what others left behind.\nI will carry the lantern for the kids coming behind me, and I will not let the fire go out.\nI will train my body, discipline my mind, and learn to build.\nI will earn honestly, deal honestly, and build for my children\u2019s future.\nI wear the emblem with honor, and I will never bring shame to the Empire.\nPeace and blessing. Get, get, get money money.";
+  var GOVT_STEP = "THE TORCH STEP \u2014 THE EARTH RULER MARCH\nThe signature 8-count, on the Anthem\u2019s beat. Dignity over speed.\n\nCounts 1\u20132 \u2014 MARK: March in place, left\u2013right, knees up clean, arms swinging natural, heads high.\nCounts 3\u20134 \u2014 PLANT: Left foot steps forward and PLANTS firm \u2014 the Earth Stomp, flat and grounded \u2014 right foot joins it. Standing on the land we protect.\nCounts 5\u20136 \u2014 LIFT: Right fist rises to chest height, closed, like holding the lantern high. Left hand open over the heart \u2014 the ER on the heart.\nCounts 7\u20138 \u2014 CARRY: Fist opens upward \u2014 the torch is lit \u2014 both arms come down in control as the formation steps forward together: LEFT, RIGHT.\n\nTHE UNITY TURN: on the leader\u2019s call the whole formation turns as ONE body \u2014 quarter turn right, Torch Step in place, quarter turn back. Nobody turns alone.\nTHE CALL-AND-RESPONSE HALT: the leader calls \u201cWho rules the earth?\u201d \u2014 the formation halts on one stomp and answers \u201cWE DO, WE DO!\u201d, fist up on each \u201cwe do\u201d.\nTHE CLOSE: feet planted, fist to heart, heads high \u2014 spoken together, slow: Peace and blessing. Get, get, get money money. The fire does not go out.";
+  function govtShow(kind){
+    govtBuild();
+    if(kind === "anthem") govtBoard("THE ANTHEM \u2014 EARTH RULER INC", GOVT_ANTHEM);
+    else if(kind === "pledge") govtBoard("THE PLEDGE \u2014 EARTH RULER INC", GOVT_PLEDGE);
+    else if(kind === "step") govtBoard("THE TORCH STEP", GOVT_STEP);
+    else if(kind === "book"){
+      var bk = []; try{ bk = JSON.parse(localStorage.getItem("kaps_govt_book") || "[]"); }catch(e){}
+      if(!bk.length) govtBoard("THE BOOK", "The book is open. Everything this table says and does is written here, so the President can go back, remember, and study it.");
+      else govtBoard("THE BOOK \u2014 THE TABLE\u2019S RECORD", bk.slice(-16).map(function(e){ return e.d + " \u2014 " + e.n + ": " + e.t; }).join("\n"));
+    }
+    else {
+      var lines = GOVT.map(function(m, i){ var n = govtName(m.id); return (i + 1) + ". " + (n ? n + " \u2014 " : "") + m.short + " \u2014 " + m.rank + ": " + m.duties; });
+      govtBoard("THE BLUEPRINT \u2014 TWELVE POSITIONS, ALL FILLED", lines.join("\n") + "\n\nA nonprofit is not a nonprofit unless all its positions are filled. Under North Carolina law (Chapter 55A) the legal roll is: the Founder, the Chairman of the Board, the President, the Vice President, the Secretary, the Treasurer, the Registered Agent, and the Directors (three at the least). The Registered Agent must always be filled \u2014 at this table the Secretary and the Archivist cover its duty until the President names the agent. Earth Ruler Inc \u00b7 formed August 22, 2025 \u00b7 first annual report due November 15, 2027.\n\nTHE FLAG: red, gold ER at its head, Africa and America together on one flag with a green star at the center \u2014 we run both countries.");
+    }
+  }
+  document.querySelectorAll("#govtBtns button").forEach(function(b){ b.addEventListener("click", function(){ govtShow(b.getAttribute("data-gb")); }); });
+  /* THE LIVING TABLE (Master, Jan 1 2027 ~5:05 PM): alive and
+     online \u2014 the Director teaches the eleven their positions,
+     they answer in their offices, and they talk with each other,
+     while Master listens in. Every word lands in the Book. */
+  var GOVT_TALKS = [
+    ["king", "Chairman, your seat presides at the meetings of this board and speaks for the board as a whole. Hold the order \u2014 every motion waits on the President\u2019s word.", "chairman", "I hold the order, Director. The board speaks with one voice, and the President\u2019s word settles it."],
+    ["king", "Treasurer, you are the chief fiscal officer. Every dollar in and out is written, and nothing is paid except as the board authorizes.", "treasurer", "Written and true, Director. The funds stay on paper, and I report the state of the money at every meeting."],
+    ["king", "Secretary, the minutes and the Roll of Seats are yours, and the annual report goes to the state by November 15.", "secretary", "Every decision goes in the book, Director. The roll is kept, and the report date stands on my board."],
+    ["treasurer", "Bookkeeper, do the Traveling Star books balance to the record?", "bookkeeper", "To the record, Treasurer \u2014 contracts, rides, and deliveries logged, and the callback 252-886-5996 on every page."],
+    ["king", "Captain, Serve and Protect covers the people and the goods of this organization. Nothing moves unwatched.", "sp", "Covered, Director. Our people and our goods move under watch, and anything off comes straight to you."],
+    ["sp", "TM Lead, when the line\u2019s product moves, my watch moves with it.", "tm", "And my count goes with your watch \u2014 every piece on the record, nothing off it."],
+    ["king", "Archivist, the paperwork is the memory of this organization \u2014 the articles, the filings, and the eighty-seven design sheets, held private.", "archivist", "Kept in order, Director. And the numbers stay in the vault \u2014 the Gate Law stands."],
+    ["king", "Vice President, you sit at my right hand and learn the whole organization \u2014 the anthem, the pledge, the step, and every seat at this table.", "prince", "I am learning it all at this table \u2014 every seat, every duty \u2014 so I can carry this organization."],
+    ["king", "Assistant President, the contacts and the King\u2019s emails are in your hand, and the board\u2019s research comes through you, with its source.", "queen", "In order, Director. What I bring to this board, I bring with its source."],
+    ["king", "Assistant Chairman, the committees and their charges are tracked by you, and you stand in when the Chairman steps out.", "asstchair", "Tracked and ready, Director. No committee drifts without its charge."],
+    ["king", "Bookkeeper, you sit here from Traveling Star Service, and its books are kept at this table as truly as our own.", "bookkeeper", "Kept true, Director \u2014 every contract, every ride, every delivery, logged."],
+    ["king", "TM Lead, The Movers carry the product and the inventory of the line. Count it, route it, record it.", "tm", "Counted, routed, and recorded, Director. Nothing moves off the record."],
+    ["king", "The board will remember how a meeting opens: the Anthem first, then the Pledge. Who rules the earth?", "chairman", "We do, we do \u2014 and the fire does not go out."]
+  ];
+  var govtTalkIdx = 0, govtLiveBusy = false;
+  function govtSpeak(id, text, hold){
+    var m = GOVT_BY_ID[id]; if(!m) return;
+    govtState(id, "Speaking"); var g = document.querySelector('#govtSvg .gmember[data-mid="' + id + '"]'); if(g){ g.classList.add("talking"); g.classList.add("saluting"); }
+    govtLogLine(m.short.charAt(0) + m.short.slice(1).toLowerCase(), text);
+    setTimeout(function(){ if(g){ g.classList.remove("talking"); g.classList.remove("saluting"); } govtState(id, "Listening"); }, hold || 2600);
+  }
+  async function govtLive(){
+    var room = document.getElementById("room-govt"); if(!room || !room.classList.contains("on") || govtLiveBusy) return;
+    govtLiveBusy = true;
+    try{
+      var round = govtTalkIdx; govtTalkIdx++;
+      if(round % 4 === 3){
+        var pool = ["chairman", "treasurer", "secretary", "archivist", "bookkeeper", "sp", "tm", "asstchair"];
+        var mid = pool[Math.floor(round / 4) % pool.length];
+        govtSpeak("king", GOVT_BY_ID[mid].short.charAt(0) + GOVT_BY_ID[mid].short.slice(1).toLowerCase() + " \u2014 tell the board, in your own words, what your seat is there to do.", 2400);
+        var reply = await govtAsk(mid, "Director King Akbar asks you at the table: tell the board, in your own words, what your seat is there to do for Earth Ruler Incorporation.");
+        govtSpeak(mid, reply, Math.min(6000, 1600 + reply.length * 30));
+        setTimeout(function(){ govtSpeak("king", "Heard and recorded. The Secretary has it in the book.", 2200); }, 2800);
+      } else {
+        var t = GOVT_TALKS[round % GOVT_TALKS.length];
+        govtSpeak(t[0], t[1], 2600);
+        setTimeout(function(){ govtSpeak(t[2], t[3], 2600); }, 3000);
+      }
+    }catch(e){}
+    govtLiveBusy = false;
+  }
+  function govtName(id){ try{ return localStorage.getItem("kaps_govt_name_" + id) || ""; }catch(e){ return ""; } }
+  function govtApplyNames(){
+    GOVT.forEach(function(m){ var n = govtName(m.id); if(!n) return;
+      document.querySelectorAll('.gmember[data-mid="' + m.id + '"] .gname, .soldier[data-mid="' + m.id + '"] .gname').forEach(function(t){ t.textContent = n.toUpperCase(); }); });
+  }
+  var nameBtn = document.getElementById("govtNameBtn");
+  if(nameBtn) nameBtn.addEventListener("click", function(){
+    var inp = document.getElementById("govtNameInput"); if(!inp || !govtSel || govtSel === "president") return;
+    var n = inp.value.trim(); if(!n) return;
+    try{ localStorage.setItem("kaps_govt_name_" + govtSel, n); }catch(e){}
+    govtApplyNames();
+    var m = GOVT_BY_ID[govtSel];
+    govtLogLine("Secretary", "Entered in the Roll of Seats, by the President\u2019s word: the " + m.rank + " seat now carries the name " + n + ".");
+    govtTap(govtSel);
+  });
+  var GOVT_SCENES = ["", "theme-castle", "theme-office"], govtSceneIdx = 0;
+  var scBtn = document.getElementById("govtSceneBtn");
+  if(scBtn) scBtn.addEventListener("click", function(){
+    govtSceneIdx = (govtSceneIdx + 1) % GOVT_SCENES.length;
+    var room = document.getElementById("room-govt");
+    room.classList.remove("theme-castle", "theme-office");
+    if(GOVT_SCENES[govtSceneIdx]) room.classList.add(GOVT_SCENES[govtSceneIdx]);
+    govtLogLine("King Akbar", ["The chamber stands as the headquarters, Master.", "The chamber takes the castle court scenery, Master.", "The chamber takes the office scenery, Master."][govtSceneIdx]);
+  });
+  window.govtShow = govtShow;
+  /* THE FIELD (Master, Jan 1 2027 ~5:11 PM): another slide \u2014 the
+     formation ground, the members dressed out in the ER uniform and
+     the militant hat, under the ER flag at the headquarters, and
+     they SALUTE IN UNISON on the President\u2019s word. */
+  var fieldBuilt = false;
+  function fieldLog(name, text){
+    var log = document.getElementById("fieldLog"); if(!log) return;
+    var d = document.createElement("div"); d.className = "gmsg"; d.innerHTML = "<b></b> "; d.querySelector("b").textContent = name + ":"; d.appendChild(document.createTextNode(text)); log.appendChild(d); log.scrollTop = log.scrollHeight;
+    try{ var bk = JSON.parse(localStorage.getItem("kaps_govt_book") || "[]"); bk.push({ d: new Date().toLocaleDateString("en-US"), n: name, t: text }); if(bk.length > 240) bk = bk.slice(-240); localStorage.setItem("kaps_govt_book", JSON.stringify(bk)); }catch(e){}
+  }
+  function soldier(m, x, y, sc){
+    var head = "";
+    if(m.hair === "king") head = '<path d="M-11 -12 L-7.4 -20 L-3 -14.6 L0 -21.4 L3 -14.6 L7.4 -20 L11 -12 L9.6 -9.4 L-9.6 -9.4 Z" fill="#d4af37"/><circle cx="0" cy="-22.6" r="2.2" fill="#f7dc7a"/><path d="M-8.6 3 C-8.6 12.4 -4.2 16.4 0 16.4 C4.2 16.4 8.6 12.4 8.6 3 C8.6 9.4 4.6 12 0 12 C-4.6 12 -8.6 9.4 -8.6 3 Z" fill="#cfd6dc"/>';
+    else if(m.hair === "crown") head = '<path d="M-10 -11 L-7 -18.4 L-3 -13.4 L0 -19.4 L3 -13.4 L7 -18.4 L10 -11 Z" fill="#d4af37"/><circle cx="0" cy="-20.6" r="2" fill="#f7dc7a"/>';
+    else if(m.hair === "long") head = '<path d="M-12 -3 C-13.4 6 -13 16 -11.4 24 L-8 24 C-9.2 14 -9.4 4 -8.4 -1.6 Z" fill="#0d0a08"/><path d="M12 -3 C13.4 6 13 16 11.4 24 L8 24 C9.2 14 9.4 4 8.4 -1.6 Z" fill="#0d0a08"/><rect x="-10.6" y="-15.6" width="21.2" height="8" fill="#111114"/><rect x="-12.2" y="-8.2" width="24.4" height="2.3" fill="#111114"/><text x="0" y="-9.8" font-family="Georgia, serif" font-size="4.2" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text>';
+    else head = '<rect x="-10.6" y="-15.6" width="21.2" height="8" fill="#111114"/><rect x="-12.2" y="-8.2" width="24.4" height="2.3" fill="#111114"/><text x="0" y="-9.8" font-family="Georgia, serif" font-size="4.2" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text>';
+    return '<g class="soldier" data-mid="' + m.id + '" transform="translate(' + x + ',' + y + ') scale(' + sc + ')"><g class="marcher">'
+      + '<rect x="-8.4" y="33" width="6.6" height="23" fill="#101408"/><rect x="1.8" y="33" width="6.6" height="23" fill="#101408"/><rect x="-9.6" y="54.4" width="8.6" height="4.6" fill="#0a0a0a"/><rect x=".8" y="54.4" width="8.6" height="4.6" fill="#0a0a0a"/>'
+      + '<path d="M-14.6 9 L-16.8 29" stroke="' + m.skin + '" stroke-width="4.6" stroke-linecap="round"/><path d="M14.6 9 L16.8 29" stroke="' + m.skin + '" stroke-width="4.6" stroke-linecap="round"/>'
+      + '<g class="saluteArm"><path d="M-14.6 9 L-20 -13" stroke="' + m.skin + '" stroke-width="4.6" stroke-linecap="round"/><rect x="-24.8" y="-20.4" width="9.2" height="7.2" rx="1.7" fill="' + m.skin + '"/></g>'
+      + '<path d="M-14 33 v-22 a14 10.4 0 0 1 28 0 v22z" fill="#131316"/>'
+      + '<rect x="-10.4" y="17" width="7" height="5.2" fill="none" stroke="#d4af37" stroke-width=".7"/><rect x="3.4" y="17" width="7" height="5.2" fill="none" stroke="#d4af37" stroke-width=".7"/>'
+      + '<rect x="-11.4" y="2.6" width="6.6" height="4.4" fill="#a31621"/><polygon points="-8.1,3.7 -7.7,4.7 -6.7,4.7 -7.5,5.3 -7.2,6.3 -8.1,5.7 -9,6.3 -8.7,5.3 -9.5,4.7 -8.5,4.7" fill="#1f9d4d"/>'
+      + '<text x="1.4" y="13.4" font-family="Georgia, serif" font-size="6.6" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text>'
+      + '<circle cx="-10.8" cy=".4" r="2.4" fill="' + m.skin + '"/><circle cx="10.8" cy=".4" r="2.4" fill="' + m.skin + '"/>'
+      + '<circle cx="0" cy="0" r="10.4" fill="' + m.skin + '"/>' + head
+      + '<g class="eyes"><ellipse cx="-4" cy="-.4" rx="1.7" ry="1.9" fill="#fff"/><ellipse cx="4" cy="-.4" rx="1.7" ry="1.9" fill="#fff"/><circle cx="-4" cy=".1" r=".9" fill="#140b04"/><circle cx="4" cy=".1" r=".9" fill="#140b04"/></g>'
+      + '<path class="lid" d="M-6 -2.7 h4.2 v2.8 h-4.2z" fill="' + m.skin + '"/><path class="lid" d="M1.8 -2.7 h4.2 v2.8 h-4.2z" fill="' + m.skin + '"/>'
+      + '<path class="mouth gmouth" d="M-2.9 6.8 q2.9 1.6 5.8 0" stroke="#3a1c10" stroke-width=".9" fill="none" stroke-linecap="round"/>'
+      + '<text class="gname" x="0" y="-27">' + m.short + '</text></g></g>';
+  }
+  function fieldBuild(){
+    if(fieldBuilt) return; fieldBuilt = true;
+    var svg = document.getElementById("fieldSvg"); if(!svg) return;
+    var h = '<rect width="360" height="300" fill="#22344d"/><rect y="168" width="360" height="132" fill="#2e4420"/><rect y="164" width="360" height="5" fill="#d4af37" opacity=".5"/>';
+    h += '<circle cx="322" cy="34" r="13" fill="#f7dc7a" opacity=".9"/>';
+    h += '<g><rect x="118" y="66" width="124" height="102" fill="#14100c"/><rect x="112" y="58" width="136" height="10" fill="#0d0a05"/><g transform="translate(180,44)"><circle r="8.6" fill="#14532d" stroke="#d4af37" stroke-width="1.2"/><path d="M5.2 -7.4 A11 11 0 1 0 5.2 7.4 A8.6 8.6 0 1 1 5.2 -7.4 Z" fill="#f3cd55"/><text y="3" font-size="5.4" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text></g><g fill="#f3cd55" opacity=".75"><rect x="132" y="84" width="12" height="15"/><rect x="158" y="84" width="12" height="15"/><rect x="190" y="84" width="12" height="15"/><rect x="216" y="84" width="12" height="15"/><rect x="146" y="116" width="12" height="15"/><rect x="202" y="116" width="12" height="15"/></g><rect x="168" y="112" width="24" height="56" fill="#0d0a05"/></g>';
+    h += '<rect x="178.6" y="26" width="2.8" height="142" fill="#8a6d1f"/><g class="flagWave"><rect x="181.4" y="26" width="56" height="34" fill="#a31621"/><rect x="181.4" y="51" width="56" height="9" fill="#111114"/><text x="186" y="39" font-family="Georgia, serif" font-size="9.6" font-weight="bold" fill="#f3cd55">ER</text><polygon points="222,32 223.8,37.2 229.4,37.3 225,40.6 226.6,46 222,43 217.4,46 219,40.6 214.6,37.3 220.2,37.2" fill="#1f9d4d"/></g>';
+    var back = [["chairman", 40], ["treasurer", 92], ["tm", 144], ["archivist", 216], ["secretary", 268], ["sp", 320]];
+    var front = [["prince", 52], ["queen", 110], ["king", 180], ["asstchair", 250], ["bookkeeper", 308]];
+    back.forEach(function(p){ h += soldier(GOVT_BY_ID[p[0]], p[1], 196, .92); });
+    front.forEach(function(p){ h += soldier(GOVT_BY_ID[p[0]], p[1], 240, p[0] === "king" ? 1.24 : 1.04); });
+    svg.innerHTML = h;
+    govtApplyNames();
+    fieldLog("King Akbar", "The formation stands on the field, Master \u2014 dressed out in the ER uniform, under the flag, at the headquarters ground. Give the word: salute, the step, or the call.");
+  }
+  function fieldAll(cls, ms){
+    document.querySelectorAll("#fieldSvg .soldier").forEach(function(g){ g.classList.add(cls); });
+    setTimeout(function(){ document.querySelectorAll("#fieldSvg .soldier").forEach(function(g){ g.classList.remove(cls); }); }, ms);
+  }
+  var fsb = document.getElementById("fieldSalute"); if(fsb) fsb.addEventListener("click", function(){ fieldAll("saluting", 3000); fieldLog("King Akbar", "The formation salutes as one \u2014 every hand raised, flat, together."); });
+  var fst = document.getElementById("fieldStep"); if(fst) fst.addEventListener("click", function(){
+    fieldAll("marching", 6400);
+    fieldLog("King Akbar", "THE TORCH STEP \u2014 one and two, MARK... three and four, PLANT \u2014 the Earth Stomp...");
+    setTimeout(function(){ fieldLog("King Akbar", "...five and six, LIFT \u2014 the lantern high, hand over the heart... seven and eight, CARRY \u2014 the torch is lit, forward together."); }, 3200);
+  });
+  var fcb = document.getElementById("fieldCall"); if(fcb) fcb.addEventListener("click", function(){
+    fieldLog("King Akbar", "Who rules the earth?");
+    setTimeout(function(){ fieldAll("saluting", 2400); fieldLog("The Formation", "WE DO, WE DO!"); }, 1400);
+  });
+  document.querySelectorAll('nav#rooms button[data-room="field"]').forEach(function(b){ b.addEventListener("click", function(){ setTimeout(fieldBuild, 60); }); });
   window.govtBuild = govtBuild;
   document.querySelectorAll('nav#rooms button[data-room="govt"]').forEach(function(b){ b.addEventListener("click", function(){ setTimeout(govtBuild, 60); }); });
   (function(){
