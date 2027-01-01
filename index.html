@@ -435,12 +435,12 @@
   /* Their names and thoughts above their heads (Master, Jan 1 2027
      ~2:36 PM): each of his people carries a name card overhead, and
      what they are thinking or saying shows in it. */
-  .headCard{position:absolute; z-index:3; max-width:150px; background:rgba(16,12,6,.88);
-    border:1.5px solid #d4af37; border-radius:9px; padding:3px 7px; font-size:10.5px;
-    line-height:1.3; color:#f3e9c8; text-align:center;}
-  .headCard b{display:block; color:#f3cd55; font-size:9px; letter-spacing:.08em;}
-  #cardPrince{right:2%; bottom:118px;}
-  #cardQueen{left:1%; bottom:118px;}
+  .headCard{position:absolute; z-index:3; max-width:92px; background:rgba(16,12,6,.82);
+    border:1.5px solid #d4af37; border-radius:9px; padding:2px 5px; font-size:9.5px;
+    line-height:1.25; color:#f3e9c8; text-align:center;}
+  .headCard b{display:block; color:#f3cd55; font-size:8.5px; letter-spacing:.06em;}
+  #cardPrince{right:0; bottom:128px;}
+  #cardQueen{left:0; bottom:128px;}
   /* SWITCHING ROLES (Master, Jan 1 2027 ~2:36 PM): the King trades
      places with his son — the Prince stands at the front while the
      King sits at the Prince's desk. */
@@ -458,7 +458,8 @@
   #stage.swapped #bgPrince{display:none;}
   #stage.swapped #avatarWrap{transform:translateX(120%) translateY(20px) scale(.5);}
   #bgPrince, #bgQueen, #princeStand{cursor:pointer;}
-  #cardKing{left:50%; transform:translateX(-50%); bottom:auto; top:6px; max-width:230px;}
+  #cardKing{left:50%; transform:translateX(-50%); bottom:auto; top:6px; max-width:230px; font-size:10.5px; padding:3px 7px;}
+  #cardKing b{font-size:9px;}
   #bgPrince .page{transform-origin:26px 30px; animation:pageturn 5s ease-in-out infinite;}
   @keyframes pageturn{0%,72%{transform:rotate(0deg);}86%,100%{transform:rotate(-16deg);}}
   #stage #avatarWrap::after{content:""; position:absolute; left:12%; right:12%; bottom:-16px; height:14px;
