@@ -106,6 +106,10 @@
   #avatarWrap.speaking{animation:kingfloat 5s ease-in-out infinite, kingpulse 1.1s ease-in-out infinite;}
   #avatarWrap.listening:not(.speaking){box-shadow:0 0 18px 5px rgba(212,175,55,.55);}
   #kingSvg{width:100%; height:100%; display:block; transform:scale(.95); transform-origin:50% 100%;}
+  /* His collar is his to change (Master, Jan 1 2027 ~2:09 PM):
+     gold, high, or jeweled — clothes only, face and body never. */
+  #kingSvg .col{display:none;}
+  #kingSvg.collar-gold .col-gold, #kingSvg.collar-high .col-high, #kingSvg.collar-jeweled .col-jeweled{display:block;}
   #tiltG{transform-box:fill-box; transform-origin:50% 60%; transition:transform .8s ease;}
   #avatarWrap.listening:not(.speaking) #tiltG{transform:rotate(-2.6deg);}
   #headG{transform-box:fill-box; transform-origin:50% 88%; animation:kingsway 7s ease-in-out infinite;}
@@ -377,6 +381,24 @@
   #stage #avatarWrap::after{content:""; position:absolute; left:12%; right:12%; bottom:-16px; height:14px;
     background:radial-gradient(50% 100% at 50% 50%, rgba(0,0,0,.55), transparent 70%); z-index:-1;}
   #room-chat.bg-live #sceneSvg{animation:scenedrift 16s ease-in-out infinite alternate;}
+  /* THE WORKING SEAT (Master, Jan 1 2027 ~2:10 PM): when he is
+     getting ready to do work — handling something for Master,
+     researching ("let me take a look into it"), or sending an
+     email — he SITS at his desk: chair behind him, his figure
+     seated, the desk and computer in front of him, hands typing.
+     And Master SEES a message go: the envelope flies from his
+     desk, and the sent stamp lands when it is sent. */
+  #chairBack{position:absolute; left:50%; bottom:34px; transform:translateX(-50%); width:190px; z-index:1; display:none;}
+  #stage.working #chairBack{display:block;}
+  #stage.working #avatarWrap{transform:translateY(16px) scale(.93);}
+  #deskScene{position:relative; z-index:4;}
+  #mailFly{position:absolute; right:12%; bottom:64px; width:44px; z-index:5; display:none;}
+  #mailFly.fly{display:block; animation:mailfly 1.8s ease-in forwards;}
+  @keyframes mailfly{0%{transform:translate(0,0) rotate(0deg); opacity:1;}70%{opacity:1;}100%{transform:translate(-46vw,-120px) rotate(-14deg); opacity:0;}}
+  #sentStamp{position:absolute; right:10px; top:10px; z-index:5; display:none; padding:3px 10px;
+    border:2px solid #57d977; color:#57d977; border-radius:6px; font-size:11px; font-weight:bold;
+    letter-spacing:.12em; transform:rotate(6deg); background:rgba(0,0,0,.45);}
+  #sentStamp.on{display:block;}
   @keyframes scenedrift{0%{transform:scale(1.06) translateX(-6px);}100%{transform:scale(1.06) translateX(6px);}}
   /* THE APPROVAL GATE (Master, Jan 1 2027): his own proposed
      actions pause on this card — Approve / Don't Approve. */
@@ -461,6 +483,9 @@
         </g>
       </svg>
       <div id="stageFloor"></div>
+      <svg id="chairBack" viewBox="0 0 190 120" aria-hidden="true"><path d="M25 118 V46 a70 40 0 0 1 140 0 V118 h-16 V52 a54 30 0 0 0 -108 0 V118 z" fill="#2a1c07" stroke="#d4af37" stroke-width="2"/><circle cx="95" cy="34" r="9" fill="#d4af37"/></svg>
+      <svg id="mailFly" viewBox="0 0 44 30" aria-hidden="true"><rect x="1" y="1" width="42" height="28" rx="3" fill="#f2ead2" stroke="#d4af37" stroke-width="2"/><path d="M2 3 L22 17 L42 3" fill="none" stroke="#96700f" stroke-width="2"/></svg>
+      <div id="sentStamp">SENT</div>
       <div id="avatarWrap"><svg id="poseLayer" viewBox="0 0 120 120" aria-hidden="true"><g class="hand hand-raise"><rect x="97" y="52" width="9" height="20" rx="4" fill="#8a5a30"/><circle cx="101" cy="48" r="8" fill="#8a5a30"/><path d="M95 44 v-7 M99 42 v-9 M103 42 v-9 M107 44 v-7" stroke="#8a5a30" stroke-width="3" stroke-linecap="round"/></g><g class="hand hand-salute"><rect x="86" y="18" width="9" height="18" rx="4" fill="#8a5a30" transform="rotate(38 90 27)"/><circle cx="82" cy="14" r="7.5" fill="#8a5a30"/><path d="M77 10 v-6 M81 8 v-8 M85 8 v-8 M89 10 v-6" stroke="#8a5a30" stroke-width="2.6" stroke-linecap="round"/></g><g class="hand hand-pray"><path d="M60 84 C46 78 40 66 42 54 C52 58 58 66 60 76 C62 66 68 58 78 54 C80 66 74 78 60 84 Z" fill="#8a5a30" stroke="#d4af37" stroke-width="1.6"/><path d="M60 76 V58" stroke="#5d3a1a" stroke-width="2"/></g></svg><img id="stagePhoto" alt="Master, wearing the crown"><svg id="kingSvg" viewBox="0 0 120 120" role="img" aria-label="King Akbar, animated avatar">
         <defs>
           <radialGradient id="bgGrad" cx="50%" cy="34%" r="80%">
@@ -528,6 +553,11 @@
                real, not flat. The beard and head are drawn over the
                panel's top, as cloth sits under the chin. -->
           <path d="M6,120 C9,99 27,90 60,90 C93,90 111,99 114,120 Z" fill="url(#robeClothF)"/>
+          <g id="collarG">
+            <g class="col col-gold"><path d="M44 92 L60 104 L76 92 L76 99 L60 111 L44 99 Z" fill="url(#robeGoldF)"/></g>
+            <g class="col col-high"><path d="M42 90 h36 v9 c-6 4 -12 6 -18 6 c-6 0 -12 -2 -18 -6 z" fill="url(#robeGoldF)"/><path d="M42 90 h36" stroke="#96700f" stroke-width="1.6"/></g>
+            <g class="col col-jeweled"><path d="M44 92 L60 104 L76 92 L76 99 L60 111 L44 99 Z" fill="url(#robeGoldF)"/><circle cx="52" cy="98" r="1.8" fill="#7a1f1f"/><circle cx="60" cy="102" r="2.1" fill="#14532d"/><circle cx="68" cy="98" r="1.8" fill="#274b73"/></g>
+          </g>
           <path d="M6,120 C9,99 27,90 60,90 C93,90 111,99 114,120 Z" fill="url(#robeSheenF)"/>
           <path d="M25,98 C27,105 27,112 25,120" stroke="#000" stroke-width="2.4" fill="none" opacity=".25"/>
           <path d="M95,98 C93,105 93,112 95,120" stroke="#000" stroke-width="2.4" fill="none" opacity=".25"/>
@@ -1337,6 +1367,17 @@ function kapsDoing(t){
   if(bar){ bar.innerHTML = ""; if(t){ const sp = document.createElement("span"); sp.className = "flow"; sp.textContent = t; bar.appendChild(sp); } bar.classList.toggle("on", !!t); }
   const dock = document.getElementById("doingDock");
   if(dock){ dock.textContent = t || ""; dock.classList.toggle("on", !!t); }
+  /* The working seat follows his words (Master, Jan 1 2027): work
+     talk seats him at his desk; sending talk flies the envelope;
+     sent talk lands the stamp where Master can see it. */
+  var stg2 = document.getElementById("stage");
+  if(stg2){
+    var working = !!t && /(research|look into|looking|search|working|handling|checking|sending|send|email|mail|typing|reading)/i.test(t);
+    stg2.classList.toggle("working", working);
+    var dsk = document.getElementById("deskScene"); if(dsk) dsk.classList.toggle("on", working);
+    if(t && /sending/i.test(t)){ var mf = document.getElementById("mailFly"); if(mf){ mf.classList.remove("fly"); void mf.offsetWidth; mf.classList.add("fly"); } }
+    if(t && /\bsent\b/i.test(t)){ var ss = document.getElementById("sentStamp"); if(ss){ ss.classList.add("on"); setTimeout(function(){ ss.classList.remove("on"); }, 4200); } }
+  }
   if(callMode) setCallStatus(t);
 }
 const KAPS_ROOM_DOING = { chat: "Here with you, Master", search: "Going to Search…",
@@ -2966,8 +3007,23 @@ loadCore().then(() => {
   var ROBES = {
     "royal black robe": ["#26262c", "#131316", "#060607"],
     "kente royal cloth": ["#c9971c", "#7a1f1f", "#14532d"],
-    "military dress black": ["#23261e", "#12140c", "#050604"]
+    "military dress black": ["#23261e", "#12140c", "#050604"],
+    "royal purple robe": ["#3b2a5e", "#241640", "#120a24"],
+    "emerald royal robe": ["#0f5132", "#08331f", "#041a10"],
+    "white royal robe": ["#e8e4da", "#b8b2a4", "#7d786c"]
   };
+  var COLLARS = ["gold collar", "high collar", "jeweled collar"];
+  function dressCollar(name){
+    var n = String(name || "").toLowerCase();
+    var style = /jeweled|jewel|gem/.test(n) ? "jeweled" : /high|tall|standing/.test(n) ? "high" : "gold";
+    var svg = document.getElementById("kingSvg");
+    if(!svg) return false;
+    svg.classList.remove("collar-gold", "collar-high", "collar-jeweled");
+    svg.classList.add("collar-" + style);
+    try{ localStorage.setItem("kaps_collar", style); }catch(e){}
+    return style;
+  }
+  window.kapsDressCollar = dressCollar;
   var BGS = { "the castle throne room": "bg-throne", "the empire court": "bg-court", "night over the empire": "bg-night", "the empire": "bg-empire", "the plain room": "" };
   function bgName(raw){
     var n = String(raw || "").toLowerCase();
@@ -3008,6 +3064,7 @@ loadCore().then(() => {
   }
   try{
     var o = localStorage.getItem("kaps_outfit"); if(o) dress("outfit", o);
+    var c0 = localStorage.getItem("kaps_collar"); if(c0) dressCollar(c0); else dressCollar("gold collar");
     var g = localStorage.getItem("kaps_background"); if(g) dress("background", g);
     if(localStorage.getItem("kaps_bg_live") === "1"){ var rm1 = document.getElementById("room-chat"); if(rm1) rm1.classList.add("bg-live"); }
   }catch(e){}
@@ -3136,6 +3193,21 @@ loadCore().then(() => {
     ask = async function(text){
       var t = String(text || "");
       var low = t.toLowerCase();
+      if(/collar/.test(low) && window.kapsDressCollar){
+        var cstyle = kapsDressCollar(low);
+        var ctxt = "I changed my collar, Master \u2014 I am wearing the " + cstyle + " collar now.";
+        kapsDoing("Changing my collar\u2026");
+        addMsg("King Akbar", ctxt); speak(ctxt); return;
+      }
+      if(/(look better|dress better|fresh look|new look|sharpen up|fix yourself up)/.test(low)){
+        var robeNames = ["royal black robe", "kente royal cloth", "military dress black", "royal purple robe", "emerald royal robe", "white royal robe"];
+        var pick = robeNames[Math.floor(Math.random() * robeNames.length)];
+        if(window.kapsDress) kapsDress("outfit", pick);
+        var cs2 = window.kapsDressCollar ? kapsDressCollar(["gold collar", "high collar", "jeweled collar"][Math.floor(Math.random() * 3)]) : "gold";
+        var ltxt = "I dressed myself better, Master \u2014 the " + pick + " with the " + cs2 + " collar. How do I look?";
+        kapsDoing("Dressing myself better\u2026");
+        addMsg("King Akbar", ltxt); speak(ltxt); return;
+      }
       if(/background/.test(low) && /(video|moving|animated|live)/.test(low)){
         var rm0 = document.getElementById("room-chat");
         if(rm0){ rm0.classList.add("bg-live"); try{ localStorage.setItem("kaps_bg_live", "1"); }catch(e){} }
