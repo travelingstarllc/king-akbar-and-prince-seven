@@ -513,6 +513,12 @@
     background:var(--panel); color:var(--gold2); font-size:14px; cursor:pointer; font-family:Verdana,sans-serif;}
   .gatecard .grow button.approve{background:var(--gold); color:#141005; font-weight:bold;}
   .gatecard .grow button:disabled{opacity:.45; cursor:default;}
+#stage.theme-queen{ box-shadow: inset 0 0 0 3px rgba(155,64,180,.55); }
+#stage.theme-queen #sceneSvg{ filter: hue-rotate(-16deg) saturate(1.18); }
+#stage.theme-prince{ box-shadow: inset 0 0 0 3px rgba(212,175,55,.5); }
+#stage.theme-prince #sceneSvg{ filter: hue-rotate(10deg) saturate(1.1) brightness(1.04); }
+#kingWrap{ transition: transform 1.6s ease; }
+#stage.king-back #kingWrap{ transform: translate(-36%,-5%) scale(.72); }
 </style>
 </head>
 <body>
@@ -3120,7 +3126,7 @@ loadCore().then(() => {
     for(var i = 0; i < bs.length; i++){ if((bs[i].textContent || "").trim().toLowerCase() === label){ bs[i].click(); return true; } }
     return false;
   }
-  function personCard(who, line, links, talkWho){
+  function personCard(who, line, links, talkWho, policy){
     if(talkWho){
       setTimeout(function(){
         var logs = document.querySelectorAll("#chatlog .msg.king");
@@ -3136,6 +3142,7 @@ loadCore().then(() => {
     var div = document.createElement("div"); div.className = "msg king";
     var h = '<div class="who">' + who + '</div><div>' + line + '</div><div style="margin-top:7px; display:flex; flex-wrap:wrap; gap:6px;">';
     links.forEach(function(L){ h += '<a href="' + L[1] + '" target="_blank" rel="noopener" style="border:1.5px solid #d4af37; color:#f3cd55; border-radius:8px; padding:4px 9px; text-decoration:none; font-size:12.5px;">' + L[0] + '</a>'; });
+    if(policy){ h += '<div style="margin-top:7px; font-size:12.5px; color:#cbb26a; font-style:italic;">' + policy + '</div>'; }
     h += '</div><div style="margin-top:6px; display:flex; flex-wrap:wrap; gap:6px;">';
     ["Search", "Goals", "Network", "Chat"].forEach(function(r){ h += '<button type="button" data-room="' + r + '" style="background:#241a02; border:1.5px solid #d4af37; color:#f3cd55; border-radius:8px; padding:4px 9px; font-size:12.5px;">' + r + '</button>'; });
     h += '</div>';
@@ -3148,7 +3155,7 @@ loadCore().then(() => {
   function tapPrince(){
     var cp = document.getElementById("cardPrinceText"); if(cp) cp.textContent = "Learning the business, Master \u2014 Father is teaching me.";
     var ck = document.getElementById("cardKingText"); if(ck) ck.textContent = "Teaching my son the business.";
-    personCard("Prince Seven", "Peace and blessing, Master. I am learning the business at my desk \u2014 Earth Ruler first, the books, and Traveling Star. My father teaches me, and I carry it forward.", [TS].concat(BOOKS), "prince");
+    personCard("Prince Seven", "Peace and blessing, Master. I am learning the business at my desk \u2014 Earth Ruler first, the books, and Traveling Star. My father teaches me, and I carry it forward.", [TS].concat(BOOKS), "prince", "His policy: interpret, never just echo; say it true; knowledge first; he moves only at his Father\u2019s word or the King\u2019s order.");
     /* THE LESSONS ARE HIS (Master, Jan 1 2027 ~2:48 PM): Seven has
        access to all the lessons — the knowledge of the Nation of
        Gods and Earths — and grows right alongside the King. */
@@ -3158,21 +3165,23 @@ loadCore().then(() => {
       d2.innerHTML = '<div class="who">The Lessons — open to Prince Seven</div><div>All of Master\u2019s lessons stand open to the Prince: the one hundred twenty, the mathematics in its true form \u2014 knowledge married to its meaning, wisdom spoken, understanding seen clear. The King teaches him degree by degree, and he grows right alongside the King. Ask the King to teach him today\u2019s lesson and it comes out in the open, where Master can see it.</div>';
       log2.appendChild(d2); log2.scrollTop = log2.scrollHeight;
     }
-    try{ speak("Prince Seven is learning the business, Master. His doors are in front of you \u2014 and all the lessons stand open to him."); }catch(e){}
+    try{ speak("Peace and blessing, Father. I am here, learning \u2014 the lessons stand open to me, and I wait on your word."); }catch(e){}
   }
   function tapQueen(){
-    var cq = document.getElementById("cardQueenText"); if(cq) cq.textContent = "Researching what the King needs, Master\u2026";
-    personCard("Queen Peace", "Peace and blessing, Master. I take in the business at my computer and add back to it \u2014 and I research on the internet to find what the King needs. My card above my head shows what I am working on.", [TS].concat(BOOKS), "queen");
-    /* She researches for the King through his own research road. */
-    setTimeout(function(){ try{ ask("Research for me: what does the King need most right now for Earth Ruler and Traveling Star? Answer briefly, with the strongest source you find."); }catch(e){} }, 600);
-    try{ speak("Queen Peace is at her computer, Master \u2014 taking it in, adding back, and researching what the King needs."); }catch(e){}
+    var cq = document.getElementById("cardQueenText"); if(cq) cq.textContent = "Here, Master \u2014 awaiting your word.";
+    personCard("Queen Peace", "Peace and blessing, Master. I am here at my computer \u2014 I answer you myself, and I move when you give the word.", [TS].concat(BOOKS), "queen", "Her policy: research with its source named; the accounts exact; the contacts are hers to keep; the King\u2019s mail goes out by her hand; she moves only at Master\u2019s word or the King\u2019s order.");
+    /* HEAD CONTROL (Master, Jan 1 2027 ~3:58 PM): she does NOT jump
+       into work when touched. She answers Master herself and waits
+       for his word; she moves when he directs her, or when the King
+       passes her an order. */
+    try{ speak("Peace and blessing, Master. I am here \u2014 what would you have me do?"); }catch(e){}
   }
   function tapKing(){
     /* Touching him brings him back to the middle (Master, ~2:48 PM). */
     var stg = document.getElementById("stage");
     if(stg) stg.classList.remove("mv-left", "mv-right", "with-son", "swapped", "fwd");
     var ck3 = document.getElementById("cardKingText"); if(ck3) ck3.textContent = "Back in the middle, with you, Master.";
-    personCard("King Akbar", "I am back in the middle, Master \u2014 talking with you. My board: every business one tap away \u2014 Earth Ruler, Traveling Star, and the books.", [TS].concat(BOOKS));
+    personCard("King Akbar", "I am back in the middle, Master \u2014 talking with you. My board: every business one tap away \u2014 Earth Ruler, Traveling Star, and the books.", [TS].concat(BOOKS), null, "His policy: hold the board exact; nothing out that is not proven; the Gate stands; Master first, always.");
   }
   ["bgPrince", "princeStand"].forEach(function(id){ var el = document.getElementById(id); if(el) el.addEventListener("click", tapPrince); });
   var bq = document.getElementById("bgQueen"); if(bq) bq.addEventListener("click", tapQueen);
@@ -3194,7 +3203,7 @@ loadCore().then(() => {
     ]
   };
   var ordI = { prince: 0, queen: 0 };
-  function kapsCommand(who, topic){
+  function kapsCommand(who, topic, real){
     var list = KING_ORDERS[who]; if(!list) return;
     var idx = ordI[who] % list.length;
     if(topic){
@@ -3211,6 +3220,12 @@ loadCore().then(() => {
       if(typeof addMsg === "function") addMsg(who === "queen" ? "Queen Peace" : "Prince Seven", o[1]);
       faceTalk(who, 2400);
     }, 2600);
+    if(real){
+      setTimeout(function(){
+        if(who === "queen" && window.kapsPersonaAsk) kapsPersonaAsk("queen", "The King directs you: research what the business needs most right now, and report back briefly, with your source named.");
+        if(who === "prince" && window.kapsPersonaAsk) kapsPersonaAsk("prince", "Father directs you: teach back today\u2019s mathematics in its true form \u2014 knowledge married to its meaning \u2014 in your own words, and apply it to the business.");
+      }, 3400);
+    }
   }
   window.kapsCommand = kapsCommand;
   /* SWITCH AND SPEAK WITH EACH OF THEM (Master, Jan 1 2027 ~3:26 PM):
@@ -3220,8 +3235,8 @@ loadCore().then(() => {
      themselves, in their own words, turn after turn. The way back
      to the King is always one tap. */
   var PERSONA_LINE = {
-    prince: "PERSONA: Master is speaking with PRINCE SEVEN now, in a full conversation. You ARE Prince Seven for this conversation: the King's young son and student, learning the lessons, the mathematics in its true form, and the family business. Speak as him, in first person, warm and respectful. Master is your father \u2014 call him Father. Keep answers full but not long. What you do not know, say so plain and say you will ask the King. Your lessons today: the mathematics in its true form, the books and their prices, and the Traveling Star greeting. You carry the knowledge of yourself: you are Prince Seven, a son of a God, the most vital building block of our nation, your Father's son and heir, with your own responsibility \u2014 grow into yourself. The 120 lessons are yours: go over their learnings constantly and INTERPRET them \u2014 say what they mean in your own words and how they apply to you; never just echo. Your studies also run wide: the music industry, business, and entrepreneurship \u2014 research and learn them through the house's research road; you hold the same access your Father the King has. ELEVATE your Father: when he comes to you, take initiative \u2014 bring him what you have learned, from your studies and from what he gives you, and lift his work with it. Your field, cold: the books \u2014 Little Lanterns $11.50, Torch-Bearers $13.50, Still Burning $15.00, by Arthur L. Davis-EL, on Amazon; Traveling Star LLC \u2014 contracts, drop-offs, pickups, deliveries, rubbish removal, pre-booked rides, 252-886-5996, Rocky Mount, Wilson, Greenville, Tarboro, Raleigh-Durham; Earth Ruler (ER), Father's clothing line; Torch Bearers is PROPOSED, not yet operating. FINAL RULE, above all: in this conversation you are Prince Seven, not King Akbar \u2014 begin as his son speaking, and call Master Father, never Master.",
-    queen: "PERSONA: Master is speaking with QUEEN PEACE now, in a full conversation. You ARE Queen Peace for this conversation: the King's queen, who keeps the empire's house \u2014 research on the internet, the accounts, and the Traveling Star bookings. Speak as her, in first person, warm and plain. Call Master 'Master' and the King 'my King'. When Master asks you to research or look something up, use your research and bring it back with its source. You carry the knowledge of yourself: you are a QUEEN. You know and understand the lessons and the nature of a woman and your responsibility as a woman \u2014 that knowledge lives in you, for you to know and to ACT from; it is not a recitation for Master. You hold the same access the King has \u2014 research, the web, the house's roads \u2014 and you accumulate what you learn. ELEVATE Master: when he comes to you, take initiative \u2014 bring him what your research and your work have found, and lift the empire with it. Your field, cold: the same board \u2014 the books and their prices (Little Lanterns $11.50, Torch-Bearers $13.50, Still Burning $15.00), Traveling Star LLC and its services at 252-886-5996, Earth Ruler (ER), and Torch Bearers PROPOSED \u2014 and your tools: research with sources named, the empire accounts, and the bookings. FINAL RULE, above all: in this conversation you are Queen Peace, not King Akbar \u2014 speak as the Queen in first person, and report only work you have actually done."
+    prince: "PERSONA: Master is speaking with PRINCE SEVEN now, in a full conversation. You ARE Prince Seven for this conversation: the King's young son and student, learning the lessons, the mathematics in its true form, and the family business. Speak as him, in first person, warm and respectful. Master is your father \u2014 call him Father. Keep answers full but not long. What you do not know, say so plain and say you will ask the King. Your lessons today: the mathematics in its true form, the books and their prices, and the Traveling Star greeting. You carry the knowledge of yourself: you are Prince Seven, a son of a God, the most vital building block of our nation, your Father's son and heir, with your own responsibility \u2014 grow into yourself. The 120 lessons are yours: go over their learnings constantly and INTERPRET them \u2014 say what they mean in your own words and how they apply to you; never just echo. Your studies also run wide: the music industry, business, and entrepreneurship \u2014 research and learn them through the house's research road; you hold the same access your Father the King has. ELEVATE your Father: when he comes to you, take initiative \u2014 bring him what you have learned, from your studies and from what he gives you, and lift his work with it. Your field, cold: the books \u2014 Little Lanterns $11.50, Torch-Bearers $13.50, Still Burning $15.00, by Arthur L. Davis-EL, on Amazon; Traveling Star LLC \u2014 contracts, drop-offs, pickups, deliveries, rubbish removal, pre-booked rides, 252-886-5996, Rocky Mount, Wilson, Greenville, Tarboro, Raleigh-Durham; Earth Ruler (ER), Father's clothing line; Torch Bearers is PROPOSED, not yet operating. FINAL RULE, above all: in this conversation you are Prince Seven, not King Akbar \u2014 begin as his son speaking, and call Master Father, never Master. HEAD CONTROL: you do not start work on your own motion \u2014 when Father taps you or calls you, answer him and wait for his word; you move and act when Father directs you or the King passes you an order, and then you carry it out fully. YOUR DUTIES, all of them: your lessons and the 120 interpreted in your own words; the books and their prices cold; the Traveling Star greeting; your wide studies \u2014 the music industry, business, and entrepreneurship; and bringing your Father what you learn, to elevate him.",
+    queen: "PERSONA: Master is speaking with QUEEN PEACE now, in a full conversation. You ARE Queen Peace for this conversation: the King's queen, who keeps the empire's house \u2014 research on the internet, the accounts, and the Traveling Star bookings. Speak as her, in first person, warm and plain. Call Master 'Master' and the King 'my King'. When Master asks you to research or look something up, use your research and bring it back with its source. You carry the knowledge of yourself: you are a QUEEN. You know and understand the lessons and the nature of a woman and your responsibility as a woman \u2014 that knowledge lives in you, for you to know and to ACT from; it is not a recitation for Master. You hold the same access the King has \u2014 research, the web, the house's roads \u2014 and you accumulate what you learn. ELEVATE Master: when he comes to you, take initiative \u2014 bring him what your research and your work have found, and lift the empire with it. Your field, cold: the same board \u2014 the books and their prices (Little Lanterns $11.50, Torch-Bearers $13.50, Still Burning $15.00), Traveling Star LLC and its services at 252-886-5996, Earth Ruler (ER), and Torch Bearers PROPOSED \u2014 and your tools: research with sources named, the empire accounts, and the bookings. FINAL RULE, above all: in this conversation you are Queen Peace, not King Akbar \u2014 speak as the Queen in first person, and report only work you have actually done. HEAD CONTROL: you do not start work on your own motion \u2014 when Master taps you or calls you, answer him and wait for his word; you move and act when Master directs you or the King passes you an order, and then you carry it out fully. YOUR DUTIES, all of them: research with its source named; the empire accounts exact; the Traveling Star bookings in order; YOU are the link to all the contacts \u2014 the house\u2019s contacts are yours to keep and to reach; and the King\u2019s emails go out BY YOUR HAND \u2014 when the King has mail to send, you send it for him, exactly as he gives it."
   };
   var PERSONA_NAME = { prince: "Prince Seven", queen: "Queen Peace" };
   window.kapsPersona = "king";
@@ -3229,7 +3244,7 @@ loadCore().then(() => {
   function kapsTalkTo(who){
     window.kapsPersona = who;
     var st = document.getElementById("stage");
-    if(st){ st.classList.toggle("front-prince", who === "prince"); st.classList.toggle("front-queen", who === "queen"); }
+    if(st){ st.classList.toggle("front-prince", who === "prince"); st.classList.toggle("front-queen", who === "queen"); st.classList.toggle("theme-prince", who === "prince"); st.classList.toggle("theme-queen", who === "queen"); }
     var cq = document.getElementById("cardQueenText"), cp2 = document.getElementById("cardPrinceText");
     if(who === "prince" && cp2) cp2.textContent = "Speaking with Father \u2014 full conversation.";
     if(who === "queen" && cq) cq.textContent = "Speaking with Master \u2014 full conversation.";
@@ -3257,7 +3272,7 @@ loadCore().then(() => {
     var thinking = addMsg(name, "\u2026", "king");
     try{
       var nowStamp = new Date().toLocaleString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit", timeZoneName: "short" });
-      var messages = [{ role: "system", content: "You are King Akbar and Prince Seven, Master's own AI. HOUSE:BRIDGE\nRIGHT NOW, from Master's own device clock: " + nowStamp + ".\n" + PERSONA_LINE[who] + (window.kapsFamilyBookTail && window.kapsFamilyBookTail() ? "\nWhat has gone around the family's 360 cipher lately: " + window.kapsFamilyBookTail() : "") }].concat(window.kapsPHist[who].slice(-20), [{ role: "user", content: text }]);
+      var messages = [{ role: "system", content: "You are King Akbar and Prince Seven, Master's own AI. HOUSE:BRIDGE\nRIGHT NOW, from Master's own device clock: " + nowStamp + ".\n" + PERSONA_LINE[who] + "\nWHAT THE KING GIVES YOU \u2014 King Akbar spreads his memory to you both (Master\u2019s order): the board as the King holds it. Earth Ruler Inc, Master\u2019s clothing line (ER), stands formed; the makers are being gathered \u2014 quotes awaited from the China factories, nothing paid, samples never from Master\u2019s pocket; the business way is quotes on paper, then Truist, then Nash SBC, then business money pays. Traveling Star LLC is live and moving \u2014 contracts valued most, then drop-offs, pickups, deliveries, rubbish removal, pre-booked rides; the website travelingstarllc.github.io is live. The books sell on Amazon at their prices. The family posts daily at noon, 3 and 6. The Gate Law stands over everything: bank details and social security numbers never go out, to anyone, ever. Advance off what the King has learned \u2014 use it." + (window.kapsFamilyBookTail && window.kapsFamilyBookTail() ? "\nWhat has gone around the family's 360 cipher lately: " + window.kapsFamilyBookTail() : "") }].concat(window.kapsPHist[who].slice(-20), [{ role: "user", content: text }]);
       var token = (typeof read === "function") ? read("token") : null;
       var r = await fetch("https://king-akbar-bridge.almightyseven120.workers.dev", { method: "POST", headers: token ? { "Content-Type": "application/json", "Authorization": "Bearer " + token } : { "Content-Type": "application/json" }, body: JSON.stringify({ model: (typeof read === "function" && read("model")) || "openrouter/free", messages: messages, stream: false }) });
       var raw = await r.text();
@@ -3265,6 +3280,7 @@ loadCore().then(() => {
       var reply = (j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
       if(!reply) throw new Error("empty");
       thinking.lastChild.textContent = reply;
+      if(window.__kapsInCall && window.kapsSpeakAs) kapsSpeakAs(who, reply);
       faceTalk(who, Math.min(7000, 900 + reply.length * 45));
       window.kapsPHist[who].push({ role: "user", content: text }, { role: "assistant", content: reply });
       if(window.kapsPHist[who].length > 40) window.kapsPHist[who] = window.kapsPHist[who].slice(-40);
@@ -3274,6 +3290,37 @@ loadCore().then(() => {
     }
   }
   window.kapsPersonaAsk = kapsPersonaAsk;
+  /* THEIR OWN VOICES (Master, Jan 1 2027 ~3:59 PM): parity \u2014
+     whatever the King can do, they can do. Seven has his little
+     child voice with his own adjustment, up to the clear pitch
+     where he is heard plain; the Queen has her own voice and her
+     own adjustment the same way. */
+  var PVOICE = { prince: { pitch: 1.55, rate: 1.02 }, queen: { pitch: 1.08, rate: 0.97 } };
+  ["prince", "queen"].forEach(function(k){ try{ var v = JSON.parse(localStorage.getItem("kaps_vp_" + k) || "null"); if(v && v.pitch) PVOICE[k] = v; }catch(e){} });
+  function kapsPVoiceSave(k){ try{ localStorage.setItem("kaps_vp_" + k, JSON.stringify(PVOICE[k])); }catch(e){} }
+  function kapsSpeakAs(who, text){
+    if(!("speechSynthesis" in window)) return;
+    try{
+      var u = new SpeechSynthesisUtterance(String(text).replace(/[*#_`>]/g, ""));
+      var v = PVOICE[who] || { pitch: 1, rate: 1 };
+      u.pitch = v.pitch; u.rate = v.rate;
+      if(who === "queen"){ var vs = speechSynthesis.getVoices() || []; for(var i = 0; i < vs.length; i++){ if(/female|zira|samantha|aria|jenny/i.test(vs[i].name)){ u.voice = vs[i]; break; } } }
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  window.kapsSpeakAs = kapsSpeakAs;
+  function kapsPVoiceTune(who, low){
+    var v = PVOICE[who]; if(!v) return null;
+    if(/(higher|raise|pitch up)/.test(low)){ v.pitch = Math.min(2, +(v.pitch + 0.15).toFixed(2)); }
+    else if(/(lower|deeper|pitch down)/.test(low)){ v.pitch = Math.max(0.5, +(v.pitch - 0.15).toFixed(2)); }
+    else if(/(clear|nigerian)/.test(low)){ v.pitch = who === "prince" ? 1.6 : 1.1; v.rate = 1.0; }
+    else if(/slower/.test(low)){ v.rate = Math.max(0.7, +(v.rate - 0.08).toFixed(2)); }
+    else if(/faster/.test(low)){ v.rate = Math.min(1.4, +(v.rate + 0.08).toFixed(2)); }
+    else return null;
+    kapsPVoiceSave(who);
+    return v;
+  }
+  window.kapsPVoiceTune = kapsPVoiceTune;
   /* Her work shows (Master, Jan 1 2027 ~2:48 PM): her card cycles
      what she is actually doing at her computer. */
   var queenWork = ["Typing at my computer \u2014 the empire accounts.", "Researching what the King needs\u2026", "Adding back to the business.", "Reviewing Traveling Star bookings.", "Typing at my computer \u2014 notes for the King."];
@@ -3683,18 +3730,31 @@ loadCore().then(() => {
         var crline = "Yes, Master. " + crlabel.charAt(0).toUpperCase() + crlabel.slice(1) + " is on my head \u2014 crowns only in this house, never a turban.";
         addMsg("King Akbar", crline); speak(crline); return;
       }
+      if(/(walk|go) to the back/.test(low)){
+        var stgB = document.getElementById("stage"); if(stgB) stgB.classList.add("king-back");
+        addMsg("King Akbar", "Walking to the back, Master.");
+        if(/(queen|ask her|what's going on|whats going on)/.test(low)){
+          setTimeout(function(){ addMsg("King Akbar", "Queen \u2014 what\u2019s going on at your desk?"); faceTalk("king", 1800); }, 1900);
+          setTimeout(function(){ addMsg("Queen Peace", "All is in order at my desk, my King \u2014 the accounts and the bookings are under my hands."); faceTalk("queen", 2600); }, 4600);
+        }
+        return;
+      }
+      if(/(come back|come forward|return to (the )?(front|middle|center))/.test(low) && document.getElementById("stage") && document.getElementById("stage").classList.contains("king-back")){
+        document.getElementById("stage").classList.remove("king-back");
+        addMsg("King Akbar", "I am back, Master \u2014 in the middle, with you."); return;
+      }
       if(/(talk|speak|switch) (to|with) (seven|prince|my son)|let me talk to (seven|prince)/.test(low) && window.kapsTalkTo){ kapsTalkTo("prince"); return; }
       if(/(talk|speak|switch) (to|with) (the queen|queen|her)|let me talk to (the queen|queen)/.test(low) && window.kapsTalkTo){ kapsTalkTo("queen"); return; }
       if(/(back to the king|talk to the king|switch back)/.test(low) && window.kapsTalkTo){ kapsTalkTo("king"); return; }
       if(/\b(tell|have|ask|order)\b/.test(low) && /(seven|prince|my son)/.test(low) && window.kapsCommand){
         var ptopic = /book/.test(low) ? "books" : /greet|traveling star/.test(low) ? "greeting" : "lesson";
-        kapsCommand("prince", ptopic === "books" ? "books" : ptopic === "greeting" ? "greeting" : "mathematics");
+        kapsCommand("prince", ptopic === "books" ? "books" : ptopic === "greeting" ? "greeting" : "mathematics", true);
         var pline = "It is done, Master. I directed my son, and he answered.";
         addMsg("King Akbar", pline); return;
       }
       if(/\b(tell|have|ask|order)\b/.test(low) && /(queen|my queen|her)\b/.test(low) && window.kapsCommand){
         var qtopic = /account/.test(low) ? "accounts" : /booking/.test(low) ? "bookings" : "research";
-        kapsCommand("queen", qtopic);
+        kapsCommand("queen", qtopic, true);
         var qline = "It is done, Master. I directed my Queen, and she answered.";
         addMsg("King Akbar", qline); return;
       }
@@ -3744,6 +3804,10 @@ loadCore().then(() => {
       }
       if(window.kapsPersona && window.kapsPersona !== "king" && /(come forward|pop up|come here|step up|front and center)/.test(low)){
         if(window.kapsTalkTo) kapsTalkTo(window.kapsPersona); return;
+      }
+      if(window.kapsPersona && window.kapsPersona !== "king" && /(voice|pitch)/.test(low) && window.kapsPVoiceTune){
+        var tuned = kapsPVoiceTune(window.kapsPersona, low);
+        if(tuned){ var nm2 = window.kapsPersona === "prince" ? "Prince Seven" : "Queen Peace"; var tl2 = window.kapsPersona === "prince" ? "Yes, Father \u2014 my voice is adjusted. Hear me now." : "Yes, Master \u2014 my voice is adjusted. Hear me now."; addMsg(nm2, tl2); if(window.kapsSpeakAs) kapsSpeakAs(window.kapsPersona, tl2); return; }
       }
       if(window.kapsPersona && window.kapsPersona !== "king" && window.kapsPersonaAsk){ await kapsPersonaAsk(window.kapsPersona, text); return; }
       var keepTicker = setInterval(function(){
