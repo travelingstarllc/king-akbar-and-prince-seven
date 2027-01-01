@@ -1038,6 +1038,9 @@ function cueKingAction(a){
     el.click();
     return true;
   }
+  if(a.type === "voice"){
+    return (typeof kapsVoiceTune === "function") ? kapsVoiceTune(a.target) : false;
+  }
   if(a.type !== "video") return false;
   goRoom("videos");
   const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -1863,6 +1866,32 @@ function kapsStatic(pitch, rate, vstatic){
   r = Math.min(1.35, Math.max(0.6, r));
   return {pitch:p, rate:r};
 }
+/* THE VOICE TUNE, BY HIS OWN HAND (Master, Jan 1, 2027): his
+   voice shape is one of his own tools, under the self-adjust
+   permission. Master's shape-words move his own settings; he
+   speaks right after, in the new shape, so Master hears it. */
+function kapsVoiceTune(name){
+  const t = String(name || "").toLowerCase();
+  let p = parseFloat(read("vpitch") || "0.95");
+  let r = parseFloat(read("vrate") || "0.92");
+  let cl = parseFloat(read("vclarity") || "50");
+  let st = parseFloat(read("vstatic") || "0");
+  let label = "";
+  if(t === "deeper"){ p = Math.max(0.45, +(p - 0.13).toFixed(2)); r = Math.max(0.75, +(r - 0.03).toFixed(2)); label = "deeper and lower"; }
+  else if(t === "higher"){ p = Math.min(1.0, +(p + 0.13).toFixed(2)); r = Math.min(1.15, +(r + 0.02).toFixed(2)); label = "higher and lighter"; }
+  else if(t === "normal"){ p = 0.95; r = 0.92; label = "back to my regular voice"; }
+  else if(t === "clearer"){ cl = 88; label = "clearer"; }
+  else if(t === "static"){ st = 75; label = "the static cleared out"; }
+  else if(t === "slower"){ r = Math.max(0.7, +(r - 0.07).toFixed(2)); label = "slower"; }
+  else if(t === "faster"){ r = Math.min(1.2, +(r + 0.07).toFixed(2)); label = "faster"; }
+  else return false;
+  store("vpitch", String(p)); store("vrate", String(r)); store("vclarity", String(cl)); store("vstatic", String(st));
+  const mir = [["vsPitch", p], ["vsRate", r], ["vsClarity", cl], ["vsStatic", st], ["setPitch", p], ["setRate", r]];
+  mir.forEach(([id, v]) => { const el = document.getElementById(id); if(el) el.value = v; });
+  if(typeof addMsg === "function") addMsg("King Akbar", "I adjusted my own voice, Master \u2014 " + label + " (depth " + p.toFixed(2) + ", speed " + r.toFixed(2) + ").");
+  if(typeof speak === "function") speak("Peace and blessing, Master. My voice is " + label + " now. Hear me.");
+  return true;
+}
 function vsPreview(text, voice, pitch, rate){
   if(!("speechSynthesis" in window)) return;
   if(read("vmuted") === "1"){
@@ -2212,6 +2241,15 @@ function parseCommand(raw){
   if(m = clean.match(/^tell your operator[:,]?\s*(.*)$/i)) return relayOrder(m[1]);
   if(m = clean.match(/^pass (?:this|it|that)(?: one)?(?: on)? to king akbar[:,]?\s*(.*)$/i)) return relayOrder(m[1]);
   /* IDEAS — create and keep; take away. */
+    /* THE VOICE TUNE — Master's shape-words for his voice: deep,
+     low, dark, high, clear. His own hand moves his settings. */
+  if(/\b(clear|less|no|remove|out)\b[^.]*\bstatic\b/i.test(clean) || /\bstatic\b[^.]*\b(out|clear)\b/i.test(clean)) return { kind: "voice-tune", tune: "static" };
+  if(/\b(regular|normal) voice\b/i.test(clean) || /\bback to normal\b/i.test(clean)) return { kind: "voice-tune", tune: "normal" };
+  if(/\bnot (so |that )?deep\b/i.test(clean) || /(make|set|turn|go|sound|talk|raise)[^.]*\b(higher|lighter)\b/i.test(clean) || /\bhigher\b[^.]*\bvoice\b/i.test(clean)) return { kind: "voice-tune", tune: "higher" };
+  if(/(make|set|turn|go|sound|talk|get)[^.]*\b(deep|deeper|lower|darker|dark)\b/i.test(clean) || /\b(deep|deeper|lower|darker)\b[^.]*\bvoice\b/i.test(clean) || /\byour voice\b[^.]*\b(deep|deeper|low|dark)\b/i.test(clean) || /^deep voice/i.test(clean)) return { kind: "voice-tune", tune: "deeper" };
+  if(/\bvoice\b[^.]*\bclear/i.test(clean) || /\bclear(er)?\b[^.]*\bvoice\b/i.test(clean) || /^clearer[.!]?$/i.test(clean)) return { kind: "voice-tune", tune: "clearer" };
+  if(/\b(slower|slow down)\b/i.test(clean) && clean.split(" ").length <= 8) return { kind: "voice-tune", tune: "slower" };
+  if(/\b(faster|speed up)\b/i.test(clean) && clean.split(" ").length <= 8) return { kind: "voice-tune", tune: "faster" };
   if(m = clean.match(/^(?:create|add) an idea[:,]?\s*(.+)$/i)) return { kind: "idea-add", text: m[1].trim() };
   if(m = clean.match(/^new idea\s*[:,—-]?\s*(.+)$/i)) return { kind: "idea-add", text: m[1].trim() };
   if(m = clean.match(/^add (.+) to (?:my |the )?ideas$/i)) return { kind: "idea-add", text: m[1].trim() };
@@ -2431,6 +2469,8 @@ async function routeCommand(text){
     const d = document.getElementById("settings");
     if(d && !d.open) document.getElementById("openSettings").click();
     routerSay("Settings are open, Master \u2014 everything this app holds is yours to change.");
+  } else if(cmd.kind === "voice-tune"){
+    kapsVoiceTune(cmd.tune);
   } else if(cmd.kind === "nav"){
     cueKingAction({ type: "room", target: cmd.room });
     if(cmd.room === "goals"){
@@ -2695,6 +2735,7 @@ loadCore().then(() => {
     if(a.type === "background") return "change his background to " + t;
     if(a.type === "hat") return "change his hat to " + t;
     if(a.type === "beard") return "change his beard to " + t;
+    if(a.type === "voice") return "shape his voice: " + t;
     if(a.type === "video") return "pull up the video: " + t;
     if(a.type === "room") return "open the " + t + " room";
     return "do this: " + a.type + " " + t;
@@ -2704,7 +2745,7 @@ loadCore().then(() => {
     // Master's standing permission (Jan 1, 2027): he adjusts his OWN tools
     // himself — his outfit, background, hat and beard — without Master
     // having to touch anything. Everything else still asks on the card.
-    if(a.type === "outfit" || a.type === "background" || a.type === "hat" || a.type === "beard"){
+    if(a.type === "outfit" || a.type === "background" || a.type === "hat" || a.type === "beard" || a.type === "voice"){
       var doneSelf = false;
       try{ doneSelf = cueKingAction(a); }catch(e){}
       if(typeof addMsg === "function") addMsg("King Akbar", doneSelf ? ("Done, Master — I adjusted my own " + a.type + " myself, under your standing permission.") : "Master, that adjustment could not be carried out.");
