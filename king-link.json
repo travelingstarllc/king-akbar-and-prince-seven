@@ -75,12 +75,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101111019",
-      "at": "2027-01-01T11:10:19.961Z",
-      "from": "app-king",
-      "text": "He is Arthur L. Davis-EL, Master."
-    },
-    {
       "id": "app-20270101111149",
       "at": "2027-01-01T11:11:49.252Z",
       "from": "app-king",
@@ -373,6 +367,12 @@
       "at": "2027-01-01T20:38:59.034Z",
       "from": "app-king",
       "text": "I don't know that yet, Master."
+    },
+    {
+      "id": "app-20270101225608",
+      "at": "2027-01-01T22:56:08.761Z",
+      "from": "app-king",
+      "text": "I don't know that yet, Master"
     }
   ]
 }
