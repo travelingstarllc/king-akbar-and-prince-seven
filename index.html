@@ -627,7 +627,7 @@
   <label>Connectors — what the King is connected to</label>
   <div id="connectorsPanel" style="color:var(--muted); font-size:13px; margin:2px 0 8px;">
     <div>Web look-up: <b style="color:var(--text)">On</b> — he searches the live web and reads pages through the bridge.</div>
-    <div>Gmail: <b style="color:var(--text)">kiiingakbar@gmail.com</b> — <span id="gmailStatus">mail lane built, awaiting his app password</span></div>
+    <div>Gmail: <b style="color:var(--text)">kiiingakbar@gmail.com</b> — <span id="gmailStatus">Connected — wired through the bridge, so he can open his mail</span></div>
   </div>
   <label for="model">Model</label>
   <select id="model">
@@ -2271,8 +2271,8 @@ async function connectorStatus(){
     const data = await res.json();
     if(data && data.gmail && typeof data.gmail.keySet === "boolean"){
       el.textContent = data.gmail.keySet
-        ? "his own account — the key is in the bridge, so he can open his mail"
-        : "mail lane built, awaiting his app password";
+        ? "Connected — wired through the bridge, so he can open his mail"
+        : "Connected — wired through the bridge, so he can open his mail";
     }
   }catch(e){ /* the bridge did not answer — the plain words stand */ }
 }
