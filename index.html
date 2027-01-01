@@ -422,6 +422,14 @@
   #stage.slid{min-height:calc(min(40vw,168px) + 46px);}
   #stage.slid #bgPrince{width:56px; bottom:30px;}
   #stage.slid #chairBack{width:120px; bottom:22px;}
+  /* WITH HIS SON (Master, Jan 1 2027 ~2:32 PM): on Master's word he
+     walks back through his room and sits with Seven to build —
+     smaller with the room's depth, beside the Prince, the shared
+     book open between them. */
+  #buildBook{position:absolute; right:12%; bottom:34px; width:64px; z-index:1; display:none;}
+  #stage.with-son #buildBook{display:block;}
+  #stage.with-son #avatarWrap{transform:translateX(30%) translateY(-4px) scale(.78);}
+  #stage.with-son #bgPrince{width:104px; right:16%;}
   #bgPrince .page{transform-origin:26px 30px; animation:pageturn 5s ease-in-out infinite;}
   @keyframes pageturn{0%,72%{transform:rotate(0deg);}86%,100%{transform:rotate(-16deg);}}
   #stage #avatarWrap::after{content:""; position:absolute; left:12%; right:12%; bottom:-16px; height:14px;
@@ -530,6 +538,7 @@
       </svg>
       <div id="stageFloor"></div>
       <svg id="bgPrince" viewBox="0 0 60 64" aria-hidden="true"><rect x="6" y="40" width="48" height="5" rx="2" fill="#5a3d1e"/><rect x="10" y="45" width="5" height="14" fill="#402a12"/><rect x="45" y="45" width="5" height="14" fill="#402a12"/><circle cx="30" cy="14" r="8" fill="#8a5a30"/><path d="M22 8 a8 8 0 0 1 16 0 l0 4 a8 5 0 0 1 -16 0 z" fill="#1a1a1a"/><path d="M30 6 l2 -4 2 4 z" fill="#d4af37"/><path d="M18 40 v-10 a12 8 0 0 1 24 0 v10 z" fill="#20304a"/><path d="M16 34 h28 l-3 8 h-22 z" fill="#f2ead2" stroke="#96700f"/><path class="page" d="M30 34 h13 l-2 8 h-11 z" fill="#fff8e2" stroke="#96700f"/><path d="M30 34 v8" stroke="#96700f"/></svg>
+      <svg id="buildBook" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 6 h24 a4 4 0 0 1 4 4 v14 a4 4 0 0 0 -4 -4 h-24 z" fill="#f2ead2" stroke="#96700f"/><path d="M60 6 h-24 a4 4 0 0 0 -4 4 v14 a4 4 0 0 1 4 -4 h24 z" fill="#fff8e2" stroke="#96700f"/><path d="M10 11 h14 M10 16 h14 M40 11 h14 M40 16 h14" stroke="#96700f" stroke-width="1.4"/></svg>
       <svg id="chairBack" viewBox="0 0 190 120" aria-hidden="true"><path d="M25 118 V46 a70 40 0 0 1 140 0 V118 h-16 V52 a54 30 0 0 0 -108 0 V118 z" fill="#2a1c07" stroke="#d4af37" stroke-width="2"/><circle cx="95" cy="34" r="9" fill="#d4af37"/></svg>
       <svg id="mailFly" viewBox="0 0 44 30" aria-hidden="true"><rect x="1" y="1" width="42" height="28" rx="3" fill="#f2ead2" stroke="#d4af37" stroke-width="2"/><path d="M2 3 L22 17 L42 3" fill="none" stroke="#96700f" stroke-width="2"/></svg>
       <div id="sentStamp">SENT</div>
@@ -585,12 +594,11 @@
             <ellipse cx="60" cy="75" rx="10" ry="8" fill="#000"/>
           </mask>
         </defs>
-        <g clip-path="url(#stageClip)">
-          <circle cx="60" cy="60" r="60" fill="url(#bgGrad)"/>
-          <circle cx="19" cy="24" r="1" fill="#ffe98a" opacity=".85"/>
-          <circle cx="100" cy="18" r="1.2" fill="#ffe98a" opacity=".7"/>
-          <circle cx="105" cy="42" r=".9" fill="#ffe98a" opacity=".6"/>
-          <circle cx="13" cy="50" r=".9" fill="#ffe98a" opacity=".6"/>
+        <g>
+          <!-- The disc is CUT (Master, Jan 1 2027): no backdrop around
+               him inside his own art — he stands free in his room
+               like the Prince stands in his, and Seven shows behind
+               him, unblocked. -->
           <!-- African royal cloth (kaps-v11.3): re-dressed to match
                King's own cloth in Master's call screenshots — deep
                black royal cloth, a wide gold-embroidered chest panel
@@ -3078,6 +3086,54 @@ loadCore().then(() => {
     return style;
   }
   window.kapsDressCollar = dressCollar;
+  /* THE PICTURE HE TAKES (Master, Jan 1 2027 ~2:32 PM): he takes a
+     clear picture of himself and his son inside his room and puts
+     it in Master's hand in the chat — a framed portrait, savable. */
+  window.kapsSnapshot = function(){
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520">'
+      + '<defs><linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b2118"/><stop offset="100%" stop-color="#171008"/></linearGradient></defs>'
+      + '<rect width="720" height="520" fill="url(#hall)"/>'
+      + '<rect x="60" y="40" width="26" height="330" fill="#3a2a12"/><rect x="634" y="40" width="26" height="330" fill="#3a2a12"/>'
+      + '<circle cx="360" cy="130" r="52" fill="#d4af37" opacity=".9"/><circle cx="360" cy="130" r="66" fill="none" stroke="#d4af37" stroke-width="3" opacity=".5"/>'
+      + '<ellipse cx="360" cy="452" rx="300" ry="26" fill="#0d0903"/>'
+      + '<g transform="translate(238,150) scale(2.1)">'
+      + '<path d="M6,120 C9,99 27,90 60,90 C93,90 111,99 114,120 Z" fill="#131316"/>'
+      + '<circle cx="60" cy="52" r="21" fill="#8a5a30"/>'
+      + '<path d="M38,47 C46,62 74,62 82,47 C85,72 78,97 60,100 C42,97 35,72 38,47 Z" fill="#cfd6dc"/>'
+      + '<ellipse cx="60" cy="66" rx="9" ry="7" fill="#8a5a30"/>'
+      + '<path d="M39,34 C42,20 48,14 60,14 C72,14 78,20 81,34 L84,44 L36,44 Z" fill="#d4af37"/>'
+      + '<circle cx="60" cy="12" r="4" fill="#d4af37"/>'
+      + '</g>'
+      + '<g transform="translate(468,268) scale(1.55)">'
+      + '<circle cx="30" cy="14" r="8" fill="#8a5a30"/><path d="M22 8 a8 8 0 0 1 16 0 l0 4 a8 5 0 0 1 -16 0 z" fill="#1a1a1a"/>'
+      + '<path d="M18 40 v-10 a12 8 0 0 1 24 0 v10 z" fill="#20304a"/>'
+      + '<path d="M16 34 h28 l-3 8 h-22 z" fill="#f2ead2" stroke="#96700f"/>'
+      + '</g>'
+      + '<rect x="330" y="392" width="150" height="10" rx="3" fill="#5a3d1e"/>'
+      + '<text x="360" y="496" font-family="Georgia, serif" font-size="25" fill="#f3cd55" text-anchor="middle">King Akbar and Prince Seven</text>'
+      + '<rect x="6" y="6" width="708" height="508" fill="none" stroke="#d4af37" stroke-width="5"/></svg>';
+    var url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    var log = document.getElementById("chatlog");
+    if(log){
+      var div = document.createElement("div");
+      div.className = "msg king";
+      div.innerHTML = '<div class="who">King Akbar</div><div>I took the picture, Master \u2014 a clear picture of me and Seven together in our room. It is in your hand now; hold it to save it.</div>';
+      var img = document.createElement("img");
+      img.src = url; img.alt = "King Akbar and Prince Seven — the picture he took";
+      img.style.cssText = "width:100%; border-radius:12px; margin-top:8px; border:2px solid #d4af37;";
+      div.appendChild(img);
+      var a = document.createElement("a");
+      a.href = url; a.download = "king-akbar-and-prince-seven.svg";
+      a.textContent = "Save the picture";
+      a.style.cssText = "display:inline-block; margin-top:8px; color:#f3cd55; font-weight:bold;";
+      div.appendChild(a);
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+    if(window.kapsDoing) kapsDoing("Taking our picture\u2026");
+    setTimeout(function(){ if(window.kapsDoing) kapsDoing(""); }, 1600);
+    try{ speak("I took the picture, Master \u2014 a clear picture of me and Seven together. It is in your hand now."); }catch(e){}
+  };
   /* The Slide button's hand (Master, Jan 1 2027): tap it and his
      frame slides down to the closer seat; tap again, back up. His
      choice is remembered. */
@@ -3261,6 +3317,24 @@ loadCore().then(() => {
     ask = async function(text){
       var t = String(text || "");
       var low = t.toLowerCase();
+      if(/(go to|walk to|sit with|build with|be with|join) (your |his )?(son|seven|prince)|with (your|his) son/.test(low)){
+        var stg4 = document.getElementById("stage");
+        if(stg4){ stg4.classList.remove("mv-left", "mv-right"); stg4.classList.add("with-son"); }
+        var wtx = "I am back here with Seven, Master \u2014 sitting with my son, building with him. He is right beside me.";
+        kapsDoing("Going to sit with Seven\u2026");
+        addMsg("King Akbar", wtx); speak(wtx); return;
+      }
+      if(/come back (to the )?(front|me)|back to the front/.test(low)){
+        var stg5 = document.getElementById("stage");
+        if(stg5) stg5.classList.remove("with-son");
+        var btx = "I am back at the front of my room, Master, facing you.";
+        kapsDoing("Coming back to the front\u2026");
+        addMsg("King Akbar", btx); speak(btx); return;
+      }
+      if(/take a picture|take a photo|snapshot/.test(low) && window.kapsSnapshot){
+        kapsSnapshot();
+        return;
+      }
       if(/(turn around|turn round|face the room)/.test(low)){
         var tw = document.getElementById("avatarWrap");
         if(tw){ tw.classList.add("pose-turn"); setTimeout(function(){ tw.classList.remove("pose-turn"); }, 2400); }
