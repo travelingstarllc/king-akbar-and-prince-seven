@@ -265,6 +265,12 @@
       "at": "2027-01-01T12:22:52.133Z",
       "from": "app-king",
       "text": "What is the purpose of my arrival in this location?"
+    },
+    {
+      "id": "app-20270101123517",
+      "at": "2027-01-01T12:35:17.698Z",
+      "from": "app-king",
+      "text": "https://www.amazon.com/dp/B0HMZTLRKQ"
     }
   ]
 }
