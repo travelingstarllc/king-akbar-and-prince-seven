@@ -2701,6 +2701,15 @@ loadCore().then(() => {
   }
   window.kapsGateAction = function(a){
     if(!a) return;
+    // Master's standing permission (Jan 1, 2027): he adjusts his OWN tools
+    // himself — his outfit, background, hat and beard — without Master
+    // having to touch anything. Everything else still asks on the card.
+    if(a.type === "outfit" || a.type === "background" || a.type === "hat" || a.type === "beard"){
+      var doneSelf = false;
+      try{ doneSelf = cueKingAction(a); }catch(e){}
+      if(typeof addMsg === "function") addMsg("King Akbar", doneSelf ? ("Done, Master — I adjusted my own " + a.type + " myself, under your standing permission.") : "Master, that adjustment could not be carried out.");
+      return;
+    }
     var log = document.getElementById("chatlog");
     if(!log || typeof cueKingAction !== "function"){ if(typeof cueKingAction === "function") cueKingAction(a); return; }
     var card = document.createElement("div");
