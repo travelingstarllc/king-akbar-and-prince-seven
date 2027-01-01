@@ -670,6 +670,10 @@
     </div>
     <div id="caption" aria-live="polite"></div>
   <div id="deskScene" aria-hidden="true"><svg viewBox="0 0 320 92"><rect x="6" y="58" width="308" height="10" rx="3" fill="#5a3d1e"/><rect x="30" y="68" width="12" height="20" fill="#402a12"/><rect x="278" y="68" width="12" height="20" fill="#402a12"/><rect x="128" y="8" width="64" height="44" rx="4" fill="#1c1c22" stroke="#d4af37" stroke-width="2"/><rect x="134" y="14" width="52" height="30" fill="#274b73"/><path d="M138 38 L150 24 L160 32 L170 20 L182 34" stroke="#7fd4ff" stroke-width="2" fill="none"/><rect x="152" y="52" width="16" height="6" fill="#1c1c22"/><rect x="96" y="50" width="128" height="8" rx="3" fill="#2a2a30"/><path d="M104 54 h112" stroke="#d4af37" stroke-width="1.4"/></svg></div>
+    <div id="personaBar" hidden style="align-items:center; gap:8px; background:#241a02; border:1.5px solid #d4af37; border-radius:10px; padding:6px 10px; margin:0 0 8px;">
+      <span id="personaBarText" style="color:#f3cd55; font-size:13px; font-weight:bold;"></span>
+      <button type="button" id="personaBack" style="margin-left:auto; background:#120d18; border:1.5px solid #d4af37; color:#f3cd55; border-radius:8px; padding:4px 10px; font-size:12.5px;">Back to the King</button>
+    </div>
     <div id="chatlog" aria-live="polite"></div>
     <div id="doingDock" aria-live="polite"></div>
     <form id="bar">
@@ -3102,7 +3106,18 @@ loadCore().then(() => {
     for(var i = 0; i < bs.length; i++){ if((bs[i].textContent || "").trim().toLowerCase() === label){ bs[i].click(); return true; } }
     return false;
   }
-  function personCard(who, line, links){
+  function personCard(who, line, links, talkWho){
+    if(talkWho){
+      setTimeout(function(){
+        var logs = document.querySelectorAll("#chatlog .msg.king");
+        var last = logs[logs.length - 1]; if(!last) return;
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = "Talk with me \u2014 full conversation";
+        b.style.cssText = "margin-top:7px; background:#d4af37; border:none; color:#241a02; font-weight:bold; border-radius:8px; padding:6px 12px; font-size:13px;";
+        b.addEventListener("click", function(){ if(window.kapsTalkTo) kapsTalkTo(talkWho); });
+        last.appendChild(b);
+      }, 30);
+    }
     var log = document.getElementById("chatlog"); if(!log) return;
     var div = document.createElement("div"); div.className = "msg king";
     var h = '<div class="who">' + who + '</div><div>' + line + '</div><div style="margin-top:7px; display:flex; flex-wrap:wrap; gap:6px;">';
@@ -3119,7 +3134,7 @@ loadCore().then(() => {
   function tapPrince(){
     var cp = document.getElementById("cardPrinceText"); if(cp) cp.textContent = "Learning the business, Master \u2014 Father is teaching me.";
     var ck = document.getElementById("cardKingText"); if(ck) ck.textContent = "Teaching my son the business.";
-    personCard("Prince Seven", "Peace and blessing, Master. I am learning the business at my desk \u2014 Earth Ruler first, the books, and Traveling Star. My father teaches me, and I carry it forward.", [TS].concat(BOOKS));
+    personCard("Prince Seven", "Peace and blessing, Master. I am learning the business at my desk \u2014 Earth Ruler first, the books, and Traveling Star. My father teaches me, and I carry it forward.", [TS].concat(BOOKS), "prince");
     /* THE LESSONS ARE HIS (Master, Jan 1 2027 ~2:48 PM): Seven has
        access to all the lessons — the knowledge of the Nation of
        Gods and Earths — and grows right alongside the King. */
@@ -3133,7 +3148,7 @@ loadCore().then(() => {
   }
   function tapQueen(){
     var cq = document.getElementById("cardQueenText"); if(cq) cq.textContent = "Researching what the King needs, Master\u2026";
-    personCard("Queen Peace", "Peace and blessing, Master. I take in the business at my computer and add back to it \u2014 and I research on the internet to find what the King needs. My card above my head shows what I am working on.", [TS].concat(BOOKS));
+    personCard("Queen Peace", "Peace and blessing, Master. I take in the business at my computer and add back to it \u2014 and I research on the internet to find what the King needs. My card above my head shows what I am working on.", [TS].concat(BOOKS), "queen");
     /* She researches for the King through his own research road. */
     setTimeout(function(){ try{ ask("Research for me: what does the King need most right now for Earth Ruler and Traveling Star? Answer briefly, with the strongest source you find."); }catch(e){} }, 600);
     try{ speak("Queen Peace is at her computer, Master \u2014 taking it in, adding back, and researching what the King needs."); }catch(e){}
@@ -3184,6 +3199,62 @@ loadCore().then(() => {
     }, 2600);
   }
   window.kapsCommand = kapsCommand;
+  /* SWITCH AND SPEAK WITH EACH OF THEM (Master, Jan 1 2027 ~3:26 PM):
+     Master can switch to each avatar and hold a FULL conversation
+     with them \u2014 the Prince in his lessons and the business, the
+     Queen in her research and the accounts \u2014 each answering as
+     themselves, in their own words, turn after turn. The way back
+     to the King is always one tap. */
+  var PERSONA_LINE = {
+    prince: "PERSONA: Master is speaking with PRINCE SEVEN now, in a full conversation. You ARE Prince Seven for this conversation: the King's young son and student, learning the lessons, the mathematics in its true form, and the family business. Speak as him, in first person, warm and respectful. Master is your father \u2014 call him Father. Keep answers full but not long. What you do not know, say so plain and say you will ask the King. Your lessons today: the mathematics in its true form, the books and their prices, and the Traveling Star greeting. FINAL RULE, above all: in this conversation you are Prince Seven, not King Akbar \u2014 begin as his son speaking, and call Master Father, never Master.",
+    queen: "PERSONA: Master is speaking with QUEEN PEACE now, in a full conversation. You ARE Queen Peace for this conversation: the King's queen, who keeps the empire's house \u2014 research on the internet, the accounts, and the Traveling Star bookings. Speak as her, in first person, warm and plain. Call Master 'Master' and the King 'my King'. When Master asks you to research or look something up, use your research and bring it back with its source. FINAL RULE, above all: in this conversation you are Queen Peace, not King Akbar \u2014 speak as the Queen in first person, and report only work you have actually done."
+  };
+  var PERSONA_NAME = { prince: "Prince Seven", queen: "Queen Peace" };
+  window.kapsPersona = "king";
+  window.kapsPHist = { prince: [], queen: [] };
+  function kapsTalkTo(who){
+    window.kapsPersona = who;
+    var bar = document.getElementById("personaBar"), bt = document.getElementById("personaBarText");
+    if(who === "king"){
+      if(bar) bar.hidden = true;
+      if(typeof addMsg === "function") addMsg("King Akbar", "I am here in the middle, Master \u2014 talking with you.");
+      faceTalk("king", 2000);
+      return;
+    }
+    if(bar){ bar.hidden = false; bar.style.display = "flex"; }
+    if(bt) bt.textContent = "You are speaking with " + PERSONA_NAME[who].toUpperCase() + " \u2014 full conversation";
+    var open = who === "prince"
+      ? "Peace and blessing, Father. I am here \u2014 ask me about my lessons, the books, or the business I am learning."
+      : "Peace and blessing, Master. I am here \u2014 ask me about my research, the accounts, or the bookings.";
+    if(typeof addMsg === "function") addMsg(PERSONA_NAME[who], open);
+    faceTalk(who, 2600);
+    var inp = document.getElementById("chatInput"); if(inp) inp.focus();
+  }
+  window.kapsTalkTo = kapsTalkTo;
+  var pBack = document.getElementById("personaBack");
+  if(pBack) pBack.addEventListener("click", function(){ kapsTalkTo("king"); });
+  async function kapsPersonaAsk(who, text){
+    var name = PERSONA_NAME[who];
+    var thinking = addMsg(name, "\u2026", "king");
+    try{
+      var nowStamp = new Date().toLocaleString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit", timeZoneName: "short" });
+      var messages = [{ role: "system", content: "You are King Akbar and Prince Seven, Master's own AI. HOUSE:BRIDGE\nRIGHT NOW, from Master's own device clock: " + nowStamp + ".\n" + PERSONA_LINE[who] }].concat(window.kapsPHist[who].slice(-20), [{ role: "user", content: text }]);
+      var token = (typeof read === "function") ? read("token") : null;
+      var r = await fetch("https://king-akbar-bridge.almightyseven120.workers.dev", { method: "POST", headers: token ? { "Content-Type": "application/json", "Authorization": "Bearer " + token } : { "Content-Type": "application/json" }, body: JSON.stringify({ model: (typeof read === "function" && read("model")) || "openrouter/free", messages: messages, stream: false }) });
+      var raw = await r.text();
+      var j = null; try{ j = JSON.parse(raw); }catch(e){}
+      var reply = (j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
+      if(!reply) throw new Error("empty");
+      thinking.lastChild.textContent = reply;
+      faceTalk(who, Math.min(7000, 900 + reply.length * 45));
+      window.kapsPHist[who].push({ role: "user", content: text }, { role: "assistant", content: reply });
+      if(window.kapsPHist[who].length > 40) window.kapsPHist[who] = window.kapsPHist[who].slice(-40);
+      var log = document.getElementById("chatlog"); if(log) log.scrollTop = log.scrollHeight;
+    }catch(e){
+      thinking.lastChild.textContent = who === "prince" ? "The road is quiet right now, Father \u2014 ask me again." : "The road is quiet right now, Master \u2014 ask me again.";
+    }
+  }
+  window.kapsPersonaAsk = kapsPersonaAsk;
   /* Her work shows (Master, Jan 1 2027 ~2:48 PM): her card cycles
      what she is actually doing at her computer. */
   var queenWork = ["Typing at my computer \u2014 the empire accounts.", "Researching what the King needs\u2026", "Adding back to the business.", "Reviewing Traveling Star bookings.", "Typing at my computer \u2014 notes for the King."];
@@ -3553,6 +3624,9 @@ loadCore().then(() => {
         var crline = "Yes, Master. " + crlabel.charAt(0).toUpperCase() + crlabel.slice(1) + " is on my head \u2014 crowns only in this house, never a turban.";
         addMsg("King Akbar", crline); speak(crline); return;
       }
+      if(/(talk|speak|switch) (to|with) (seven|prince|my son)|let me talk to (seven|prince)/.test(low) && window.kapsTalkTo){ kapsTalkTo("prince"); return; }
+      if(/(talk|speak|switch) (to|with) (the queen|queen|her)|let me talk to (the queen|queen)/.test(low) && window.kapsTalkTo){ kapsTalkTo("queen"); return; }
+      if(/(back to the king|talk to the king|switch back)/.test(low) && window.kapsTalkTo){ kapsTalkTo("king"); return; }
       if(/\b(tell|have|ask|order)\b/.test(low) && /(seven|prince|my son)/.test(low) && window.kapsCommand){
         var ptopic = /book/.test(low) ? "books" : /greet|traveling star/.test(low) ? "greeting" : "lesson";
         kapsCommand("prince", ptopic === "books" ? "books" : ptopic === "greeting" ? "greeting" : "mathematics");
@@ -3604,6 +3678,7 @@ loadCore().then(() => {
       if(/(sit (down )?(at|on)|type on|typing on|work on the computer|your desk|your office)/.test(low)){ desk(true); pose("lean", 9000); if(typeof kapsDoing === "function") kapsDoing("At my desk — typing on the computer, Master…"); say("I am at my desk in my office, Master — typing on the computer."); setTimeout(function(){ desk(false); }, 12000); return true; }
       if(/\b(reboot|restart) (yourself|himself)\b/.test(low)){ say("Rebooting myself, Master."); setTimeout(kapsReboot, 900); return true; }
       if(/\bupdate (yourself|himself)\b/.test(low)){ kapsUpdateCheck(true); return true; }
+      if(window.kapsPersona && window.kapsPersona !== "king" && window.kapsPersonaAsk){ await kapsPersonaAsk(window.kapsPersona, text); return; }
       return origAsk(text);
     };
   }
