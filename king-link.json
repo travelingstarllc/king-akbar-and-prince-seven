@@ -295,6 +295,12 @@
       "at": "2027-01-01T12:41:37.763Z",
       "from": "app-king",
       "text": "What is Master's current location?"
+    },
+    {
+      "id": "app-20270101124417",
+      "at": "2027-01-01T12:44:17.876Z",
+      "from": "app-king",
+      "text": "Master's current location is unknown."
     }
   ]
 }
