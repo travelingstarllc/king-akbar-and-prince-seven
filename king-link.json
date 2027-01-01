@@ -25,5 +25,12 @@
       "ack": false
     }
   ],
-  "outbox": []
+  "outbox": [
+    {
+      "id": "app-20270101073136",
+      "at": "2027-01-01T07:31:36.717Z",
+      "from": "app-king",
+      "text": "Master asked: Name Masters three books and what each one costs."
+    }
+  ]
 }
