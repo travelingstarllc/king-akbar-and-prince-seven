@@ -592,6 +592,8 @@
       <input id="vsRate" type="range" min="0.7" max="1.2" step="0.05">
       <label class="vslabel" for="vsClarity">Voice Clarity — Clear <span id="vsClarityVal"></span></label>
       <input id="vsClarity" type="range" min="0" max="100" step="5">
+      <label class="vslabel" for="vsStatic">Clear Static — Clearance <span id="vsStaticVal"></span></label>
+      <input id="vsStatic" type="range" min="0" max="100" step="5">
       <div class="rowbtns">
         <button id="vsTunePreview" type="button">Hear It</button>
         <button id="vsTuneSave" type="button">Make This My Voice Setting</button>
@@ -1178,7 +1180,8 @@ function speak(text){
          full by default. */
       const _bp = parseFloat(read("vpitch") || "0.95"), _br = parseFloat(read("vrate") || "0.92");
       const _ct = kapsClarity(_bp, _br, parseFloat(read("vclarity") || "50"));
-      u.pitch = _ct.pitch; u.rate = _ct.rate;
+      const _st = kapsStatic(_ct.pitch, _ct.rate, parseFloat(read("vstatic") || "0"));
+      u.pitch = _st.pitch; u.rate = _st.rate;
       u.onstart = () => { speakStart = Date.now(); };
       if(i === parts.length - 1){
         u.onend = () => { setStageSpeaking(false); if(gen === callGen && (callMode || lastWasVoice) && voiceOn && read("vmuted") !== "1" && read("autolisten") !== "off") startListening(); };
@@ -1761,6 +1764,21 @@ function kapsClarity(pitch, rate, clarity){
   p = Math.min(1.05, Math.max(0.4, p));
   return {pitch:p, rate:r};
 }
+/* kaps-v12.1: Clear Static — Master's clearance (Jan 1, 2027).
+   One axis, Master's hand: 0 leaves the tune untouched; toward
+   100 it clears the static out of the voice — pitch settles down
+   toward the natural 0.90, off the high robotic edge, and the
+   rate eases toward a natural 0.92, so the voice stands human,
+   not machine. Pure function; speak() and the studio preview
+   both ride it, so the clearance is heard everywhere. */
+function kapsStatic(pitch, rate, vstatic){
+  const t = Math.min(100, Math.max(0, vstatic)) / 100;
+  let p = pitch + (0.90 - pitch) * t * 0.85;
+  let r = rate + (0.92 - rate) * t * 0.85;
+  p = Math.min(1.05, Math.max(0.4, p));
+  r = Math.min(1.35, Math.max(0.6, r));
+  return {pitch:p, rate:r};
+}
 function vsPreview(text, voice, pitch, rate){
   if(!("speechSynthesis" in window)) return;
   if(read("vmuted") === "1"){
@@ -1775,7 +1793,8 @@ function vsPreview(text, voice, pitch, rate){
     if(v) u.voice = v;
     u.pitch = pitch; u.rate = rate;
     const _ct = kapsClarity(pitch, rate, parseFloat(document.getElementById("vsClarity").value));
-    u.pitch = _ct.pitch; u.rate = _ct.rate;
+    const _st = kapsStatic(_ct.pitch, _ct.rate, parseFloat(document.getElementById("vsStatic").value));
+    u.pitch = _st.pitch; u.rate = _st.rate;
     u.volume = parseFloat(read("vvol") || "1");
     u.onstart = () => setStageSpeaking(true);
     u.onend = () => setStageSpeaking(false);
@@ -2010,17 +2029,21 @@ function vsTuneLabels(){
   document.getElementById("vsPitchVal").textContent = "\u2014 " + parseFloat(document.getElementById("vsPitch").value).toFixed(2);
   document.getElementById("vsRateVal").textContent = "\u2014 " + parseFloat(document.getElementById("vsRate").value).toFixed(2);
   document.getElementById("vsClarityVal").textContent = "\u2014 " + document.getElementById("vsClarity").value;
+  document.getElementById("vsStaticVal").textContent = "\u2014 " + document.getElementById("vsStatic").value;
 }
 function vsTuneLoad(){
   document.getElementById("vsPitch").value = read("vpitch") || "0.95";
   document.getElementById("vsRate").value = read("vrate") || "0.92";
   document.getElementById("vsClarity").value = read("vclarity") || "50";
+  document.getElementById("vsStatic").value = read("vstatic") || "0";
   vsTuneLabels();
 }
 document.getElementById("vsPitch").addEventListener("input", vsTuneLabels);
 document.getElementById("vsRate").addEventListener("input", vsTuneLabels);
 document.getElementById("vsClarity").addEventListener("input", vsTuneLabels);
 document.getElementById("vsClarity").addEventListener("change", () => { store("vclarity", document.getElementById("vsClarity").value); vsPreview(VS_LINE, null, parseFloat(document.getElementById("vsPitch").value), parseFloat(document.getElementById("vsRate").value)); });
+document.getElementById("vsStatic").addEventListener("input", vsTuneLabels);
+document.getElementById("vsStatic").addEventListener("change", () => { store("vstatic", document.getElementById("vsStatic").value); vsPreview(VS_LINE, null, parseFloat(document.getElementById("vsPitch").value), parseFloat(document.getElementById("vsRate").value)); });
 document.getElementById("vsPitch").addEventListener("change", () => vsPreview(VS_LINE, null, parseFloat(document.getElementById("vsPitch").value), parseFloat(document.getElementById("vsRate").value)));
 document.getElementById("vsRate").addEventListener("change", () => vsPreview(VS_LINE, null, parseFloat(document.getElementById("vsPitch").value), parseFloat(document.getElementById("vsRate").value)));
 document.getElementById("vsTunePreview").addEventListener("click", () => vsPreview(VS_LINE, null, parseFloat(document.getElementById("vsPitch").value), parseFloat(document.getElementById("vsRate").value)));
@@ -2032,6 +2055,7 @@ function vsTuneApply(pitch, rate, word){
   store("vpitch", String(pitch));
   store("vrate", String(rate));
   store("vclarity", document.getElementById("vsClarity").value);
+  store("vstatic", document.getElementById("vsStatic").value);
   const sp = document.getElementById("setPitch"); if(sp) sp.value = pitch;
   const sr = document.getElementById("setRate"); if(sr) sr.value = rate;
   document.getElementById("vsPitch").value = pitch;
