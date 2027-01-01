@@ -164,6 +164,15 @@
      current answer fills it as the answer comes in and stays readable
      while he talks and after — a spoken answer is never voice-only. */
   #caption{display:none;}
+  /* Above his head (Master's order, Jan 1, 2027): what he is DOING,
+     named as he does it — going to a room, to Gmail, to the web;
+     thinking about the matter at hand; getting ready to speak. */
+  #doingBar{display:none; text-align:center; margin:0 auto 6px; max-width:640px;
+    padding:5px 12px; border:1px solid var(--gold); border-radius:999px;
+    background:var(--panel2); color:var(--gold); font-size:13px;
+    letter-spacing:.06em; text-transform:uppercase;}
+  #doingBar.on{display:block; animation:doingPulse 1.6s ease-in-out infinite;}
+  @keyframes doingPulse{0%,100%{opacity:1}50%{opacity:.55}}
   #caption.on{display:block; background:var(--panel2); border:1px solid var(--gold); border-radius:12px;
     padding:13px 16px; font-size:21px; line-height:1.55; font-weight:600; color:var(--text);
     min-height:128px; max-height:40dvh; overflow-y:auto;}
@@ -340,6 +349,7 @@
 <div id="status">Loading the King's programming…</div>
 <main>
   <section class="room on" id="room-chat">
+    <div id="doingBar" aria-live="polite"></div>
     <div id="stage" aria-hidden="true">
       <div id="avatarWrap"><img id="stagePhoto" alt="Master, wearing the crown"><svg id="kingSvg" viewBox="0 0 120 120" role="img" aria-label="King Akbar, animated avatar">
         <defs>
@@ -853,6 +863,7 @@ document.querySelectorAll("nav#rooms button").forEach(b => {
   });
 });
 function goRoom(name){
+  kapsDoing(KAPS_ROOM_DOING[name] || ("Going to " + name + "…"));
   document.querySelector('nav#rooms button[data-room="' + name + '"]').click();
 }
 
@@ -925,12 +936,15 @@ async function ask(text){
   sendBtn.disabled = true;
   setCaption("");
   if(callMode) setCallStatus("Thinking…");
+  kapsDoing("Thinking about: " + String(text || "").trim().split(/\s+/).slice(0, 7).join(" ") + "…");
+  if(/\b(mail|gmail|inbox|e-?mail)\b/i.test(String(text || ""))) kapsDoing("Going to Gmail — reading the mail…");
   const thinking = addMsg("King Akbar", "…", "king");
   try{
     let context = "";
     if(read("searchkey")){
       thinking.lastChild.textContent = "Searching the web first, Master…";
       if(callMode) setCallStatus("Checking…");
+      kapsDoing("Searching the web…");
       context = await webSearch(text);
       if(callMode) setCallStatus("Thinking…");
     }
@@ -1129,6 +1143,7 @@ function setStageSpeaking(on){
      now (kaps-v11.1, screenshot match): speaking while he speaks,
      listening the moment he settles in a Call. */
   if(callMode) setCallStatus(on ? "Speaking…" : "Listening…");
+  kapsDoing(on ? "Speaking…" : "Listening…");
 }
 /* The mouth engine: while the King speaks, the avatar's mouth opens
    and closes at varied short intervals and varied openness — a
@@ -1177,7 +1192,21 @@ function setCallStatus(t){
   const el = document.getElementById("callStatus");
   if(el) el.textContent = t;
 }
+/* ABOVE HIS HEAD: every true state of his work passes through here —
+   the ribbon over the stage names it, and in a Call the pill carries
+   the same words. Only real states are shown; nothing is invented. */
+function kapsDoing(t){
+  const bar = document.getElementById("doingBar");
+  if(bar){ bar.textContent = t || ""; bar.classList.toggle("on", !!t); }
+  if(callMode) setCallStatus(t);
+}
+const KAPS_ROOM_DOING = { chat: "Here with you, Master", search: "Going to Search…",
+  goals: "Going to our Goals…", network: "Going to the Network…",
+  feed: "Going to the Feed…", ideas: "Going to Ideas…",
+  library: "Going to the Library…", videos: "Going to Videos…",
+  spaces: "Going to Spaces…", voice: "Going to the Voice Studio…" };
 function speak(text){
+  kapsDoing("Getting ready to speak…");
   if(!voiceOn || read("vmuted") === "1" || !("speechSynthesis" in window)) return;
   /* kaps-v11.5: this speech belongs to the call generation that
      ordered it. If the call has ended or a new call has begun since,
@@ -2456,6 +2485,7 @@ document.querySelectorAll("nav#rooms button").forEach(b => b.addEventListener("c
    brings nothing back is said so plainly — nothing invented. */
 async function runBridgeResearch(cmd, original){
   goRoom("search");
+  kapsDoing(cmd.url ? "Opening that page on the web…" : ("Searching the web for " + cmd.q + "…"));
   const inp = document.getElementById("searchInput");
   if(inp) inp.value = cmd.url || cmd.q || "";
   routerSay(cmd.url
