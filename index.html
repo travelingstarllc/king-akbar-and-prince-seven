@@ -299,6 +299,18 @@
   form#bar{position:sticky; bottom:0; z-index:6; background:var(--bg);
     padding-bottom:calc(8px + env(safe-area-inset-bottom));}
   #input{max-height:22dvh;}
+  /* THE WARDROBE (Master, Jan 1 2027): castle backgrounds for his
+     stage — the throne room, the court, night over the empire. */
+  #room-chat.bg-throne{background:radial-gradient(120% 90% at 50% 0%, #2a2118 0%, #171208 55%, #0b0b0f 100%);}
+  #room-chat.bg-court{background:radial-gradient(120% 90% at 50% 0%, #33161a 0%, #1a0d10 55%, #0b0b0f 100%);}
+  #room-chat.bg-night{background:radial-gradient(120% 90% at 50% 0%, #101a2e 0%, #0a0f1c 55%, #05070d 100%);}
+  /* THE APPROVAL GATE (Master, Jan 1 2027): his own proposed
+     actions pause on this card — Approve / Don't Approve. */
+  .gatecard .grow{display:flex; gap:8px; margin-top:10px;}
+  .gatecard .grow button{flex:1; padding:11px; border-radius:9px; border:1px solid var(--gold);
+    background:var(--panel); color:var(--gold2); font-size:14px; cursor:pointer; font-family:Verdana,sans-serif;}
+  .gatecard .grow button.approve{background:var(--gold); color:#141005; font-weight:bold;}
+  .gatecard .grow button:disabled{opacity:.45; cursor:default;}
 </style>
 </head>
 <body>
@@ -695,6 +707,19 @@
     <option value="normal">Normal</option>
     <option value="large">Large</option>
   </select>
+  <label>His Wardrobe — King Akbar's own clothes, carried over to him</label>
+  <p class="hint">Tap to dress him, or tell him in chat: "change your outfit to kente royal cloth." He dresses himself from this wardrobe by the same road. His face and body never change — clothes and background only.</p>
+  <div class="row">
+    <button type="button" data-stage-variant="outfit" data-variant-name="royal black robe" data-dress>Royal Black Robe</button>
+    <button type="button" data-stage-variant="outfit" data-variant-name="kente royal cloth" data-dress>Kente Royal Cloth</button>
+    <button type="button" data-stage-variant="outfit" data-variant-name="military dress black" data-dress>Military Dress Black</button>
+  </div>
+  <div class="row">
+    <button type="button" data-stage-variant="background" data-variant-name="the castle throne room" data-dress>The Castle Throne Room</button>
+    <button type="button" data-stage-variant="background" data-variant-name="the empire court" data-dress>The Empire Court</button>
+    <button type="button" data-stage-variant="background" data-variant-name="night over the empire" data-dress>Night Over the Empire</button>
+    <button type="button" data-stage-variant="background" data-variant-name="the plain room" data-dress>The Plain Room</button>
+  </div>
   <div class="row">
     <button id="clearKeys" type="button">Remove keys</button>
     <button id="clearChat" type="button">Clear the chat</button>
@@ -970,7 +995,7 @@ async function ask(text){
        answer as king_action (bridge v12) — a video order opens the
        Videos room and cues the named piece. Other action types are
        not the page's to carry yet and pass by untouched. */
-    if(j && j.king_action) cueKingAction(j.king_action);
+    if(j && j.king_action){ if(window.kapsGateAction) kapsGateAction(j.king_action); else cueKingAction(j.king_action); }
     speak(reply);
   }catch(e){
     thinking.classList.add("err");
@@ -2621,6 +2646,87 @@ loadCore().then(() => {
   renderBoard(true); flushLinkQueue();
   addMsg("King Akbar", "Peace and blessing, Master. King Akbar and Prince Seven, standing by — the whole court in one place: chat, search, goals, the network, the feed, ideas, the library, spaces, and the Call button when you want to talk. Ask me anything, and I will research the whole Earth and the universe to answer you right.");
 });
+</script>
+<script>
+/* THE WARDROBE + THE APPROVAL GATE (Master, Jan 1 2027 ~8:19-8:21 AM):
+   King Akbar's own clothes, carried over to him. He dresses himself
+   from the wardrobe — clothes and background only; his face and body
+   never change. And his own proposed actions pause at the gate: an
+   Approve / Don't Approve sign stands in the chat, and nothing of
+   his runs until Master approves it. Master's own direct orders
+   never wait at the gate — his word is the approval. */
+(function(){
+  var ROBES = {
+    "royal black robe": ["#26262c", "#131316", "#060607"],
+    "kente royal cloth": ["#c9971c", "#7a1f1f", "#14532d"],
+    "military dress black": ["#23261e", "#12140c", "#050604"]
+  };
+  var BGS = { "the castle throne room": "bg-throne", "the empire court": "bg-court", "night over the empire": "bg-night", "the plain room": "" };
+  function dress(type, name){
+    name = String(name || "").toLowerCase();
+    if(type === "outfit"){
+      var stops = ROBES[name]; if(!stops) return false;
+      var grad = document.querySelector("#stageRobe #robeCloth");
+      if(grad){ var ss = grad.querySelectorAll("stop"); for(var i = 0; i < ss.length && i < stops.length; i++) ss[i].setAttribute("stop-color", stops[i]); }
+      try{ localStorage.setItem("kaps_outfit", name); }catch(e){}
+      return true;
+    }
+    if(type === "background"){
+      if(!(name in BGS)) return false;
+      var room = document.getElementById("room-chat");
+      if(room){ room.classList.remove("bg-throne", "bg-court", "bg-night"); if(BGS[name]) room.classList.add(BGS[name]); }
+      try{ localStorage.setItem("kaps_background", name); }catch(e){}
+      return true;
+    }
+    return false;
+  }
+  window.kapsDress = dress;
+  var btns = document.querySelectorAll("[data-dress]");
+  for(var i = 0; i < btns.length; i++){
+    (function(b){ b.addEventListener("click", function(){ dress(b.getAttribute("data-stage-variant"), b.getAttribute("data-variant-name")); }); })(btns[i]);
+  }
+  try{
+    var o = localStorage.getItem("kaps_outfit"); if(o) dress("outfit", o);
+    var g = localStorage.getItem("kaps_background"); if(g) dress("background", g);
+  }catch(e){}
+  function describe(a){
+    var t = String(a.target || "");
+    if(a.type === "outfit") return "change his outfit to " + t;
+    if(a.type === "background") return "change his background to " + t;
+    if(a.type === "hat") return "change his hat to " + t;
+    if(a.type === "beard") return "change his beard to " + t;
+    if(a.type === "video") return "pull up the video: " + t;
+    if(a.type === "room") return "open the " + t + " room";
+    return "do this: " + a.type + " " + t;
+  }
+  window.kapsGateAction = function(a){
+    if(!a) return;
+    var log = document.getElementById("chatlog");
+    if(!log || typeof cueKingAction !== "function"){ if(typeof cueKingAction === "function") cueKingAction(a); return; }
+    var card = document.createElement("div");
+    card.className = "msg king gatecard";
+    var who = document.createElement("span"); who.className = "who"; who.textContent = "King Akbar — asking permission";
+    var body = document.createElement("div"); body.textContent = "Master, I am getting ready to " + describe(a) + ". Do I have your approval?";
+    var row = document.createElement("div"); row.className = "grow";
+    var yes = document.createElement("button"); yes.type = "button"; yes.className = "approve"; yes.textContent = "Approve";
+    var no = document.createElement("button"); no.type = "button"; no.textContent = "Don't Approve";
+    row.appendChild(yes); row.appendChild(no);
+    card.appendChild(who); card.appendChild(body); card.appendChild(row);
+    log.appendChild(card);
+    log.scrollTop = log.scrollHeight;
+    function settle(){ yes.disabled = true; no.disabled = true; }
+    yes.addEventListener("click", function(){
+      settle();
+      var ok = false;
+      try{ ok = cueKingAction(a); }catch(e){}
+      if(typeof addMsg === "function") addMsg("King Akbar", ok ? "Approved and carried out, Master." : "Master, that one could not be carried out.");
+    });
+    no.addEventListener("click", function(){
+      settle();
+      if(typeof addMsg === "function") addMsg("King Akbar", "Understood, Master — I will not do that.");
+    });
+  };
+})();
 </script>
 </body>
 </html>
