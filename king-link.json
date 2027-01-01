@@ -75,12 +75,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101111417",
-      "at": "2027-01-01T11:14:17.787Z",
-      "from": "app-king",
-      "text": "I will pass it up to King Akbar"
-    },
-    {
       "id": "app-20270101111642",
       "at": "2027-01-01T11:16:42.278Z",
       "from": "app-king",
@@ -373,6 +367,12 @@
       "at": "2027-01-01T23:21:59.372Z",
       "from": "app-king",
       "text": "I don't know that yet, Master"
+    },
+    {
+      "id": "app-20270101235437",
+      "at": "2027-01-01T23:54:37.169Z",
+      "from": "app-king",
+      "text": "Master asked: Say exactly this sentence back, word for word, and nothing else: Father, I am Prince Seven, your son and your heir."
     }
   ]
 }
