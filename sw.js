@@ -1,7 +1,7 @@
 /* King Akbar and Prince Seven — service worker.
    Network-first for everything, so Master's laws and lessons are never stale;
    the cache is only a fallback when the device is offline. */
-const CACHE = "kaps-v14.16";
+const CACHE = "kaps-v15.0";
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(clients.claim()); });
 self.addEventListener("fetch", e => {
