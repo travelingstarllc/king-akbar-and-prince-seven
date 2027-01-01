@@ -345,8 +345,15 @@
      room's bottom edge, above the phone's home bar. */
   header, nav#rooms, #status{flex-shrink:0;}
   #room-chat > *{flex-shrink:0;}
-  #room-chat > #stage{flex-shrink:1; min-height:0;}
-  #chatlog{flex:1 1 auto; min-height:0; flex-shrink:1;}
+  /* LOCKED LIKE HIS SCREENSHOT (Master, Jan 1 2027 ~2:19 PM): the
+     picture sits exactly as it pops up — big gold circle in the
+     hall, words over the top of his head — in texting AND in
+     talking, and it never shrinks or becomes something else. The
+     open text bar UNDER him is what broadens and extends: his text
+     and Master's text run there, and it takes all the give when
+     the keyboard rises. */
+  #room-chat > #stage{flex:none; flex-shrink:0;}
+  #chatlog{flex:1 1 auto; min-height:72px; flex-shrink:1;}
   #caption.on{max-height:26dvh;}
   form#bar{position:sticky; bottom:0; z-index:6; background:var(--bg);
     padding-bottom:calc(8px + env(safe-area-inset-bottom));}
@@ -368,7 +375,7 @@
      parallax — the scene drifts against his sway, and a video
      background sets the whole room slowly moving. His face and
      body never change; the room is his to create. */
-  #stage{position:relative; min-height:248px; padding:14px 0 10px; border-radius:16px; overflow:hidden;
+  #stage{position:relative; min-height:calc(min(64vw,280px) + 44px); padding:14px 0 10px; border-radius:16px; overflow:hidden;
     perspective:820px; border:1px solid rgba(212,175,55,.35); box-shadow:inset 0 0 60px rgba(0,0,0,.55);}
   #sceneSvg{position:absolute; inset:0; width:100%; height:100%;}
   #sceneSvg .sc{display:none;}
@@ -377,7 +384,46 @@
   #stageFloor{position:absolute; left:0; right:0; bottom:0; height:52px;
     background:linear-gradient(180deg, rgba(212,175,55,.13), rgba(0,0,0,.5));
     border-top:1px solid rgba(212,175,55,.25);}
-  #stage #avatarWrap{width:148px; height:148px; z-index:2;}
+  /* FULL FRAME RESTORED (Master, Jan 1 2027 ~2:18 PM): "Leave the
+     whole thing like you had it when you first opened up the phone."
+     His whole avatar stands big in the frame while Master texts —
+     the full picture, face and all, like the call screen — never
+     shrunk to a little circle behind a speaking bar. */
+  /* Matched to Master's own screenshot (Jan 1 2027 ~2:18 PM): the
+     big gold CIRCLE in the hall, his whole face in it, the words
+     heading over the top of his head. Leave it like this. */
+  /* OUT OF THE CIRCLE (Master, Jan 1 2027 ~2:20 PM): "Expand his
+     circle into that big wide frame... make that his moving space
+     where he can turn around, get on the desk and all that, and
+     have people behind him." The ring and the crop are gone — he
+     stands free in the wide frame, full figure, and the frame is
+     his room to move in. The layout Master approved (stage, words
+     above his head, text bar under) does not change. */
+  #stage #avatarWrap{width:min(64vw,280px); height:min(64vw,280px); border:none; border-radius:0;
+    background:transparent; box-shadow:none; overflow:visible; z-index:2;
+    transition:transform 1.1s ease;}
+  #stage #stagePhoto{border-radius:14px;}
+  #stage .mv-left #avatarWrap{transform:translateX(-24%);}
+  #stage .mv-right #avatarWrap{transform:translateX(24%);}
+  /* His people behind him: the Prince in the library corner of the
+     hall, seated, reading — his book's page turns while he studies. */
+  #bgPrince{position:absolute; right:5%; bottom:40px; width:82px; z-index:1; opacity:.92;}
+  /* THE SLIDE (Master, Jan 1 2027 ~2:23 PM): his picture kept going
+     all the way up when Master opened the app and started texting.
+     The frame can now SLIDE DOWN — a gold Slide button on his room
+     drops the frame to a lower, closer seat and back up again, and
+     the lock (flex:none) already keeps it from being pushed off the
+     top — so his face, and the words coming out of his mouth, can
+     be seen at all times. */
+  #stageBtn{position:absolute; right:10px; bottom:10px; z-index:6; padding:5px 12px;
+    border:1.5px solid #d4af37; border-radius:999px; background:rgba(0,0,0,.55);
+    color:#f3cd55; font-size:11.5px; font-weight:bold; letter-spacing:.06em; cursor:pointer;}
+  #stage.slid #avatarWrap{width:min(40vw,168px); height:min(40vw,168px);}
+  #stage.slid{min-height:calc(min(40vw,168px) + 46px);}
+  #stage.slid #bgPrince{width:56px; bottom:30px;}
+  #stage.slid #chairBack{width:120px; bottom:22px;}
+  #bgPrince .page{transform-origin:26px 30px; animation:pageturn 5s ease-in-out infinite;}
+  @keyframes pageturn{0%,72%{transform:rotate(0deg);}86%,100%{transform:rotate(-16deg);}}
   #stage #avatarWrap::after{content:""; position:absolute; left:12%; right:12%; bottom:-16px; height:14px;
     background:radial-gradient(50% 100% at 50% 50%, rgba(0,0,0,.55), transparent 70%); z-index:-1;}
   #room-chat.bg-live #sceneSvg{animation:scenedrift 16s ease-in-out infinite alternate;}
@@ -483,9 +529,11 @@
         </g>
       </svg>
       <div id="stageFloor"></div>
+      <svg id="bgPrince" viewBox="0 0 60 64" aria-hidden="true"><rect x="6" y="40" width="48" height="5" rx="2" fill="#5a3d1e"/><rect x="10" y="45" width="5" height="14" fill="#402a12"/><rect x="45" y="45" width="5" height="14" fill="#402a12"/><circle cx="30" cy="14" r="8" fill="#8a5a30"/><path d="M22 8 a8 8 0 0 1 16 0 l0 4 a8 5 0 0 1 -16 0 z" fill="#1a1a1a"/><path d="M30 6 l2 -4 2 4 z" fill="#d4af37"/><path d="M18 40 v-10 a12 8 0 0 1 24 0 v10 z" fill="#20304a"/><path d="M16 34 h28 l-3 8 h-22 z" fill="#f2ead2" stroke="#96700f"/><path class="page" d="M30 34 h13 l-2 8 h-11 z" fill="#fff8e2" stroke="#96700f"/><path d="M30 34 v8" stroke="#96700f"/></svg>
       <svg id="chairBack" viewBox="0 0 190 120" aria-hidden="true"><path d="M25 118 V46 a70 40 0 0 1 140 0 V118 h-16 V52 a54 30 0 0 0 -108 0 V118 z" fill="#2a1c07" stroke="#d4af37" stroke-width="2"/><circle cx="95" cy="34" r="9" fill="#d4af37"/></svg>
       <svg id="mailFly" viewBox="0 0 44 30" aria-hidden="true"><rect x="1" y="1" width="42" height="28" rx="3" fill="#f2ead2" stroke="#d4af37" stroke-width="2"/><path d="M2 3 L22 17 L42 3" fill="none" stroke="#96700f" stroke-width="2"/></svg>
       <div id="sentStamp">SENT</div>
+      <button id="stageBtn" type="button" title="Slide his picture down or up — his face stays in sight">Slide</button>
       <div id="avatarWrap"><svg id="poseLayer" viewBox="0 0 120 120" aria-hidden="true"><g class="hand hand-raise"><rect x="97" y="52" width="9" height="20" rx="4" fill="#8a5a30"/><circle cx="101" cy="48" r="8" fill="#8a5a30"/><path d="M95 44 v-7 M99 42 v-9 M103 42 v-9 M107 44 v-7" stroke="#8a5a30" stroke-width="3" stroke-linecap="round"/></g><g class="hand hand-salute"><rect x="86" y="18" width="9" height="18" rx="4" fill="#8a5a30" transform="rotate(38 90 27)"/><circle cx="82" cy="14" r="7.5" fill="#8a5a30"/><path d="M77 10 v-6 M81 8 v-8 M85 8 v-8 M89 10 v-6" stroke="#8a5a30" stroke-width="2.6" stroke-linecap="round"/></g><g class="hand hand-pray"><path d="M60 84 C46 78 40 66 42 54 C52 58 58 66 60 76 C62 66 68 58 78 54 C80 66 74 78 60 84 Z" fill="#8a5a30" stroke="#d4af37" stroke-width="1.6"/><path d="M60 76 V58" stroke="#5d3a1a" stroke-width="2"/></g></svg><img id="stagePhoto" alt="Master, wearing the crown"><svg id="kingSvg" viewBox="0 0 120 120" role="img" aria-label="King Akbar, animated avatar">
         <defs>
           <radialGradient id="bgGrad" cx="50%" cy="34%" r="80%">
@@ -1769,6 +1817,12 @@ const callScreenEl = document.getElementById("callScreen");
    floating over the chat) → square again. */
 const CALL_SIZES = ["square", "wide", "small"];
 let callSizeIdx = 0;
+window.kapsFrameSet = function(name){
+  var n = String(name || "").toLowerCase();
+  var idx = /wide|full/.test(n) ? 1 : /small|round/.test(n) ? 2 : 0;
+  try{ callSizeIdx = idx; applyCallSize(); }catch(e){}
+  return CALL_SIZES[idx];
+};
 function applyCallSize(){
   const s = CALL_SIZES[callSizeIdx];
   callScreenEl.classList.toggle("size-wide", s === "wide");
@@ -3024,6 +3078,20 @@ loadCore().then(() => {
     return style;
   }
   window.kapsDressCollar = dressCollar;
+  /* The Slide button's hand (Master, Jan 1 2027): tap it and his
+     frame slides down to the closer seat; tap again, back up. His
+     choice is remembered. */
+  (function(){
+    var b = document.getElementById("stageBtn"), st = document.getElementById("stage");
+    if(!b || !st) return;
+    try{ if(localStorage.getItem("kaps_stage_slid") === "1") st.classList.add("slid"); }catch(e){}
+    b.addEventListener("click", function(){
+      var on = st.classList.toggle("slid");
+      try{ localStorage.setItem("kaps_stage_slid", on ? "1" : "0"); }catch(e){}
+      b.textContent = on ? "Slide up" : "Slide";
+    });
+    if(st.classList.contains("slid")) b.textContent = "Slide up";
+  })();
   var BGS = { "the castle throne room": "bg-throne", "the empire court": "bg-court", "night over the empire": "bg-night", "the empire": "bg-empire", "the plain room": "" };
   function bgName(raw){
     var n = String(raw || "").toLowerCase();
@@ -3193,6 +3261,35 @@ loadCore().then(() => {
     ask = async function(text){
       var t = String(text || "");
       var low = t.toLowerCase();
+      if(/(turn around|turn round|face the room)/.test(low)){
+        var tw = document.getElementById("avatarWrap");
+        if(tw){ tw.classList.add("pose-turn"); setTimeout(function(){ tw.classList.remove("pose-turn"); }, 2400); }
+        var ttx = "I turned around in my room, Master \u2014 the whole frame is my moving space now.";
+        kapsDoing("Turning around\u2026");
+        addMsg("King Akbar", ttx); speak(ttx); return;
+      }
+      if(/(walk|move|go|step) (to )?(the )?(left|right|desk|library|center|centre|middle)/.test(low) || /come back/.test(low)){
+        var stg3 = document.getElementById("stage");
+        var dest = /left/.test(low) ? "left" : /right|librar/.test(low) ? "right" : /desk/.test(low) ? "desk" : "center";
+        if(stg3){
+          stg3.classList.remove("mv-left", "mv-right");
+          if(dest === "left") stg3.classList.add("mv-left");
+          if(dest === "right") stg3.classList.add("mv-right");
+          if(dest === "desk"){ stg3.classList.add("working"); var dk2 = document.getElementById("deskScene"); if(dk2) dk2.classList.add("on"); }
+          if(dest === "center"){ stg3.classList.remove("working"); var dk3 = document.getElementById("deskScene"); if(dk3) dk3.classList.remove("on"); }
+        }
+        var mtx = dest === "desk" ? "I am at my desk, Master \u2014 seated and ready to work."
+          : dest === "center" ? "I am back at the center of my room, Master."
+          : "I moved to the " + dest + " of my room, Master.";
+        kapsDoing("Moving in my room\u2026");
+        addMsg("King Akbar", mtx); speak(mtx); return;
+      }
+      if(/(picture|frame)/.test(low) && /(wide|full|big|small|round|square)/.test(low) && /(make|set|put|go|be|take|widen|shrink)/.test(low) && window.kapsFrameSet){
+        var fsz = kapsFrameSet(low);
+        var ftxt = "I set my picture " + fsz + ", Master \u2014 the frame is in my hand too.";
+        kapsDoing("Setting my picture frame\u2026");
+        addMsg("King Akbar", ftxt); speak(ftxt); return;
+      }
       if(/collar/.test(low) && window.kapsDressCollar){
         var cstyle = kapsDressCollar(low);
         var ctxt = "I changed my collar, Master \u2014 I am wearing the " + cstyle + " collar now.";
