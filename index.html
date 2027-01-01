@@ -495,6 +495,13 @@
     <div id="boardNetwork" style="display:flex;flex-direction:column;gap:12px;margin-bottom:12px;"></div>
     <div id="netList" style="display:flex;flex-direction:column;gap:12px;"></div>
     <div class="card">
+      <h3>Master's Contacts</h3>
+      <p>Your people and their numbers, kept in this app on this device. Add a contact, then tap Text and the message stands ready in your Messages \u2014 your thumb sends it. Tap Call and the phone dials.</p>
+      <div class="addbar" style="margin-top:9px;"><input id="ctName" placeholder="Name"><input id="ctNum" placeholder="Phone number" inputmode="tel"></div>
+      <div class="addbar" style="margin-top:9px;"><input id="ctNote" placeholder="Who they are (optional)"><button id="ctAdd" type="button">Add Contact</button></div>
+      <div id="ctList" style="display:flex;flex-direction:column;gap:12px;margin-top:12px;"></div>
+    </div>
+    <div class="card">
       <h3>Invite</h3>
       <p>Send an invitation to join you here.</p>
       <div class="addbar" style="margin-top:9px;"><input id="inviteName" placeholder="Who are you inviting?"><button id="inviteMake" type="button">Make Invite</button></div>
@@ -1610,6 +1617,44 @@ function renderNet(){
   el.innerHTML = SEED_NET.map(p =>
     '<div class="card"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></div>').join("");
 }
+/* ---------- Master's Contacts (Jan 1, 2027) ----------
+   Master's own book inside the app: he adds his people by hand;
+   the book lives on this device. Text opens his Messages with
+   the number standing ready \u2014 his thumb sends; Call dials. */
+function ctLoad(){ try{ return JSON.parse(read("contacts") || "[]"); }catch(e){ return []; } }
+function ctSave(list){ store("contacts", JSON.stringify(list)); }
+function ctDigits(num){ return String(num || "").replace(/[^0-9+]/g, ""); }
+function renderContacts(){
+  const el = document.getElementById("ctList");
+  const list = ctLoad();
+  if(!list.length){ el.innerHTML = '<p class="hint">No contacts yet, Master \u2014 add your first above.</p>'; return; }
+  el.innerHTML = "";
+  list.forEach((c, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const h = document.createElement("h3"); h.textContent = c.name; card.appendChild(h);
+    const p = document.createElement("p"); p.textContent = c.num + (c.note ? " \u2014 " + c.note : ""); card.appendChild(p);
+    const row = document.createElement("div"); row.className = "rowbtns";
+    const aT = document.createElement("a"); aT.textContent = "Text"; aT.href = "sms:" + ctDigits(c.num); row.appendChild(aT);
+    const aC = document.createElement("a"); aC.textContent = "Call"; aC.href = "tel:" + ctDigits(c.num); row.appendChild(aC);
+    const bD = document.createElement("button"); bD.type = "button"; bD.textContent = "Remove";
+    bD.addEventListener("click", () => { const l = ctLoad(); l.splice(i, 1); ctSave(l); renderContacts(); });
+    row.appendChild(bD);
+    card.appendChild(row);
+    el.appendChild(card);
+  });
+}
+document.getElementById("ctAdd").addEventListener("click", () => {
+  const name = document.getElementById("ctName").value.trim();
+  const num = document.getElementById("ctNum").value.trim();
+  const note = document.getElementById("ctNote").value.trim();
+  if(!name || !num) return;
+  const l = ctLoad(); l.push({name, num, note}); ctSave(l);
+  document.getElementById("ctName").value = ""; document.getElementById("ctNum").value = ""; document.getElementById("ctNote").value = "";
+  renderContacts();
+});
+renderContacts();
+
 document.getElementById("inviteMake").addEventListener("click", () => {
   const name = document.getElementById("inviteName").value.trim() || "friend";
   const text = "Peace and blessing, " + name + ". Master invites you to King Akbar and Prince Seven — his own AI court: " + APP_URL;
