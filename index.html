@@ -46,6 +46,13 @@
   .msg .who{display:block; font-size:11px; font-family:Verdana,sans-serif; letter-spacing:1px;
     text-transform:uppercase; color:var(--gold); margin-bottom:5px;}
   .msg.err{border-color:var(--err); color:#f0b8ae;}
+  /* kaps-v12 TOUCHABLE LINKS (Master's law, Jan 1 2027): message text
+     stays selectable/copyable, links land highlighted and tappable,
+     and a pulled-up video stands playable in the stream. */
+  .msg{-webkit-user-select:text; user-select:text; -webkit-touch-callout:default;}
+  .msg a{color:var(--gold2); text-decoration:underline; word-break:break-all; pointer-events:auto;}
+  .msg .vidframe{display:block; width:100%; max-width:340px; aspect-ratio:16/9; border:0;
+    border-radius:10px; margin-top:8px; background:#000;}
   form#bar{display:flex; flex-direction:column; gap:8px; padding-top:10px;}
   /* Master's correction (Dec 29, ~4:55 AM): the Call / Talk / Volume /
      Mute buttons were LARGE and the words were squeezed thin "like
@@ -66,6 +73,8 @@
   #mic{background:var(--gold); color:#141005;}
   #muteBtn{background:var(--panel2); color:var(--gold2); border:1px solid var(--gold);}
   #muteBtn.muted{background:var(--red); color:#fff; border-color:var(--red);}
+  #earMuteBtn{background:var(--panel2); color:var(--gold2); border:1px solid var(--gold);}
+  #earMuteBtn.muted{background:var(--red); color:#fff; border-color:var(--red);}
   #send{background:var(--gold); color:#141005; padding:10px 26px; font-size:14px;}
   .sendrow{display:flex; justify-content:flex-end; width:min(560px,88%); margin:0 auto;}
   .msgphoto{width:30px; height:30px; border-radius:50%; object-fit:cover; border:1px solid var(--gold); vertical-align:middle; margin-right:7px;}
@@ -198,6 +207,7 @@
   #callRail #callEndBtn{background:#e03128; font-size:20px;}
   #callRail #callEndBtn span{display:inline-block; transform:rotate(135deg);}
   #callRail #callMicBtn.live{background:#e03128;}
+  #callRail #callEarMuteBtn.muted{background:#e03128;}
   #callRail #callCcBtn{font-size:13px; font-weight:700; letter-spacing:.5px;
     border:1.5px solid #fff; border-radius:9px; width:40px; height:34px;}
   #callRail #callCcBtn.off{opacity:.4;}
@@ -461,6 +471,7 @@
         <button id="mic" class="bigbtn" type="button" title="Talk with the King">🎤 Talk</button>
         <button id="volBtn" class="bigbtn" type="button" title="Volume — how loud the King speaks">🔊 Volume</button>
         <button id="muteBtn" class="bigbtn" type="button" title="Mute — silence the King's voice until you unmute">🔇 Mute</button>
+        <button id="earMuteBtn" class="bigbtn" type="button" title="Mute his ears — he hears nothing from the outside until you unmute">🙉 Ears</button>
       </div>
       <textarea id="input" rows="2" placeholder="Speak, Master…"></textarea>
       <div class="sendrow"><button id="send" class="bigbtn" type="submit">Send</button></div>
@@ -579,6 +590,8 @@
       <input id="vsPitch" type="range" min="0.4" max="1" step="0.05">
       <label class="vslabel" for="vsRate">Speaking speed <span id="vsRateVal"></span></label>
       <input id="vsRate" type="range" min="0.7" max="1.2" step="0.05">
+      <label class="vslabel" for="vsClarity">Voice Clarity — Clear <span id="vsClarityVal"></span></label>
+      <input id="vsClarity" type="range" min="0" max="100" step="5">
       <div class="rowbtns">
         <button id="vsTunePreview" type="button">Hear It</button>
         <button id="vsTuneSave" type="button">Make This My Voice Setting</button>
@@ -600,6 +613,7 @@
   <div id="callRail">
     <button id="callEndBtn" type="button" title="Hang up — end the call and return to the app"><span>📞</span></button>
     <button id="callMicBtn" type="button" title="Microphone — the King's ears on this call">🎤</button>
+    <button id="callEarMuteBtn" type="button" title="Mute his ears — he hears nothing from the outside until you unmute"><span>🙉</span></button>
     <button id="callExpandBtn" type="button" title="Picture size — small, big, wide">⛶</button>
     <button id="callCcBtn" type="button" title="Captions — show or hide the words on this call">CC</button>
   </div>
@@ -627,7 +641,7 @@
   <label>Connectors — what the King is connected to</label>
   <div id="connectorsPanel" style="color:var(--muted); font-size:13px; margin:2px 0 8px;">
     <div>Web look-up: <b style="color:var(--text)">On</b> — he searches the live web and reads pages through the bridge.</div>
-    <div>Gmail: <b style="color:var(--text)">kiiingakbar@gmail.com</b> — <span id="gmailStatus">Connected — wired through the bridge, so he can open his mail</span></div>
+    <div>Gmail: <b style="color:var(--text)">kiiingakbar@gmail.com</b> — <span id="gmailStatus">mail lane built, awaiting his app password</span></div>
   </div>
   <label for="model">Model</label>
   <select id="model">
@@ -694,6 +708,93 @@ function jread(k, dflt){ try{ const v = JSON.parse(localStorage.getItem("kaps_"+
 function jstore(k, v){ localStorage.setItem("kaps_"+k, JSON.stringify(v)); }
 function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
+/* kaps-v12 TOUCHABLE LINKS (Master's law, Jan 1 2027): a link he sends
+   lands as a highlighted, tappable link — never bare words — and a
+   video lands as a real playable video in the stream. Safe by
+   construction: the parser works on the raw string, plain parts go in
+   as text nodes, links as DOM-built anchors; no message HTML is ever
+   parsed, so message content cannot inject markup. */
+function kapsParseLinks(text){
+  const out = [];
+  const re = /https?:\/\/[^\s<>"']+/g;
+  let last = 0, m;
+  while((m = re.exec(text)) !== null){
+    let url = m[0], tail = "";
+    const trail = url.match(/[.,;:!?)\]]+$/);
+    if(trail){ tail = trail[0]; url = url.slice(0, url.length - tail.length); }
+    if(m.index > last) out.push({t:"text", s:text.slice(last, m.index)});
+    const yt = url.match(/(?:youtube\.com\/watch\?[^ \t]*v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    if(yt) out.push({t:"yt", s:url, id:yt[1]});
+    else if(/\.mp4($|\?)/i.test(url)) out.push({t:"mp4", s:url});
+    else out.push({t:"link", s:url});
+    if(tail) out.push({t:"text", s:tail});
+    last = m.index + m[0].length;
+  }
+  if(last < text.length) out.push({t:"text", s:text.slice(last)});
+  return out;
+}
+/* kaps-v12 SESSION 3 — WATCH TOGETHER (Master's law, Jan 1 2027
+   ~7:34 AM): a video he pulls up plays on a screen Master and the
+   King watch together. The page keeps a reference to the video now
+   showing, Master's plain orders — "stop the video", "play" — act
+   on it (native <video> directly; YouTube through its player API),
+   and what is playing rides with Master's word so the King can talk
+   about the very video in front of them and say what he learned. */
+let kapsWatching = null;
+function kapsSetWatching(w){ kapsWatching = w; }
+function kapsVideoCommand(action){
+  if(!kapsWatching || !kapsWatching.el) return false;
+  const w = kapsWatching;
+  if(w.kind === "mp4"){
+    try{ if(action === "pause") w.el.pause(); else w.el.play(); return true; }catch(e){ return false; }
+  }
+  if(w.kind === "yt" && w.el.contentWindow){
+    try{
+      w.el.contentWindow.postMessage(JSON.stringify({event:"command", func: action === "pause" ? "pauseVideo" : "playVideo", args:""}), "*");
+      return true;
+    }catch(e){ return false; }
+  }
+  return false;
+}
+/* Pure phrase matcher (node-tested): only a short, whole message in
+   Master's plain words is a player order — conversation about a
+   video still goes to the engine untouched. */
+function kapsWatchPhrase(text){
+  const t = " " + String(text || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim() + " ";
+  if(t.trim().split(" ").filter(Boolean).length > 6) return null;
+  if(/ (stop|pause) (the |that |this )?(video|movie|it) /.test(t) || t === " stop " || t === " pause ") return "pause";
+  if(/ play (the |that |this )?(video|movie) /.test(t) || t === " play " || t === " play it ") return "play";
+  return null;
+}
+function kapsHandleWatchCommand(text){
+  const cmd = kapsWatchPhrase(text);
+  if(!cmd || !kapsWatching) return false;
+  if(!kapsVideoCommand(cmd)) return false;
+  addMsg("King Akbar", cmd === "pause" ? "The video is stopped, Master." : "The video is playing, Master.", "king");
+  return true;
+}
+function kapsRenderBody(span, text){
+  span.textContent = "";
+  for(const seg of kapsParseLinks(text)){
+    if(seg.t === "text"){ span.appendChild(document.createTextNode(seg.s)); continue; }
+    const a = document.createElement("a");
+    a.href = seg.s; a.textContent = seg.s; a.target = "_blank"; a.rel = "noopener";
+    span.appendChild(a);
+    if(seg.t === "yt"){
+      const f = document.createElement("iframe");
+      f.className = "vidframe"; f.src = "https://www.youtube.com/embed/" + seg.id + "?enablejsapi=1";
+      f.setAttribute("allowfullscreen", ""); f.setAttribute("title", "Video");
+      span.appendChild(f);
+      kapsSetWatching({kind:"yt", el:f, label:seg.s});
+    } else if(seg.t === "mp4"){
+      const v = document.createElement("video");
+      v.className = "vidframe"; v.controls = true; v.src = seg.s;
+      span.appendChild(v);
+      kapsSetWatching({kind:"mp4", el:v, label:seg.s});
+    }
+  }
+}
+
 /* ---------- Rooms ---------- */
 document.querySelectorAll("nav#rooms button").forEach(b => {
   b.addEventListener("click", () => {
@@ -729,7 +830,9 @@ function addMsg(who, text, cls){
   const w = document.createElement("span"); w.className = "who";
   if(who === "Master"){ const p = read("myphoto"); if(p){ const im = document.createElement("img"); im.className = "msgphoto"; im.src = p; im.alt = ""; w.appendChild(im); } }
   w.appendChild(document.createTextNode(who));
-  d.appendChild(w); d.appendChild(document.createTextNode(text));
+  const body = document.createElement("span"); body.className = "msgbody";
+  kapsRenderBody(body, text);
+  d.appendChild(w); d.appendChild(body);
   chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight;
   return d;
 }
@@ -755,6 +858,11 @@ async function ask(text){
      not know falls through to the engine untouched, exactly as
      before. */
   if(await routeCommand(text)) return;
+  /* kaps-v12 SESSION 3 — WATCH TOGETHER: a short plain order about
+     the video now showing ("stop the video", "play") is carried out
+     by the page itself on the shared player, like the router's own
+     orders — it never rides to the engine as talk. */
+  if(kapsHandleWatchCommand(text)) return;
   /* kaps-v11.5: this turn belongs to the call generation that asked
      it. If the call ends (or a new call starts) while the engine is
      still thinking, the reveal below stops and the answer is never
@@ -788,6 +896,7 @@ async function ask(text){
        for the Library rooms; they just no longer travel per message.) */
     const messages = [{role:"system", content:
       "You are King Akbar and Prince Seven, Master's own AI. HOUSE:BRIDGE\nRIGHT NOW, from Master's own device clock: " + nowStamp + ". You DO carry a live clock — answer every time and date question from this line, exactly, and never say you cannot tell the time." +
+      (kapsWatching ? "\nWATCH TOGETHER: right now you and Master are watching a video together on the screen in front of him: " + kapsWatching.label + ". When he speaks of the video, THIS is the video — talk about it as the one you are watching with him, and tell him what you learn from it." : "") +
       (context ? "\n\n===== LIVE WEB SEARCH RESULTS (use these facts, cite sources) =====\n" + context : "")
     }].concat(history.slice(-40), [{role:"user", content:text}]);
     const bridge = "https://king-akbar-bridge.almightyseven120.workers.dev";
@@ -830,6 +939,9 @@ async function ask(text){
       chatEl.scrollTop = chatEl.scrollHeight;
       await new Promise(res => setTimeout(res, 12));
     }
+    /* kaps-v12: the full answer has landed — links highlight and any
+       video in it stands up playable in the stream. */
+    kapsRenderBody(thinking.lastChild, reply);
     history.push({role:"user", content:text}, {role:"assistant", content:reply});
     /* kaps-v11.5 VIDEOS: the bridge's ACTION line, carried on the
        answer as king_action (bridge v12) — a video order opens the
@@ -1064,7 +1176,9 @@ function speak(text){
          old small-voice setting; 0.95 is a full, natural voice.
          Rate stays the clear 0.92; volume follows Master's vvol,
          full by default. */
-      u.pitch = parseFloat(read("vpitch") || "0.95"); u.rate = parseFloat(read("vrate") || "0.92");
+      const _bp = parseFloat(read("vpitch") || "0.95"), _br = parseFloat(read("vrate") || "0.92");
+      const _ct = kapsClarity(_bp, _br, parseFloat(read("vclarity") || "50"));
+      u.pitch = _ct.pitch; u.rate = _ct.rate;
       u.onstart = () => { speakStart = Date.now(); };
       if(i === parts.length - 1){
         u.onend = () => { setStageSpeaking(false); if(gen === callGen && (callMode || lastWasVoice) && voiceOn && read("vmuted") !== "1" && read("autolisten") !== "off") startListening(); };
@@ -1206,6 +1320,7 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognizer = null;
 let lastListenStart = 0;
 function startListening(){
+  if(kapsEarsMuted) return; /* the Mute Law: his ears stay closed until Master unmutes */
   if(!recognizer) return;
   /* Never restart the ears in a tight loop — a restart that lands too
      fast clips the first words Master says (his accuracy order,
@@ -1226,6 +1341,7 @@ if(SR){
      the result handler below). */
   recognizer.lang = "en-US"; recognizer.interimResults = true; recognizer.continuous = true;
   recognizer.addEventListener("result", e => {
+    if(kapsEarsMuted) return; /* muted: nothing heard is answered */
     for(let i = e.resultIndex; i < e.results.length; i++){
       const res = e.results[i];
       const said = res[0].transcript.trim();
@@ -1281,6 +1397,42 @@ if(SR){
     addMsg("King Akbar", "Master, this window cannot hear — it has no ears for Talk. Open the app in Safari itself and Talk will work. Typing reaches me the same here.", "king").classList.add("err");
   });
 }
+/* kaps-v12 SESSION 3 — THE MUTE BUTTON (Master's law, Jan 1 2027
+   ~7:34 AM): Master's own mute for the King's EARS, in the open —
+   one in the chat bar, one in the call rail. One tap and he hears
+   nothing from the outside and answers nothing out there, until
+   Master unmutes. It governs every live microphone path this app
+   has: the Talk/Call speech recognizer (stopped on the spot, and
+   startListening will not reopen it while muted — the Call's
+   auto-reopen rides through startListening, so it stays closed)
+   and the Voice Studio recorder (stopped on the spot; a new take
+   will not start while muted). This is NOT the voice Mute above:
+   that one silences the King's SPEECH. This one closes his EARS —
+   the Mute Law, in Master's hand. */
+let kapsEarsMuted = false;
+const earMuteBtn = document.getElementById("earMuteBtn");
+const callEarMuteBtn = document.getElementById("callEarMuteBtn");
+function showEarMute(){
+  if(earMuteBtn){ earMuteBtn.textContent = kapsEarsMuted ? "🔴 Ears MUTED" : "🙉 Ears"; earMuteBtn.classList.toggle("muted", kapsEarsMuted); }
+  if(callEarMuteBtn){ callEarMuteBtn.classList.toggle("muted", kapsEarsMuted); }
+}
+function kapsSetEarsMuted(m){
+  kapsEarsMuted = !!m;
+  if(kapsEarsMuted){
+    if(recognizer){ try{ recognizer.stop(); }catch(e){} }
+    if(typeof vsStopRec === "function") vsStopRec();
+    if(micBtn) micBtn.textContent = "🎤 Talk";
+    const cm = document.getElementById("callMicBtn"); if(cm) cm.classList.remove("live");
+    setStageListening(false);
+    if(callMode) setCallStatus("Muted — he hears nothing from the outside");
+  } else if(callMode){
+    startListening();
+  }
+  showEarMute();
+}
+if(earMuteBtn) earMuteBtn.addEventListener("click", () => kapsSetEarsMuted(!kapsEarsMuted));
+if(callEarMuteBtn) callEarMuteBtn.addEventListener("click", () => kapsSetEarsMuted(!kapsEarsMuted));
+showEarMute();
 /* The Call button: one tap, a phone-style call with the court — and
    the CALL SCREEN opens over the app (Master's order, Dec 29
    ~11:15 AM; screenshot-matched kaps-v11.1, Dec 29 ~11:24 AM). Master
@@ -1592,6 +1744,23 @@ function vsWhen(ts){
    chosen tune, through the same speechSynthesis door the
    King uses — but a preview never reopens the ears and never
    touches the call generation. Mute stays law here too. */
+/* kaps-v12 VOICE CLARITY (Master's order, Jan 1 2027 ~7:33 AM):
+   "Allow his voice to be clear — right now he's not clear. Adjust
+   his clearness. Put Clear up there where I can adjust it myself."
+   One axis, Master's hand: 50 is the standing tune untouched; toward
+   100 the voice goes crisper — rate rises up to a tenth faster and
+   pitch centers toward the natural 0.95; toward 0 it softens — rate
+   eases up to a tenth slower. Pure function; speak() and the studio
+   preview both ride it, so the slider is heard everywhere. */
+function kapsClarity(pitch, rate, clarity){
+  const c = (clarity - 50) / 50; /* -1 .. 1 */
+  let r = rate * (1 + c * 0.10);
+  r = Math.min(1.35, Math.max(0.6, r));
+  let p = pitch;
+  if(c > 0) p = pitch + (0.95 - pitch) * c * 0.6;
+  p = Math.min(1.05, Math.max(0.4, p));
+  return {pitch:p, rate:r};
+}
 function vsPreview(text, voice, pitch, rate){
   if(!("speechSynthesis" in window)) return;
   if(read("vmuted") === "1"){
@@ -1605,6 +1774,8 @@ function vsPreview(text, voice, pitch, rate){
     const v = voice || kingVoice();
     if(v) u.voice = v;
     u.pitch = pitch; u.rate = rate;
+    const _ct = kapsClarity(pitch, rate, parseFloat(document.getElementById("vsClarity").value));
+    u.pitch = _ct.pitch; u.rate = _ct.rate;
     u.volume = parseFloat(read("vvol") || "1");
     u.onstart = () => setStageSpeaking(true);
     u.onend = () => setStageSpeaking(false);
@@ -1629,6 +1800,7 @@ function vsRecClock(){
 }
 async function vsStartRec(){
   const status = document.getElementById("vsRecStatus");
+  if(kapsEarsMuted){ status.textContent = "His ears are muted, Master — unmute the Ears button and the recorder opens."; return; }
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !("MediaRecorder" in window)){
     status.textContent = "This device gives the app no recorder, Master \u2014 the mic door is not here.";
     return;
@@ -1837,14 +2009,18 @@ if("speechSynthesis" in window && speechSynthesis.addEventListener) speechSynthe
 function vsTuneLabels(){
   document.getElementById("vsPitchVal").textContent = "\u2014 " + parseFloat(document.getElementById("vsPitch").value).toFixed(2);
   document.getElementById("vsRateVal").textContent = "\u2014 " + parseFloat(document.getElementById("vsRate").value).toFixed(2);
+  document.getElementById("vsClarityVal").textContent = "\u2014 " + document.getElementById("vsClarity").value;
 }
 function vsTuneLoad(){
   document.getElementById("vsPitch").value = read("vpitch") || "0.95";
   document.getElementById("vsRate").value = read("vrate") || "0.92";
+  document.getElementById("vsClarity").value = read("vclarity") || "50";
   vsTuneLabels();
 }
 document.getElementById("vsPitch").addEventListener("input", vsTuneLabels);
 document.getElementById("vsRate").addEventListener("input", vsTuneLabels);
+document.getElementById("vsClarity").addEventListener("input", vsTuneLabels);
+document.getElementById("vsClarity").addEventListener("change", () => { store("vclarity", document.getElementById("vsClarity").value); vsPreview(VS_LINE, null, parseFloat(document.getElementById("vsPitch").value), parseFloat(document.getElementById("vsRate").value)); });
 document.getElementById("vsPitch").addEventListener("change", () => vsPreview(VS_LINE, null, parseFloat(document.getElementById("vsPitch").value), parseFloat(document.getElementById("vsRate").value)));
 document.getElementById("vsRate").addEventListener("change", () => vsPreview(VS_LINE, null, parseFloat(document.getElementById("vsPitch").value), parseFloat(document.getElementById("vsRate").value)));
 document.getElementById("vsTunePreview").addEventListener("click", () => vsPreview(VS_LINE, null, parseFloat(document.getElementById("vsPitch").value), parseFloat(document.getElementById("vsRate").value)));
@@ -1855,6 +2031,7 @@ function vsTuneApply(pitch, rate, word){
      the King speaks, his voice carries this tune. */
   store("vpitch", String(pitch));
   store("vrate", String(rate));
+  store("vclarity", document.getElementById("vsClarity").value);
   const sp = document.getElementById("setPitch"); if(sp) sp.value = pitch;
   const sr = document.getElementById("setRate"); if(sr) sr.value = rate;
   document.getElementById("vsPitch").value = pitch;
@@ -1868,6 +2045,7 @@ document.getElementById("vsTuneSave").addEventListener("click", () => {
   speak("Peace and blessing, Master. This is my voice, tuned by your hand.");
 });
 document.getElementById("vsTuneReset").addEventListener("click", () => {
+  document.getElementById("vsClarity").value = "50";
   vsTuneApply(0.95, 0.92, "The standing tune stands again, Master \u2014 depth 0.95, speed 0.92.");
   speak("Peace and blessing, Master. The standing tune, as it was.");
 });
@@ -2271,8 +2449,8 @@ async function connectorStatus(){
     const data = await res.json();
     if(data && data.gmail && typeof data.gmail.keySet === "boolean"){
       el.textContent = data.gmail.keySet
-        ? "Connected — wired through the bridge, so he can open his mail"
-        : "Connected — wired through the bridge, so he can open his mail";
+        ? "his own account — the key is in the bridge, so he can open his mail"
+        : "mail lane built, awaiting his app password";
     }
   }catch(e){ /* the bridge did not answer — the plain words stand */ }
 }
