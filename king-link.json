@@ -51,12 +51,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101073540",
-      "at": "2027-01-01T07:35:40.412Z",
-      "from": "app-king",
-      "text": "Master asked: Name Masters three books and what each one costs."
-    },
-    {
       "id": "app-20270101073728",
       "at": "2027-01-01T07:37:28.877Z",
       "from": "app-king",
@@ -349,6 +343,12 @@
       "at": "2027-01-01T18:18:29.018Z",
       "from": "app-king",
       "text": "I don't know that yet, Master — and look it up, or pass it up."
+    },
+    {
+      "id": "app-20270101183231",
+      "at": "2027-01-01T18:32:31.595Z",
+      "from": "app-king",
+      "text": "OBSIDIAN"
     }
   ]
 }
