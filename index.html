@@ -99,18 +99,18 @@
      cartoon) stands untouched for skits and productions. A true
      video talking-head is a later service build. */
   #room-chat{overflow:hidden; min-height:0; gap:8px; padding:10px 14px;}
-  #stage{display:flex; align-items:flex-end; justify-content:center; gap:14px; padding:4px 0 2px;}
+  #stage{display:flex; align-items:flex-end; justify-content:center; gap:14px; padding:12px 0 4px;}
   #avatarWrap{position:relative; width:84px; height:84px; border-radius:50%; border:2px solid var(--gold); overflow:hidden;
     box-shadow:0 0 10px 2px rgba(212,175,55,.35); animation:kingfloat 5s ease-in-out infinite;
     transition:box-shadow .8s ease;}
   #avatarWrap.speaking{animation:kingfloat 5s ease-in-out infinite, kingpulse 1.1s ease-in-out infinite;}
   #avatarWrap.listening:not(.speaking){box-shadow:0 0 18px 5px rgba(212,175,55,.55);}
-  #kingSvg{width:100%; height:100%; display:block;}
+  #kingSvg{width:100%; height:100%; display:block; transform:scale(.95); transform-origin:50% 100%;}
   #tiltG{transform-box:fill-box; transform-origin:50% 60%; transition:transform .8s ease;}
   #avatarWrap.listening:not(.speaking) #tiltG{transform:rotate(-2.6deg);}
   #headG{transform-box:fill-box; transform-origin:50% 88%; animation:kingsway 7s ease-in-out infinite;}
   .lid{transform-box:fill-box; transform-origin:50% 0%; transform:scaleY(0); animation:kingblink 5.8s ease-in-out infinite;}
-  @keyframes kingfloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-4px) scale(1.02);}}
+  @keyframes kingfloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-1px) scale(1.01);}}
   @keyframes kingpulse{0%,100%{box-shadow:0 0 10px 2px rgba(212,175,55,.45);}50%{box-shadow:0 0 28px 9px rgba(212,175,55,.9);}}
   @keyframes kingsway{0%,100%{transform:rotate(-1.1deg) translateY(0);}50%{transform:rotate(1.1deg) translateY(-.6px);}}
   @keyframes kingblink{0%,90%,100%{transform:scaleY(0);}94%{transform:scaleY(1);}98%{transform:scaleY(0);}}
