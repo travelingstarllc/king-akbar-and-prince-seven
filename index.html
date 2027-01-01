@@ -599,6 +599,8 @@ svg.robe-gold .robeC{ fill:#8a6d1f !important; }
 #fieldSvg .turning .marcher{ transform:scaleX(.25); }
 #fieldSvg .eyes, #fieldSvg .lid, #fieldSvg .mouth{ transition:transform .4s; }
 #fieldSvg .looking .eyes, #fieldSvg .looking .lid, #fieldSvg .looking .mouth{ transform:translateX(2.8px); }
+.tplArrow{ position:fixed; top:46%; z-index:55; width:44px; height:64px; border-radius:12px; background:rgba(36,26,2,.92); border:2px solid #d4af37; color:#f3cd55; font-size:24px; font-family:Georgia, serif; display:none; }
+#tplPrev{ left:6px; } #tplNext{ right:6px; }
 </style>
 </head>
 <body>
@@ -615,6 +617,8 @@ svg.robe-gold .robeC{ fill:#8a6d1f !important; }
 </header>
 <nav id="rooms">
   <button data-room="chat" class="on">Chat</button>
+  <button data-room="govt">ER Government</button>
+  <button data-room="field">The Field</button>
   <button data-room="search">Search</button>
   <button data-room="goals">Goals</button>
   <button data-room="network">Network</button>
@@ -622,8 +626,6 @@ svg.robe-gold .robeC{ fill:#8a6d1f !important; }
   <button data-room="ideas">Ideas</button>
   <button data-room="library">Library</button>
   <button data-room="videos">Videos</button>
-  <button data-room="govt">ER Government</button>
-  <button data-room="field">The Field</button>
   <button data-room="spaces">Spaces</button>
   <button data-room="voice">Voice Studio</button>
 </nav>
@@ -840,7 +842,7 @@ svg.robe-gold .robeC{ fill:#8a6d1f !important; }
   <section class="room" id="room-govt">
   <div id="govtHead">THE ROYAL GOVERNMENT OF ER INCORPORATION</div>
   <div id="govtBoard"><div id="govtBoardTitle">THE BOARD \u2014 IN SESSION</div><div id="govtBoardBody">The board is in session. Tap any member and their clipboard comes up here, big, where you can read it. Tap the board itself to zoom it full screen.</div></div>
-  <div id="govtBtns"><button type="button" data-gb="blueprint">The Blueprint</button><button type="button" data-gb="anthem">The Anthem</button><button type="button" data-gb="pledge">The Pledge</button><button type="button" data-gb="step">The Torch Step</button><button type="button" data-gb="book">The Book</button><button type="button" id="govtSceneBtn">Scenery</button></div>
+  <div id="govtBtns"><button type="button" data-gb="blueprint">The Blueprint</button><button type="button" data-gb="anthem">The Anthem</button><button type="button" data-gb="pledge">The Pledge</button><button type="button" data-gb="step">The Torch Step</button><button type="button" data-gb="book">The Minutes</button><button type="button" id="govtSceneBtn">Scenery</button></div>
 <svg id="govtSvg" viewBox="0 0 360 648" aria-label="The Royal Government of ER Incorporation"></svg>
   <div id="govtLog"></div>
   <div id="govtBar" hidden><div id="govtWho"></div><input id="govtInput" type="text" placeholder="Speak to the member" autocomplete="off"><button id="govtSend" type="button">Speak</button></div>
@@ -3662,8 +3664,8 @@ loadCore().then(() => {
     else if(kind === "step") govtBoard("THE TORCH STEP", GOVT_STEP);
     else if(kind === "book"){
       var bk = []; try{ bk = JSON.parse(localStorage.getItem("kaps_govt_book") || "[]"); }catch(e){}
-      if(!bk.length) govtBoard("THE BOOK", "The book is open. Everything this table says and does is written here, so the President can go back, remember, and study it.");
-      else govtBoard("THE BOOK \u2014 THE TABLE\u2019S RECORD", bk.slice(-16).map(function(e){ return e.d + " \u2014 " + e.n + ": " + e.t; }).join("\n"));
+      if(!bk.length) govtBoard("THE MINUTES \u2014 KEPT BY THE SECRETARY", "The minutes are open. Everything this table says and does is written here, so the President can go back, remember, and study it.");
+      else govtBoard("THE MINUTES \u2014 THE TABLE\u2019S RECORD", bk.slice(-16).map(function(e){ return e.d + " \u2014 " + e.n + ": " + e.t; }).join("\n"));
     }
     else {
       var lines = GOVT.map(function(m, i){ var n = govtName(m.id); return (i + 1) + ". " + (n ? n + " \u2014 " : "") + m.short + " \u2014 " + m.rank + ": " + m.duties; });
@@ -3803,6 +3805,35 @@ loadCore().then(() => {
     setTimeout(function(){ fieldAll("saluting", 2400); fieldLog("The Formation", "WE DO, WE DO!"); }, 1400);
   });
   document.querySelectorAll('nav#rooms button[data-room="field"]').forEach(function(b){ b.addEventListener("click", function(){ setTimeout(fieldBuild, 60); }); });
+  /* v15.5 \u2014 the government must be reachable (Master, Jan 1 2027
+     ~5:57 PM): gold side arrows on the three template panels, and a
+     self-heal that rebuilds the chamber if it ever opens empty. */
+  function tplStep(dir){
+    var on = document.querySelector("section.room.on"); if(!on) return;
+    var cur = on.id.replace("room-", ""), i = TEMPLATE.indexOf(cur); if(i < 0) return;
+    var n = i + dir; if(n < 0 || n >= TEMPLATE.length) return;
+    var b = document.querySelector('nav#rooms button[data-room="' + TEMPLATE[n] + '"]'); if(b) b.click();
+  }
+  var tpP = document.getElementById("tplPrev"), tpN = document.getElementById("tplNext");
+  if(tpP) tpP.addEventListener("click", function(){ tplStep(-1); });
+  if(tpN) tpN.addEventListener("click", function(){ tplStep(1); });
+  var govtWelcomed = false;
+  setInterval(function(){
+    var on = document.querySelector("section.room.on");
+    var cur = on ? on.id.replace("room-", "") : "";
+    var inTpl = TEMPLATE.indexOf(cur) >= 0;
+    if(tpP) tpP.style.display = (inTpl && cur !== "chat") ? "block" : "none";
+    if(tpN) tpN.style.display = (inTpl && cur !== "field") ? "block" : "none";
+    if(cur === "govt"){
+      var svg = document.getElementById("govtSvg");
+      if(svg && !svg.querySelector(".gmember")){ govtBuilt = false; govtBuild(); }
+      if(!govtWelcomed){ govtWelcomed = true; setTimeout(function(){ govtLive(); }, 5000); }
+    } else if(cur === "field"){
+      var fsvg = document.getElementById("fieldSvg");
+      if(fsvg && !fsvg.querySelector(".soldier")) fieldBuild();
+    } else { govtWelcomed = false; }
+  }, 2000);
+
   /* ===== v15.4: THE PERFECT TEMPLATE + THE LIVING CAMP =====
      (Master, Jan 1 2027 ~5:13-5:16 PM) */
   var TEMPLATE = ["chat", "govt", "field"];
@@ -3816,7 +3847,7 @@ loadCore().then(() => {
     document.addEventListener("touchend", function(e){
       if(tx === null) return;
       var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
-      if(Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+      if(Math.abs(dx) < 46 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
       var on = document.querySelector("section.room.on"); if(!on) return;
       var cur = on.id.replace("room-", ""), i = TEMPLATE.indexOf(cur); if(i < 0) return;
       var n = dx < 0 ? i + 1 : i - 1; if(n < 0 || n >= TEMPLATE.length) return;
@@ -4555,5 +4586,7 @@ loadCore().then(() => {
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire); else wire();
 })();
 </script>
+<button id="tplPrev" class="tplArrow" type="button" aria-label="Previous panel">&#9664;</button>
+<button id="tplNext" class="tplArrow" type="button" aria-label="Next panel">&#9654;</button>
 </body>
 </html>
