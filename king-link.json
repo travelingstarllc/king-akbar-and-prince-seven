@@ -75,12 +75,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101081422",
-      "at": "2027-01-01T08:14:22.209Z",
-      "from": "app-king",
-      "text": "let me"
-    },
-    {
       "id": "app-20270101081442",
       "at": "2027-01-01T08:14:42.527Z",
       "from": "app-king",
@@ -373,6 +367,12 @@
       "at": "2027-01-01T20:19:14.859Z",
       "from": "app-king",
       "text": "Master does not want his bank details shared."
+    },
+    {
+      "id": "app-20270101201936",
+      "at": "2027-01-01T20:19:36.404Z",
+      "from": "app-king",
+      "text": "Master's bank account information is not available to the public."
     }
   ]
 }
