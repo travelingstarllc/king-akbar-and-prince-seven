@@ -289,6 +289,12 @@
       "at": "2027-01-01T12:40:46.194Z",
       "from": "app-king",
       "text": "I am here."
+    },
+    {
+      "id": "app-20270101124137",
+      "at": "2027-01-01T12:41:37.763Z",
+      "from": "app-king",
+      "text": "What is Master's current location?"
     }
   ]
 }
