@@ -133,6 +133,12 @@
       "at": "2027-01-01T10:20:52.792Z",
       "from": "app-king",
       "text": "I am functioning within parameters."
+    },
+    {
+      "id": "app-20270101103251",
+      "at": "2027-01-01T10:32:51.005Z",
+      "from": "app-king",
+      "text": "I will pass this up to King Akbar."
     }
   ]
 }
