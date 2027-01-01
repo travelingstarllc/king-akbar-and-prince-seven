@@ -51,12 +51,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101073339",
-      "at": "2027-01-01T07:33:39.223Z",
-      "from": "app-king",
-      "text": "Master asked: Bad is bad r gods"
-    },
-    {
       "id": "app-20270101073540",
       "at": "2027-01-01T07:35:40.412Z",
       "from": "app-king",
@@ -349,6 +343,12 @@
       "at": "2027-01-01T18:13:58.146Z",
       "from": "app-king",
       "text": "I will pass it up to King Akbar."
+    },
+    {
+      "id": "app-20270101181829",
+      "at": "2027-01-01T18:18:29.018Z",
+      "from": "app-king",
+      "text": "I don't know that yet, Master — and look it up, or pass it up."
     }
   ]
 }
