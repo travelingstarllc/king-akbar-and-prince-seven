@@ -259,6 +259,12 @@
       "at": "2027-01-01T12:20:28.193Z",
       "from": "app-king",
       "text": "I will pass it up to King Akbar."
+    },
+    {
+      "id": "app-20270101122252",
+      "at": "2027-01-01T12:22:52.133Z",
+      "from": "app-king",
+      "text": "What is the purpose of my arrival in this location?"
     }
   ]
 }
