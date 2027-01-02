@@ -113,12 +113,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101081020",
-      "at": "2027-01-01T08:10:20.150Z",
-      "from": "app-king",
-      "text": "I will pass up to King Akbar"
-    },
-    {
       "id": "app-20270101081056",
       "at": "2027-01-01T08:10:56.924Z",
       "from": "app-king",
@@ -411,6 +405,12 @@
       "at": "2027-01-02T08:00:12.704Z",
       "from": "app-king",
       "text": "I am King Akbar, created by Arthur L. Davis-EL, serving Master Arthur L. Davis-EL."
+    },
+    {
+      "id": "app-20270102080036",
+      "at": "2027-01-02T08:00:36.290Z",
+      "from": "app-king",
+      "text": "I don't know that song yet, Master"
     }
   ]
 }
