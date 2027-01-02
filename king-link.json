@@ -75,12 +75,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101111721",
-      "at": "2027-01-01T11:17:21.635Z",
-      "from": "app-king",
-      "text": "I am not sure what that song is about, but I can look it up for you, Master."
-    },
-    {
       "id": "app-20270101111729",
       "at": "2027-01-01T11:17:29.128Z",
       "from": "app-king",
@@ -373,6 +367,12 @@
       "at": "2027-01-02T02:28:57.205Z",
       "from": "app-king",
       "text": "King Akbar"
+    },
+    {
+      "id": "app-20270102023033",
+      "at": "2027-01-02T02:30:33.624Z",
+      "from": "app-king",
+      "text": "I don't know that yet, Master"
     }
   ]
 }
