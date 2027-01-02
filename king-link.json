@@ -83,12 +83,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101082054",
-      "at": "2027-01-01T08:20:54.079Z",
-      "from": "app-king",
-      "text": "I don't know"
-    },
-    {
       "id": "app-20270101102052",
       "at": "2027-01-01T10:20:52.792Z",
       "from": "app-king",
@@ -381,6 +375,12 @@
       "at": "2027-01-02T04:16:52.248Z",
       "from": "app-king",
       "text": "The board's quotes and instructions are now recorded in the King's standing word."
+    },
+    {
+      "id": "app-20270102043226",
+      "at": "2027-01-02T04:32:26.697Z",
+      "from": "app-king",
+      "text": "I don't know that yet, Master"
     }
   ]
 }
