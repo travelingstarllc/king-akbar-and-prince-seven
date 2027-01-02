@@ -75,12 +75,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101111711",
-      "at": "2027-01-01T11:17:11.674Z",
-      "from": "app-king",
-      "text": "Juice WRLD's song \"Lucid Dreams\""
-    },
-    {
       "id": "app-20270101111721",
       "at": "2027-01-01T11:17:21.635Z",
       "from": "app-king",
@@ -373,6 +367,12 @@
       "at": "2027-01-02T00:23:54.976Z",
       "from": "app-king",
       "text": "I don't know that yet, Master"
+    },
+    {
+      "id": "app-20270102022857",
+      "at": "2027-01-02T02:28:57.205Z",
+      "from": "app-king",
+      "text": "King Akbar"
     }
   ]
 }
