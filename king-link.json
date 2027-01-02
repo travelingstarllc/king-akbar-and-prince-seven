@@ -83,12 +83,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101110412",
-      "at": "2027-01-01T11:04:12.467Z",
-      "from": "app-king",
-      "text": "You are King Akbar and Prince Seven, Master's own AI."
-    },
-    {
       "id": "app-20270101111019",
       "at": "2027-01-01T11:10:19.961Z",
       "from": "app-king",
@@ -381,6 +375,12 @@
       "at": "2027-01-02T07:07:57.624Z",
       "from": "app-king",
       "text": "I don't know that yet, Master"
+    },
+    {
+      "id": "app-20270102072000",
+      "at": "2027-01-02T07:20:00.942Z",
+      "from": "app-king",
+      "text": "I don't know that yet, Master."
     }
   ]
 }
