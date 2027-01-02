@@ -83,12 +83,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101081442",
-      "at": "2027-01-01T08:14:42.527Z",
-      "from": "app-king",
-      "text": "check mailbox"
-    },
-    {
       "id": "app-20270101082054",
       "at": "2027-01-01T08:20:54.079Z",
       "from": "app-king",
@@ -381,6 +375,12 @@
       "at": "2027-01-02T03:55:32.549Z",
       "from": "app-king",
       "text": "Queen Peace is busy with her schedule, including taking care of her son Prince Seven."
+    },
+    {
+      "id": "app-20270102041652",
+      "at": "2027-01-02T04:16:52.248Z",
+      "from": "app-king",
+      "text": "The board's quotes and instructions are now recorded in the King's standing word."
     }
   ]
 }
