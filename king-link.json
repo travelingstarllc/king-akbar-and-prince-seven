@@ -83,12 +83,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101081219",
-      "at": "2027-01-01T08:12:19.364Z",
-      "from": "app-king",
-      "text": "I will pass it up to King Akbar"
-    },
-    {
       "id": "app-20270101081422",
       "at": "2027-01-01T08:14:22.209Z",
       "from": "app-king",
@@ -381,6 +375,12 @@
       "at": "2027-01-02T03:55:19.938Z",
       "from": "app-king",
       "text": "Queen Peace"
+    },
+    {
+      "id": "app-20270102035525",
+      "at": "2027-01-02T03:55:25.681Z",
+      "from": "app-king",
+      "text": "Queen Peace is reading her books, Still Burning, Torch-Bearers, and Little Lanterns, on Amazon."
     }
   ]
 }
