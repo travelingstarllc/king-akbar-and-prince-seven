@@ -118,12 +118,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101111306",
-      "at": "2027-01-01T11:13:06.964Z",
-      "from": "app-king",
-      "text": "I will pass that up to King Akbar."
-    },
-    {
       "id": "app-20270101111417",
       "at": "2027-01-01T11:14:17.787Z",
       "from": "app-king",
@@ -416,6 +410,12 @@
       "at": "2027-01-02T19:11:19.299Z",
       "from": "app-king",
       "text": "The White House historical records"
+    },
+    {
+      "id": "app-20270102191125",
+      "at": "2027-01-02T19:11:25.562Z",
+      "from": "app-king",
+      "text": "The story about George Washington's life, recorded in the White House historical records, is in the link file for King Akbar."
     }
   ]
 }
