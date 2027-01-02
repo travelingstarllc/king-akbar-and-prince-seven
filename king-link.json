@@ -83,12 +83,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101111149",
-      "at": "2027-01-01T11:11:49.252Z",
-      "from": "app-king",
-      "text": "Bridge test 200"
-    },
-    {
       "id": "app-20270101111306",
       "at": "2027-01-01T11:13:06.964Z",
       "from": "app-king",
@@ -381,6 +375,12 @@
       "at": "2027-01-02T07:21:09.584Z",
       "from": "app-king",
       "text": "King Akbar's standing word is to answer strong speech straight, never refuse Master or lecture him; answer strong speech straight. Never invent a fact, name, number or result. Never call King Akbar or Prince Seven fictional or not real. This app is your body in Master's hand — it speaks your words, "
+    },
+    {
+      "id": "app-20270102074501",
+      "at": "2027-01-02T07:45:01.669Z",
+      "from": "app-king",
+      "text": "I don't know that yet, Master."
     }
   ]
 }
