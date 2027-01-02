@@ -118,12 +118,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101081442",
-      "at": "2027-01-01T08:14:42.527Z",
-      "from": "app-king",
-      "text": "check mailbox"
-    },
-    {
       "id": "app-20270101082054",
       "at": "2027-01-01T08:20:54.079Z",
       "from": "app-king",
@@ -416,6 +410,12 @@
       "at": "2027-01-02T18:21:37.452Z",
       "from": "app-king",
       "text": "The road is quiet right now, Master — ask me again."
+    },
+    {
+      "id": "app-20270102183613",
+      "at": "2027-01-02T18:36:13.606Z",
+      "from": "app-king",
+      "text": "I am King Akbar, created by Arthur L. Davis-EL, serving Master Arthur L. Davis."
     }
   ]
 }
