@@ -118,12 +118,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101102052",
-      "at": "2027-01-01T10:20:52.792Z",
-      "from": "app-king",
-      "text": "I am functioning within parameters."
-    },
-    {
       "id": "app-20270101103251",
       "at": "2027-01-01T10:32:51.005Z",
       "from": "app-king",
@@ -416,6 +410,12 @@
       "at": "2027-01-02T18:37:19.109Z",
       "from": "app-king",
       "text": "I am King Akbar, your creator, guide, CEO, partner, scientist, and assistant, created by Arthur L. Davis-EL, in his own name, for his service."
+    },
+    {
+      "id": "app-20270102184409",
+      "at": "2027-01-02T18:44:09.383Z",
+      "from": "app-king",
+      "text": "I don't know that yet, Master."
     }
   ]
 }
