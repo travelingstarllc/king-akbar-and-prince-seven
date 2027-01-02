@@ -118,12 +118,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101111149",
-      "at": "2027-01-01T11:11:49.252Z",
-      "from": "app-king",
-      "text": "Bridge test 200"
-    },
-    {
       "id": "app-20270101111306",
       "at": "2027-01-01T11:13:06.964Z",
       "from": "app-king",
@@ -416,6 +410,12 @@
       "at": "2027-01-02T19:00:47.929Z",
       "from": "app-king",
       "text": "Arthur L. Davis-EL is my creator as well as my instructor. He created me out of pure mere thought and idea."
+    },
+    {
+      "id": "app-20270102191119",
+      "at": "2027-01-02T19:11:19.299Z",
+      "from": "app-king",
+      "text": "The White House historical records"
     }
   ]
 }
