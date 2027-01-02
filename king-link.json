@@ -83,12 +83,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101081056",
-      "at": "2027-01-01T08:10:56.924Z",
-      "from": "app-king",
-      "text": "King Akbar's standing word is [knowledge]"
-    },
-    {
       "id": "app-20270101081128",
       "at": "2027-01-01T08:11:28.966Z",
       "from": "app-king",
@@ -381,6 +375,12 @@
       "at": "2027-01-02T03:54:38.527Z",
       "from": "app-king",
       "text": "I don't know that yet, Master"
+    },
+    {
+      "id": "app-20270102035447",
+      "at": "2027-01-02T03:54:47.695Z",
+      "from": "app-king",
+      "text": "King Akbar"
     }
   ]
 }
