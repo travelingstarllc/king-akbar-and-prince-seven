@@ -118,12 +118,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101081056",
-      "at": "2027-01-01T08:10:56.924Z",
-      "from": "app-king",
-      "text": "King Akbar's standing word is [knowledge]"
-    },
-    {
       "id": "app-20270101081128",
       "at": "2027-01-01T08:11:28.966Z",
       "from": "app-king",
@@ -414,6 +408,12 @@
     {
       "id": "app-20270102171748",
       "at": "2027-01-02T17:17:48.183Z",
+      "from": "app-king",
+      "text": "I don't know that yet, Master"
+    },
+    {
+      "id": "app-20270102171817",
+      "at": "2027-01-02T17:18:17.539Z",
       "from": "app-king",
       "text": "I don't know that yet, Master"
     }
