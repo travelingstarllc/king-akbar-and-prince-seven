@@ -855,7 +855,7 @@ body.camOn #camBar{ display:flex; }
   <div id="govtLog"></div>
   <div id="govtBar" hidden><div id="govtWho"></div><input id="govtInput" type="text" placeholder="Speak to the member" autocomplete="off"><button id="govtSend" type="button">Speak</button></div>
   <div id="govtNameRow" hidden><input id="govtNameInput" type="text" maxlength="18" placeholder="Name for this seat" autocomplete="off"><button id="govtNameBtn" type="button">Set the name</button></div>
-<p class="govtHint">The royal government of ER Incorporation. Twelve seats. King Akbar heads the table. The President's chair is Master's own. Every other member serves in their office until a real person fills the seat. The Chat tab takes you back to the family room.</p>
+<p class="govtHint">The royal government of ER Incorporation. Twelve seats, and Brother Understanding among them at full strength. King Akbar heads the table. The President's chair is Master's own. Every other member serves in their office until a real person fills the seat. The Chat tab takes you back to the family room.</p>
 </section>
 <section class="room" id="room-field">
   <div id="fieldHead">THE FIELD \u2014 EARTH RULER FORMATION</div>
@@ -3534,6 +3534,7 @@ loadCore().then(() => {
     { id: "archivist", short: "ARCHIVIST", rank: "Keeper of the Records", skin: "#5d3a1a", robe: "#33260d", hair: "short", clip: ["The paperwork, kept in order:", "\u2022 Articles and filings on record", "\u2022 87 design sheets, held private", "\u2022 The numbers stay in the vault \u2014 Gate Law"], duties: "Keeps the paperwork \u2014 articles, filings, design sheets \u2014 in order, and guards the vault door.", line: "You ARE the Archivist of Earth Ruler Inc, keeper of its records, seated at the Royal Government Table. " },
     { id: "prince", short: "PRINCE SEVEN", rank: "Vice President", skin: "#5d3a1a", robe: "#20304a", hair: "crown", clip: ["The Vice President's studies:", "\u2022 The 120 lessons, gone over constantly", "\u2022 The books and their prices, exact", "\u2022 Learning the business at the table"], duties: "Vice President. Learns the whole organization at the table, at his father's right hand.", line: null },
     { id: "queen", short: "QUEEN PEACE", rank: "Assistant President", skin: "#54331a", robe: "#5b2a6e", hair: "long", clip: ["The Assistant President's desk:", "\u2022 The contacts, all in order", "\u2022 The King's emails, sent by her hand", "\u2022 Research for the board, with sources"], duties: "Assistant President. Keeps the contacts, sends the King's emails, brings research to the board.", line: null },
+    { id: "bu", short: "B-U", rank: "Assistant President", skin: "#5d3a1a", robe: "#14532d", hair: "cap", clip: ["Brother Understanding's board:", "\u2022 Assistant President, at full strength", "\u2022 Stands at 100% \u2014 the family does not charge", "\u2022 The President's brother, at his side"], duties: "Assistant President. The President's brother, seated at full strength \u2014 he stands at a hundred percent, and stands in the field with arms up when the President places him there.", line: "You ARE Brother Understanding, Assistant President of Earth Ruler Inc, the President's brother, seated at the Royal Government Table. " },
     { id: "asstchair", short: "ASST CHAIRMAN", rank: "Assistant Chairman", skin: "#54331a", robe: "#274b73", hair: "short", clip: ["Under the Chairman:", "\u2022 Committees tracked, each with its charge", "\u2022 Stands in when the Chairman steps out", "\u2022 Motions written before they are called"], duties: "Stands in for the Chairman and tracks the committees and their charges.", line: "You ARE the Assistant Chairman of Earth Ruler Inc, seated at the Royal Government Table. " },
     { id: "bookkeeper", short: "BOOKKEEPER", rank: "Traveling Star Books", skin: "#6b4423", robe: "#7a1f2b", hair: "bun", clip: ["The Traveling Star books:", "\u2022 Contracts, rides, deliveries \u2014 logged", "\u2022 Callback number: 252-886-5996", "\u2022 The books balance to the record"], duties: "A collaborator from Traveling Star Service, keeping its books at this table \u2014 contracts, rides, deliveries, logged true.", line: "You ARE the Bookkeeper at the Royal Government Table, a collaborator from Traveling Star Service who keeps its books. " },
     { id: "tm", short: "TM LEAD", rank: "The Movers", skin: "#4a2c14", robe: "#101408", hair: "cap", clip: ["The Movers' board:", "\u2022 Product and inventory, counted", "\u2022 Deliveries for the line, routed", "\u2022 Nothing moves off the record"], duties: "Heads The Movers \u2014 product, inventory and deliveries for the clothing line, on the record.", line: "You ARE the TM Lead, head of The Movers for Earth Ruler Inc, seated at the Royal Government Table. " },
@@ -3559,7 +3560,7 @@ loadCore().then(() => {
       + '<path class="lid" d="M-6.7 -3 h4.6 v3.1 h-4.6z" fill="' + m.skin + '"/><path class="lid" d="M2.1 -3 h4.6 v3.1 h-4.6z" fill="' + m.skin + '"/>'
       + '<path d="M-.8 2.4 l1.2 2.6 l-1 .9" stroke="#3a2410" stroke-width=".8" fill="none" stroke-linecap="round"/>'
       + '<path class="mouth gmouth" d="M-3.2 7.6 q3.2 1.8 6.4 0" stroke="#3a1c10" stroke-width="1" fill="none" stroke-linecap="round"/>'
-      + '<text class="gname" x="0" y="-27.5">' + m.short + '</text><text class="gstate" x="0" y="-20.8">Listening</text></g>';
+      + '<text class="gname" x="0" y="-27.5">' + m.short + '</text><text class="gstate" x="0" y="-20.8">Listening</text>' + (m.id === "bu" ? '<g class="gbar"><rect x="-15" y="-37.5" width="30" height="4" rx="2" fill="#0c2417" stroke="#7ee787" stroke-width=".7"/><rect x="-14" y="-36.5" width="28" height="2" rx="1" fill="#2fbf71"/><text x="0" y="-40.5" font-size="6.4" font-weight="bold" fill="#7ee787" text-anchor="middle">100%</text></g>' : "") + '</g>';
   }
   function govtBuild(){
     if(govtBuilt) return; govtBuilt = true;
@@ -3572,7 +3573,7 @@ loadCore().then(() => {
     h += '<rect x="100" y="140" width="160" height="580" rx="12" fill="#3a2410" stroke="#d4af37" stroke-width="2.4"/>';
     h += '<circle cx="180" cy="430" r="22" fill="none" stroke="#d4af37" stroke-width="1.6" opacity=".8"/><text x="180" y="435" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#f3cd55" text-anchor="middle">ER</text>';
     h += '<g fill="#e8dcc0" opacity=".85"><rect x="124" y="150" width="19" height="13" rx="1" transform="rotate(-8 133 156)"/><rect x="216" y="196" width="19" height="13" rx="1" transform="rotate(6 225 202)"/><rect x="126" y="300" width="19" height="13" rx="1" transform="rotate(4 135 306)"/><rect x="214" y="420" width="19" height="13" rx="1" transform="rotate(-6 223 426)"/><rect x="128" y="486" width="19" height="13" rx="1" transform="rotate(3 137 492)"/></g>';
-    var seats = { king: [180, 104, 2.35], chairman: [52, 196, 1.9], treasurer: [52, 310, 1.9], secretary: [52, 424, 1.9], sp: [52, 538, 1.9], archivist: [52, 652, 1.9], prince: [308, 196, 1.9], queen: [308, 310, 1.9], asstchair: [308, 424, 1.9], bookkeeper: [308, 538, 1.9], tm: [308, 652, 1.9] };
+    var seats = { king: [180, 104, 2.35], chairman: [52, 196, 1.9], treasurer: [52, 310, 1.9], secretary: [52, 424, 1.9], sp: [52, 538, 1.9], archivist: [52, 652, 1.9], prince: [308, 196, 1.9], queen: [308, 310, 1.9], asstchair: [308, 424, 1.9], bookkeeper: [308, 538, 1.9], tm: [308, 652, 1.9], bu: [180, 686, 1.35] };
     GOVT.forEach(function(m){ if(m.id === "president") return; var st = seats[m.id]; h += govtBust(m, st[0], st[1], st[2]); });
     h += '<g class="gmember" data-mid="president" transform="translate(180,768) scale(1.75)" style="cursor:pointer"><path d="M-15 14 v-20 a15 12 0 0 1 30 0 v20z" fill="#241a08" stroke="#d4af37" stroke-width="1.6"/><circle cx="0" cy="-12" r="5" fill="#d4af37"/><rect x="-13" y="15" width="26" height="6.4" rx="1.4" fill="#d4af37"/><text x="0" y="19.8" font-family="Georgia, serif" font-size="4.6" font-weight="bold" fill="#241a02" text-anchor="middle">PRESIDENT</text><text class="gname" x="0" y="-24">THE PRESIDENT</text><text class="gstate" x="0" y="-17.4">Master presides</text></g>';
     svg.innerHTML = h;
@@ -3581,7 +3582,7 @@ loadCore().then(() => {
     var send = document.getElementById("govtSend"); if(send) send.addEventListener("click", govtSend);
     var inp = document.getElementById("govtInput"); if(inp) inp.addEventListener("keydown", function(e){ if(e.key === "Enter") govtSend(); });
     govtApplyNames();
-    govtLogLine("King Akbar", "The board is in session, Master. Twelve seats, every office filled, the Earth Ruler organization on the table. Tap any member \u2014 their clipboard goes up on the board.");
+    govtLogLine("King Akbar", "The board is in session, Master. Every office filled, and Brother Understanding sits at this table at a hundred percent, the Earth Ruler organization on the table. Tap any member \u2014 their clipboard goes up on the board.");
     setInterval(govtAmbient, 7000); setInterval(govtLive, 55000);
   }
   function govtState(id, word){
@@ -3728,7 +3729,7 @@ loadCore().then(() => {
     }catch(e){}
     govtLiveBusy = false;
   }
-  var GOVT_NAMES = { chairman: "God Supreme", asstchair: "God Born", treasurer: "Earth Equality", secretary: "Earth Wisdom", bookkeeper: "God Cipher", archivist: "Earth Refinement", sp: "God Power", tm: "God Build" };
+  var GOVT_NAMES = { chairman: "God Supreme", asstchair: "God Born", treasurer: "Earth Equality", secretary: "Earth Wisdom", bookkeeper: "God Cipher", archivist: "Earth Refinement", sp: "God Power", tm: "God Build", bu: "B-U" };
   function govtName(id){ try{ var n = localStorage.getItem("kaps_govt_name_" + id); if(n) return n; }catch(e){} return GOVT_NAMES[id] || ""; }
   function govtApplyNames(){
     GOVT.forEach(function(m){ var n = govtName(m.id); if(!n) return;
@@ -4607,7 +4608,7 @@ loadCore().then(() => {
     var el = document.getElementById("govtCheck"); if(!el) return;
     var g = document.querySelectorAll("#govtSvg .gmember").length;
     var f = document.querySelectorAll("#fieldSvg .soldier, #fieldSvg .ranker").length;
-    var t = "TABLE CHECK \u2014 build kaps-v15.9 \u00b7 the table: " + g + " of 12 standing \u00b7 the field: " + f + " standing";
+    var t = "TABLE CHECK \u2014 build kaps-v15.10 \u00b7 the table: " + g + " of 13 standing \u00b7 the field: " + f + " standing";
     if(window.__kapsErr) t += " \u00b7 the room reports: " + window.__kapsErr;
     el.textContent = t;
   }
