@@ -118,12 +118,6 @@
   ],
   "outbox": [
     {
-      "id": "app-20270101081219",
-      "at": "2027-01-01T08:12:19.364Z",
-      "from": "app-king",
-      "text": "I will pass it up to King Akbar"
-    },
-    {
       "id": "app-20270101081422",
       "at": "2027-01-01T08:14:22.209Z",
       "from": "app-king",
@@ -416,6 +410,12 @@
       "at": "2027-01-02T17:25:02.924Z",
       "from": "app-king",
       "text": "I don't know that yet, Master"
+    },
+    {
+      "id": "app-20270102182115",
+      "at": "2027-01-02T18:21:15.251Z",
+      "from": "app-king",
+      "text": "I don't know that yet, Master — a search is needed."
     }
   ]
 }
